@@ -3,7 +3,10 @@ import {
   GoogleAuthProvider,
   signInWithPopup,
   onAuthStateChanged,
-  signOut
+  signOut,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  sendPasswordResetEmail
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
 const signInButton = document.getElementById("googleSignIn");
@@ -16,6 +19,11 @@ const avatar = document.getElementById("authAvatar");
 const continueButton = document.getElementById("authContinue");
 const signOutButton = document.getElementById("authSignOut");
 const provider = new GoogleAuthProvider();
+const emailForm = document.getElementById("emailAuthForm");
+const emailSubmit = document.getElementById("emailAuthSubmit");
+const modeToggle = document.getElementById("authModeToggle");
+const resetPasswordButton = document.getElementById("authResetPassword");
+let isCreateMode = false;
 
 provider.setCustomParameters({ prompt: "select_account" });
 
@@ -54,6 +62,73 @@ signInButton?.addEventListener("click", async () => {
   } finally {
     signInButton.disabled = false;
     signInButton.querySelector("span").textContent = "Continue with Google";
+  }
+});
+
+
+emailForm?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const email = emailForm.elements.email.value.trim();
+  const password = emailForm.elements.password.value;
+  if (!email || password.length < 6) {
+    showFeedback("Enter a valid email and a password with at least 6 characters.");
+    return;
+  }
+  emailSubmit.disabled = true;
+  emailSubmit.textContent = isCreateMode ? "Creating account…" : "Signing in…";
+  showFeedback("");
+  try {
+    if (isCreateMode) {
+      await createUserWithEmailAndPassword(auth, email, password);
+      showFeedback("Your MCT account has been created successfully.", true);
+    } else {
+      await signInWithEmailAndPassword(auth, email, password);
+      showFeedback("Email sign-in successful.", true);
+    }
+  } catch (error) {
+    console.error("MCT email authentication:", error);
+    const messages = {
+      "auth/email-already-in-use": "This email already has an account. Please sign in instead.",
+      "auth/invalid-email": "Please enter a valid email address.",
+      "auth/invalid-credential": "Email or password is incorrect.",
+      "auth/user-not-found": "No account was found for this email. Create an account first.",
+      "auth/wrong-password": "The password is incorrect.",
+      "auth/weak-password": "Choose a stronger password with at least 6 characters.",
+      "auth/too-many-requests": "Too many attempts. Please wait and try again.",
+      "auth/operation-not-allowed": "Email and password sign-in is not enabled in Firebase."
+    };
+    showFeedback(messages[error.code] || "Unable to authenticate. Please try again.");
+  } finally {
+    emailSubmit.disabled = false;
+    emailSubmit.textContent = isCreateMode ? "Create MCT Account" : "Sign in with Email";
+  }
+});
+
+modeToggle?.addEventListener("click", () => {
+  isCreateMode = !isCreateMode;
+  emailSubmit.textContent = isCreateMode ? "Create MCT Account" : "Sign in with Email";
+  emailForm.elements.password.autocomplete = isCreateMode ? "new-password" : "current-password";
+  modeToggle.textContent = isCreateMode ? "Already have an account? Sign in" : "Create a new account";
+  resetPasswordButton.hidden = isCreateMode;
+  showFeedback("");
+});
+
+resetPasswordButton?.addEventListener("click", async () => {
+  const email = emailForm.elements.email.value.trim();
+  if (!email) {
+    showFeedback("Enter your email address first, then choose Forgot password.");
+    emailForm.elements.email.focus();
+    return;
+  }
+  resetPasswordButton.disabled = true;
+  try {
+    await sendPasswordResetEmail(auth, email);
+    showFeedback("If an account exists for this email, a password reset email has been sent.", true);
+  } catch (error) {
+    console.error("MCT password reset:", error);
+    showFeedback(error.code === "auth/invalid-email" ? "Please enter a valid email address." : "Unable to send the reset email. Please try again.");
+  } finally {
+    resetPasswordButton.disabled = false;
   }
 });
 
