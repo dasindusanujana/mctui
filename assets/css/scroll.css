@@ -1,0 +1,36 @@
+/* MCT Corporation — branded browser scrollbar and reading progress */
+:root{
+  scrollbar-color:#3159d9 #e9edf5;
+  scrollbar-width:thin;
+}
+html{scrollbar-color:#3159d9 #e9edf5;scrollbar-width:thin}
+body{scrollbar-color:#3159d9 #e9edf5;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#e9edf5}
+::-webkit-scrollbar-thumb{
+  background:linear-gradient(180deg,#5b83ff 0%,#1d5dff 58%,#123fbd 100%);
+  border:2px solid #e9edf5;
+  border-radius:999px;
+}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#79a0ff,#174bd6)}
+::-webkit-scrollbar-corner{background:#e9edf5}
+.mct-scroll-progress{
+  position:fixed;inset:0 0 auto 0;z-index:1200;
+  width:100%;height:3px;pointer-events:none;
+  background:rgba(29,93,255,.08);
+}
+.mct-scroll-progress__fill{
+  display:block;width:100%;height:100%;
+  transform:scaleX(0);transform-origin:left center;
+  background:linear-gradient(90deg,#1d5dff 0%,#55cfff 58%,#a5eaff 100%);
+  box-shadow:0 0 9px rgba(29,93,255,.32);
+  will-change:transform;
+}
+@media(max-width:760px){
+  ::-webkit-scrollbar{width:5px;height:5px}
+  ::-webkit-scrollbar-thumb{border-width:1px}
+  .mct-scroll-progress{height:2px}
+}
+@media(prefers-reduced-motion:reduce){
+  .mct-scroll-progress__fill{box-shadow:none}
+}
