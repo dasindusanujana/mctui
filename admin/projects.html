@@ -80,7 +80,10 @@
         <p id="projectModalError" class="admin-alert" role="alert" hidden></p>
         <div class="project-modal-actions">
           <span id="projectModalSaveNote" class="admin-muted"></span>
-          <button class="admin-primary" id="saveProjectUpdate" type="button">Save updates</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">
+            <button class="admin-muted" id="deleteProject" type="button" hidden>Delete project</button>
+            <button class="admin-primary" id="saveProjectUpdate" type="button">Save updates</button>
+          </div>
         </div>
       </div>
     </dialog>
