@@ -19,6 +19,13 @@ const filter = document.getElementById("projectStatusFilter");
 const search = document.getElementById("projectSearch");
 let allProjects = [];
 let currentRole = "";
+let selectedProject = null;
+const projectModal = document.getElementById("projectModal");
+const projectDetails = document.getElementById("projectDetails");
+const modalStatus = document.getElementById("modalProjectStatus");
+const modalMessage = document.getElementById("modalAdminMessage");
+const modalError = document.getElementById("projectModalError");
+const saveProjectButton = document.getElementById("saveProjectUpdate");
 
 function showError(element, message) {
   element.textContent = message;
@@ -72,36 +79,86 @@ function renderProjects() {
     status.className = "admin-status status-" + project.status.toLowerCase().replace(/[^a-z]+/g, "-");
     status.textContent = project.status;
     statusCell.append(status);
-    if (currentRole === "main") {
-      const select = document.createElement("select");
-      select.className = "admin-status-select";
-      select.setAttribute("aria-label", "Update status for " + project.projectName);
-      ["New", "Reviewing", "In Progress", "Completed", "Rejected"].forEach(value => {
-        const option = document.createElement("option");
-        option.value = value;
-        option.textContent = value;
-        option.selected = value === project.status;
-        select.append(option);
-      });
-      select.addEventListener("change", async () => {
-        select.disabled = true;
-        try {
-          await updateDoc(doc(db, "projects", project.id), { status: select.value });
-          project.status = select.value;
-          status.textContent = select.value;
-          status.className = "admin-status status-" + select.value.toLowerCase().replace(/[^a-z]+/g, "-");
-          renderProjects();
-        } catch {
-          showError(accessMessage, "Could not update this project. Check your Firestore rules and try again.");
-          select.disabled = false;
-        }
-      });
-      statusCell.append(select);
-    }
     tr.append(statusCell);
+    tr.className = "admin-project-row";
+    tr.tabIndex = 0;
+    tr.setAttribute("role", "button");
+    tr.setAttribute("aria-label", "View project " + project.projectName);
+    tr.addEventListener("click", () => openProjectModal(project));
+    tr.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openProjectModal(project);
+      }
+    });
     projectsBody.append(tr);
   });
 }
+
+function addDetail(label, value) {
+  const item = document.createElement("div");
+  item.className = "project-detail-item";
+  const term = document.createElement("span");
+  term.textContent = label;
+  const description = document.createElement("strong");
+  description.textContent = value === undefined || value === null || value === "" ? "—" : String(value);
+  item.append(term, description);
+  projectDetails.append(item);
+}
+
+function openProjectModal(project) {
+  selectedProject = project;
+  showError(modalError, "");
+  projectDetails.replaceChildren();
+  addDetail("Project name", project.projectName);
+  addDetail("Customer name", project.yourName);
+  addDetail("Project type", project.projectType);
+  addDetail("Selected package", project.webPackage);
+  addDetail("Phone", project.phone);
+  addDetail("NIC", project.nic);
+  addDetail("Tracking code", project.trackingCode);
+  addDetail("Submitted", formatDate(project.createdAt));
+  addDetail("Project description", project.description);
+  modalStatus.value = project.status || "New";
+  modalMessage.value = project.adminMessage || "";
+  const canEdit = currentRole === "main";
+  modalStatus.disabled = !canEdit;
+  modalMessage.disabled = !canEdit;
+  saveProjectButton.hidden = !canEdit;
+  document.getElementById("projectModalSaveNote").textContent = canEdit
+    ? "Changes will be visible to the customer on the tracking page."
+    : "View-only access";
+  if (!projectModal.open) projectModal.showModal();
+}
+
+document.getElementById("closeProjectModal").addEventListener("click", () => projectModal.close());
+projectModal.addEventListener("click", event => {
+  if (event.target === projectModal) projectModal.close();
+});
+
+saveProjectButton.addEventListener("click", async () => {
+  if (!selectedProject || currentRole !== "main") return;
+  saveProjectButton.disabled = true;
+  saveProjectButton.textContent = "Saving…";
+  showError(modalError, "");
+  try {
+    const nextStatus = modalStatus.value;
+    const nextMessage = modalMessage.value.trim();
+    await updateDoc(doc(db, "projects", selectedProject.id), {
+      status: nextStatus,
+      adminMessage: nextMessage
+    });
+    selectedProject.status = nextStatus;
+    selectedProject.adminMessage = nextMessage;
+    renderProjects();
+    document.getElementById("projectModalSaveNote").textContent = "Updates saved successfully.";
+  } catch {
+    showError(modalError, "Could not save updates. Check Firestore rules and try again.");
+  } finally {
+    saveProjectButton.disabled = false;
+    saveProjectButton.textContent = "Save updates";
+  }
+});
 
 async function loadProjects() {
   refreshButton.disabled = true;
