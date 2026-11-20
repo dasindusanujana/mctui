@@ -49,6 +49,20 @@ async function getGoogleAccessToken(serviceAccount) {
   return tokenData.access_token;
 }
 
+async function verifyFirebaseUser(idToken) {
+  if (!idToken) return null;
+  const response = await fetch("https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=AIzaSyBNlKE-vEu0Ez-fEfVttvL3xAxn0zU4hE4", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ idToken })
+  });
+  if (!response.ok) return null;
+  const result = await response.json();
+  const user = Array.isArray(result.users) ? result.users[0] : null;
+  if (!user || !user.localId || user.disabled) return null;
+  return { uid: user.localId, email: user.email || "" };
+}
+
 async function verifyTurnstile(secret, token, remoteIp) {
   const body = new URLSearchParams({ secret, response: token });
   if (remoteIp) body.set("remoteip", remoteIp);
@@ -89,6 +103,7 @@ export async function onRequestPost({ request, env }) {
     const phone = String(data.phone || "").trim();
     const nic = String(data.nic || "").trim();
     const turnstileToken = String(data.turnstileToken || "").trim();
+    const idToken = String(data.idToken || "").trim();
 
     if (!projectName || projectName.length > 100 ||
         !["Website", "Windows App"].includes(projectType) ||
@@ -101,6 +116,9 @@ export async function onRequestPost({ request, env }) {
         (projectType !== "Website" && webPackage)) {
       return json({ error: "Please check the form details and try again." }, 400);
     }
+    if (!idToken) return json({ error: "Please sign in with your MCT account before submitting." }, 401);
+    const authenticatedUser = await verifyFirebaseUser(idToken);
+    if (!authenticatedUser) return json({ error: "Your sign-in session is invalid or expired. Please sign in again." }, 401);
     if (!turnstileToken) return json({ error: "Please complete the security verification." }, 400);
 
     const verified = await verifyTurnstile(env.TURNSTILE_SECRET_KEY, turnstileToken, request.headers.get("CF-Connecting-IP"));
@@ -129,6 +147,8 @@ export async function onRequestPost({ request, env }) {
       yourName: { stringValue: yourName },
       phone: { stringValue: phone },
       trackingCode: { stringValue: trackingCode },
+      userId: { stringValue: authenticatedUser.uid },
+      userEmail: { stringValue: authenticatedUser.email },
       status: { stringValue: "New" },
       createdAt: { timestampValue: new Date().toISOString() }
     };
