@@ -309,3 +309,74 @@ body.homepage .site-footer::before{content:"";position:absolute;top:0;left:0;rig
 body.homepage .footer-column a,body.homepage .footer-bottom a{transition:color .2s ease,transform .2s ease}
 body.homepage .footer-column a:hover{transform:translateX(3px)}
 @media(prefers-reduced-motion:reduce){body.homepage .portfolio-placeholder::after{animation:none}body.homepage .button,body.homepage .text-link,body.homepage .service-card,body.homepage .value-card,body.homepage .start-steps article{transition:none}}
+
+
+/* Homepage hero: restore the MCT Cyber Grid Horizon image as the text backdrop */
+body.homepage .hero-section{
+  min-height:620px;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+  isolation:isolate;
+  background-color:#030b1c;
+  background-image:url("/assets/images/Neon%20Blue%20Cyber%20Grid%20Horizon.webp");
+  background-position:center 58%;
+  background-size:cover;
+  background-repeat:no-repeat;
+}
+body.homepage .hero-section::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  background:
+    linear-gradient(90deg,rgba(2,8,22,.91) 0%,rgba(2,9,26,.76) 48%,rgba(2,9,26,.25) 100%),
+    linear-gradient(0deg,rgba(2,8,22,.35),rgba(2,8,22,.16));
+  pointer-events:none;
+}
+body.homepage .hero-section::after{display:none}
+body.homepage .hero-section .hero-grid{
+  position:relative;
+  z-index:1;
+  width:min(100% - 48px,var(--container));
+  grid-template-columns:minmax(0,760px);
+  padding-top:30px;
+  padding-bottom:30px;
+}
+body.homepage .hero-section .eyebrow,
+body.homepage .hero-section .eyebrow-line{color:#65dfff;background-color:#65dfff}
+body.homepage .hero-section .hero-copy h1{color:#fff}
+body.homepage .hero-section .hero-copy h1 span{
+  color:#55cfff;
+  background:linear-gradient(100deg,#55cfff 0%,#a5eaff 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+body.homepage .hero-section .hero-lede{color:rgba(235,244,255,.86)}
+body.homepage .hero-section .hero-note{
+  color:rgba(225,239,255,.86);
+  background:rgba(3,15,38,.42);
+  border-color:rgba(143,190,255,.24);
+  backdrop-filter:blur(10px);
+}
+body.homepage .hero-section .status-dot{background:#5de6c0;box-shadow:0 0 10px rgba(93,230,192,.65)}
+body.homepage .hero-section .button-dark{
+  background:#1678ed;
+  color:#fff;
+  border:1px solid rgba(130,203,255,.32);
+  box-shadow:0 8px 28px rgba(0,95,220,.25);
+}
+body.homepage .hero-section .button-dark:hover{background:#3296ff}
+body.homepage .hero-section .text-link{color:#e8f5ff;border-color:rgba(210,232,255,.5)}
+body.homepage .hero-section .text-link:hover{color:#65dfff;border-color:#65dfff}
+@media(max-width:760px){
+  body.homepage .hero-section{min-height:560px;background-position:58% center}
+  body.homepage .hero-section .hero-grid{width:calc(100% - 36px)}
+  body.homepage .hero-section::before{
+    background:linear-gradient(90deg,rgba(2,8,22,.88),rgba(2,9,26,.62)),linear-gradient(0deg,rgba(2,8,22,.28),rgba(2,8,22,.16));
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  body.homepage .hero-section{animation:none!important;background-position:center 58%}
+}
