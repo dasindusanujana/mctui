@@ -405,3 +405,22 @@ body.homepage .home-solutions-card-link b{font-size:17px;transition:transform .2
 body.homepage .home-solutions-card:hover .home-solutions-card-link b{transform:translateX(4px)}
 @media(max-width:600px){body.homepage .home-solutions-card{padding:22px;grid-template-columns:1fr auto;gap:14px}body.homepage .home-solutions-card-content strong{font-size:20px}body.homepage .home-solutions-card-content>span{font-size:11px}}
 @media(prefers-reduced-motion:reduce){body.homepage .home-solutions-card,body.homepage .home-solutions-card-icon,body.homepage .home-solutions-card-link b{transition:none}body.homepage .home-solutions-card:hover{transform:none}}
+
+
+/* Homepage: company highlights and experience statistics */
+body.homepage .home-stats-section{position:relative;z-index:2;background:#fff;border-bottom:1px solid #e9edf5}
+body.homepage .home-stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:900px;margin:0 auto;padding-top:30px;padding-bottom:30px}
+body.homepage .home-stat{display:flex;align-items:center;gap:22px;padding:10px 42px}
+body.homepage .home-stat+ .home-stat{border-left:1px solid #e2e7f0}
+body.homepage .home-stat-number{margin:0;color:#123c91;font-size:clamp(48px,6vw,68px);font-weight:750;letter-spacing:-.075em;line-height:1}
+body.homepage .home-stat-number span{color:#2879ed}
+body.homepage .home-stat-copy h2{margin:0 0 6px;color:#17213a;font-size:15px;font-weight:700;letter-spacing:-.025em}
+body.homepage .home-stat-copy p{margin:0;color:#778196;font-size:11px;line-height:1.6}
+@media(max-width:650px){
+  body.homepage .home-stats-grid{padding-top:22px;padding-bottom:22px}
+  body.homepage .home-stat{gap:13px;padding:8px 14px;align-items:flex-start;flex-direction:column}
+  body.homepage .home-stat-number{font-size:48px}
+  body.homepage .home-stat-copy h2{font-size:12px}
+  body.homepage .home-stat-copy p{font-size:10px}
+}
+@media(max-width:380px){body.homepage .home-stat{padding-left:8px;padding-right:8px}body.homepage .home-stat-number{font-size:42px}}
