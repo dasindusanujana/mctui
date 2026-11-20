@@ -10,7 +10,8 @@ mctui/
 ├── 404.html
 │
 ├── components/
-│   └── navbar.html                 # Single shared navigation markup
+│   ├── navbar.html                 # Single shared navigation markup
+│   └── footer.html                 # Single shared footer markup
 │
 ├── apps/
 │   └── index.html
@@ -35,12 +36,14 @@ mctui/
 │   │   ├── style.css
 │   │   ├── responsive.css
 │   │   ├── animations.css
-│   │   └── navbar.css               # Shared responsive navbar styles
+│   │   ├── navbar.css               # Shared responsive navbar styles
+│   │   └── footer.css               # Shared footer styles
 │   │
 │   ├── js/
 │   │   ├── main.js
 │   │   ├── navigation.js
 │   │   ├── navbar.js                # Loads shared navbar on every page
+│   │   └── footer.js                # Loads shared footer on every page
 │   │   ├── firebase.js
 │   │   ├── auth.js
 │   │   ├── project-unit.js
@@ -76,16 +79,19 @@ mctui/
 └── README.md
 
 SHARED NAVBAR
-- components/navbar.html
-├── footer.html is the one source of truth for the navigation markup.
-- assets/css/navbar.css
-│   ├── footer.css contains its shared styling, HONOR Sans font declaration and responsive mobile menu styles.
-- assets/js/navbar.js
-│   ├── footer.js fetches the shared HTML and inserts it into each page's <div data-site-navbar></div> mount point.
-- navbar.js resolves the repository root from its own script URL, so nested pages can use the same component.
+- components/navbar.html is the single source of truth for navigation markup.
+- assets/css/navbar.css contains shared navbar styling, HONOR Sans declaration and responsive mobile menu styles.
+- assets/js/navbar.js loads the shared navigation into each page's <div data-site-navbar></div> mount point.
 - The current page is marked with aria-current="page".
-- To change navigation labels, links or the CTA, edit components/navbar.html once; the change is shared across all pages.
-- Every HTML page, including pages in apps/, project-unit/, auth/ and admin/, includes the shared navbar mount and loads assets/js/navbar.js using the correct relative path.
+- Edit components/navbar.html once to update navigation labels, links or the CTA across all pages.
+
+SHARED FOOTER
+- components/footer.html is the single source of truth for footer markup.
+- assets/css/footer.css contains shared footer layout and responsive styles.
+- assets/js/footer.js loads the shared footer into each page's <div data-site-footer></div> mount point.
+- The copyright year is updated automatically.
+- All 17 HTML pages (public, apps, project-unit, authentication and admin) include the shared footer mount and load the script with the correct relative path.
+- Edit components/footer.html once to update footer content, contact details or links across all pages.
 
 TECHNOLOGY STACK
 - HTML5
