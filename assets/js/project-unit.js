@@ -140,6 +140,10 @@ import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/f
       if (!response.ok || !result.success) throw new Error(result.error || "Your project could not be submitted.");
 
       showMessage("Your project enquiry was submitted successfully. Your tracking code is " + result.trackingCode + ". Please keep it safe.", false);
+      const trackingLink = document.createElement("a");
+      trackingLink.href = "/project-tracking/";
+      trackingLink.textContent = " View your submitted projects";
+      statusMessage.append(trackingLink);
       form.reset();
       typeInput.value = "Website";
       packages.hidden = false;
