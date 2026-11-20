@@ -9,28 +9,11 @@
   <link rel="preload" href="assets/fonts/honor-sans/HONORSans-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/navbar.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="MCT Corporation home">
-        <span class="brand-mark">MCT</span>
-        <span class="brand-name">CORPORATION</span>
-      </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation">
-        <span></span><span></span>
-      </button>
-      <nav class="primary-nav" id="primary-navigation" aria-label="Main navigation">
-        <a class="nav-link active" href="index.html">Home</a>
-        <a class="nav-link" href="about.html">About</a>
-        <a class="nav-link" href="services.html">Services</a>
-        <a class="nav-link" href="projects.html">Projects</a>
-        <a class="nav-link" href="contact.html">Contact</a>
-        <a class="nav-cta" href="contact.html">Let’s talk <span aria-hidden="true">↗</span></a>
-      </nav>
-    </div>
-  </header>
+  <div data-site-navbar></div>
 
   <main id="main">
     <section class="hero-section section-space">
@@ -221,7 +204,7 @@
     </div>
     <div class="container footer-bottom"><span>© <span id="current-year">2026</span> MCT Corporation. All rights reserved.</span><a href="legal.html">Legal information</a><span>MICRO CENTRAL TECHNOLOGY</span></div>
   </footer>
-  <script src="assets/js/navigation.js" defer></script>
+  <script src="assets/js/navbar.js" defer></script>
   <script src="assets/js/main.js" defer></script>
 </body>
 </html>
