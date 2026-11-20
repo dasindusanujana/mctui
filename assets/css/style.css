@@ -389,3 +389,19 @@ body.homepage .services-more-link span{color:var(--blue);font-size:17px;transiti
 body.homepage .services-more-link:hover{border-color:#9fb2ef;background:#f5f7ff;transform:translateY(-2px)}
 body.homepage .services-more-link:hover span{transform:translate(2px,-2px)}
 @media(prefers-reduced-motion:reduce){body.homepage .services-more-link,body.homepage .services-more-link span{transition:none}body.homepage .services-more-link:hover{transform:none}}
+
+
+/* Homepage: featured Solutions card */
+body.homepage .home-solutions-card{position:relative;display:grid;grid-template-columns:1fr auto;gap:16px 28px;align-items:center;margin-top:26px;padding:26px 30px;border:1px solid #dce4f4;border-radius:18px;background:linear-gradient(110deg,#f3f6ff 0%,#fff 72%);box-shadow:0 10px 30px rgba(17,31,61,.035);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+body.homepage .home-solutions-card:hover{transform:translateY(-3px);border-color:#aebfed;box-shadow:0 16px 36px rgba(17,31,61,.07)}
+body.homepage .home-solutions-card-index{grid-column:1/-1;color:#3159d9;font-size:9px;font-weight:700;letter-spacing:.16em}
+body.homepage .home-solutions-card-icon{grid-column:2;grid-row:2;color:#3159d9;font-size:28px;transition:transform .25s ease}
+body.homepage .home-solutions-card:hover .home-solutions-card-icon{transform:translate(3px,-3px)}
+body.homepage .home-solutions-card-content{display:grid;gap:7px;max-width:720px}
+body.homepage .home-solutions-card-content strong{font-size:clamp(19px,2.5vw,26px);line-height:1.25;letter-spacing:-.04em;color:#17213a}
+body.homepage .home-solutions-card-content>span{max-width:700px;color:#687386;font-size:12px;line-height:1.8}
+body.homepage .home-solutions-card-link{grid-column:1/-1;display:flex;align-items:center;gap:14px;width:fit-content;color:#3159d9;font-size:11px;font-weight:700}
+body.homepage .home-solutions-card-link b{font-size:17px;transition:transform .2s ease}
+body.homepage .home-solutions-card:hover .home-solutions-card-link b{transform:translateX(4px)}
+@media(max-width:600px){body.homepage .home-solutions-card{padding:22px;grid-template-columns:1fr auto;gap:14px}body.homepage .home-solutions-card-content strong{font-size:20px}body.homepage .home-solutions-card-content>span{font-size:11px}}
+@media(prefers-reduced-motion:reduce){body.homepage .home-solutions-card,body.homepage .home-solutions-card-icon,body.homepage .home-solutions-card-link b{transition:none}body.homepage .home-solutions-card:hover{transform:none}}
