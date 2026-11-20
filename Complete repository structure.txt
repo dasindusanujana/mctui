@@ -9,6 +9,9 @@ mctui/
 ├── legal.html
 ├── 404.html
 │
+├── components/
+│   └── navbar.html                 # Single shared navigation markup
+│
 ├── apps/
 │   └── index.html
 │
@@ -31,11 +34,13 @@ mctui/
 │   ├── css/
 │   │   ├── style.css
 │   │   ├── responsive.css
-│   │   └── animations.css
+│   │   ├── animations.css
+│   │   └── navbar.css               # Shared responsive navbar styles
 │   │
 │   ├── js/
 │   │   ├── main.js
 │   │   ├── navigation.js
+│   │   ├── navbar.js                # Loads shared navbar on every page
 │   │   ├── firebase.js
 │   │   ├── auth.js
 │   │   ├── project-unit.js
@@ -70,7 +75,16 @@ mctui/
 ├── Firestore Database Structure.txt
 └── README.md
 
-Technology stack:
+SHARED NAVBAR
+- components/navbar.html is the one source of truth for the navigation markup.
+- assets/css/navbar.css contains its shared styling, HONOR Sans font declaration and responsive mobile menu styles.
+- assets/js/navbar.js fetches the shared HTML and inserts it into each page's <div data-site-navbar></div> mount point.
+- navbar.js resolves the repository root from its own script URL, so nested pages can use the same component.
+- The current page is marked with aria-current="page".
+- To change navigation labels, links or the CTA, edit components/navbar.html once; the change is shared across all pages.
+- Every HTML page, including pages in apps/, project-unit/, auth/ and admin/, includes the shared navbar mount and loads assets/js/navbar.js using the correct relative path.
+
+TECHNOLOGY STACK
 - HTML5
 - CSS3
 - Vanilla JavaScript
