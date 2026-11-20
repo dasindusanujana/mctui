@@ -118,6 +118,7 @@ function openProjectModal(project) {
   addDetail("Selected package", project.webPackage);
   addDetail("Phone", project.phone);
   addDetail("NIC", project.nic);
+  addDetail("Original submitted email", project.submittedEmail || project.userEmail);
   addDetail("Firebase account UID", project.userId);
   addDetail("Tracking code", project.trackingCode);
   addDetail("Submitted", formatDate(project.createdAt));
