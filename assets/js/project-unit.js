@@ -1,3 +1,6 @@
+import { auth } from "./firebase.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
 (() => {
   const form = document.getElementById("projectRequestForm");
   if (!form) return;
@@ -5,6 +8,20 @@
   const submitButton = form.querySelector(".pu-submit");
   const submitLabel = submitButton.querySelector("span");
   const statusMessage = document.getElementById("submissionMessage");
+  const signInNotice = document.getElementById("projectSignInNotice");
+  const signInLink = document.getElementById("projectSignInLink");
+  let currentUser = null;
+
+  onAuthStateChanged(auth, (user) => {
+    currentUser = user;
+    signInNotice.hidden = Boolean(user);
+    submitButton.disabled = !user;
+    submitButton.setAttribute("aria-disabled", String(!user));
+    if (signInLink) {
+      const next = encodeURIComponent(window.location.pathname + window.location.search);
+      signInLink.href = "/auth/signin.html?next=" + next;
+    }
+  });
   const typeInput = document.getElementById("projectType");
   const packageInput = document.getElementById("webPackage");
   const packages = document.getElementById("websitePackages");
@@ -62,6 +79,13 @@
     event.preventDefault();
     showMessage("");
 
+    if (!currentUser) {
+      signInNotice.hidden = false;
+      showMessage("Please sign in with Google before submitting your project.", true);
+      signInLink?.focus();
+      return;
+    }
+
     if (!form.reportValidity()) return;
     const words = description.value.trim().split(/\s+/).length;
     if (words > 200) {
@@ -82,7 +106,16 @@
     submitButton.firstChild.textContent = "Submitting your project...";
     submitLabel.textContent = "…";
 
+    let idToken;
+    try {
+      idToken = await currentUser.getIdToken();
+    } catch {
+      showMessage("Your sign-in session has expired. Please sign in again.", true);
+      return;
+    }
+
     const payload = {
+      idToken,
       projectName: form.elements.projectName.value.trim(),
       projectType: typeInput.value,
       webPackage: packageInput.value,
