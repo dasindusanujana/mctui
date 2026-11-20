@@ -1,0 +1,173 @@
+import { auth, db } from "./firebase.js";
+import {
+  signInWithEmailAndPassword, onAuthStateChanged, signOut
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import {
+  collection, doc, getDoc, getDocs, orderBy, query, updateDoc
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+const loginPanel = document.getElementById("adminLoginPanel");
+const dashboard = document.getElementById("adminProjectsDashboard");
+const loginForm = document.getElementById("adminLoginForm");
+const loginError = document.getElementById("adminLoginError");
+const accessMessage = document.getElementById("adminAccessMessage");
+const projectsBody = document.getElementById("projectsTableBody");
+const projectsCount = document.getElementById("projectsCount");
+const refreshButton = document.getElementById("refreshProjects");
+const logoutButton = document.getElementById("adminLogout");
+const filter = document.getElementById("projectStatusFilter");
+const search = document.getElementById("projectSearch");
+let allProjects = [];
+let currentRole = "";
+
+function showError(element, message) {
+  element.textContent = message;
+  element.hidden = !message;
+}
+
+function formatDate(value) {
+  if (!value) return "—";
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? "—" : date.toLocaleString();
+}
+
+function cell(text, className) {
+  const td = document.createElement("td");
+  td.textContent = text || "—";
+  if (className) td.className = className;
+  return td;
+}
+
+function renderProjects() {
+  const statusFilter = filter.value;
+  const term = search.value.trim().toLowerCase();
+  const filtered = allProjects.filter(project => {
+    const matchesStatus = !statusFilter || project.status === statusFilter;
+    const haystack = [project.projectName, project.yourName, project.phone, project.trackingCode, project.projectType].join(" ").toLowerCase();
+    return matchesStatus && haystack.includes(term);
+  });
+  projectsBody.replaceChildren();
+  projectsCount.textContent = filtered.length + " project" + (filtered.length === 1 ? "" : "s");
+  if (!filtered.length) {
+    const tr = document.createElement("tr");
+    const td = document.createElement("td");
+    td.colSpan = 7;
+    td.className = "admin-empty";
+    td.textContent = allProjects.length ? "No projects match your search." : "No project enquiries have been submitted yet.";
+    tr.append(td);
+    projectsBody.append(tr);
+    return;
+  }
+
+  filtered.forEach(project => {
+    const tr = document.createElement("tr");
+    tr.append(cell(project.projectName, "admin-project-name"));
+    tr.append(cell(project.yourName));
+    tr.append(cell(project.projectType + (project.webPackage ? " · " + project.webPackage : "")));
+    tr.append(cell(project.phone));
+    tr.append(cell(project.trackingCode));
+    tr.append(cell(formatDate(project.createdAt)));
+    const statusCell = document.createElement("td");
+    const status = document.createElement("span");
+    status.className = "admin-status status-" + project.status.toLowerCase().replace(/[^a-z]+/g, "-");
+    status.textContent = project.status;
+    statusCell.append(status);
+    if (currentRole === "main") {
+      const select = document.createElement("select");
+      select.className = "admin-status-select";
+      select.setAttribute("aria-label", "Update status for " + project.projectName);
+      ["New", "Reviewing", "In Progress", "Completed", "Rejected"].forEach(value => {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = value;
+        option.selected = value === project.status;
+        select.append(option);
+      });
+      select.addEventListener("change", async () => {
+        select.disabled = true;
+        try {
+          await updateDoc(doc(db, "projects", project.id), { status: select.value });
+          project.status = select.value;
+          status.textContent = select.value;
+          status.className = "admin-status status-" + select.value.toLowerCase().replace(/[^a-z]+/g, "-");
+          renderProjects();
+        } catch {
+          showError(accessMessage, "Could not update this project. Check your Firestore rules and try again.");
+          select.disabled = false;
+        }
+      });
+      statusCell.append(select);
+    }
+    tr.append(statusCell);
+    projectsBody.append(tr);
+  });
+}
+
+async function loadProjects() {
+  refreshButton.disabled = true;
+  refreshButton.textContent = "Loading…";
+  showError(accessMessage, "");
+  try {
+    const snapshot = await getDocs(query(collection(db, "projects"), orderBy("createdAt", "desc")));
+    allProjects = snapshot.docs.map(item => ({ id: item.id, ...item.data(), status: item.data().status || "New" }));
+    renderProjects();
+  } catch (error) {
+    showError(accessMessage, error.code === "permission-denied"
+      ? "Firestore denied access. Confirm this account is the active Main Admin and that the published rules allow its UID."
+      : "Unable to load project enquiries. Please refresh and try again.");
+  } finally {
+    refreshButton.disabled = false;
+    refreshButton.textContent = "Refresh";
+  }
+}
+
+loginForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  showError(loginError, "");
+  const button = loginForm.querySelector("button[type=submit]");
+  button.disabled = true;
+  button.textContent = "Signing in…";
+  try {
+    await signInWithEmailAndPassword(auth, loginForm.elements.email.value.trim(), loginForm.elements.password.value);
+  } catch {
+    showError(loginError, "Sign-in failed. Check your email and password.");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Sign in";
+  }
+});
+
+onAuthStateChanged(auth, async user => {
+  if (!user) {
+    loginPanel.hidden = false;
+    dashboard.hidden = true;
+    return;
+  }
+  try {
+    const adminSnapshot = await getDoc(doc(db, "admins", user.uid));
+    const adminData = adminSnapshot.exists() ? adminSnapshot.data() : null;
+    if (!adminData || adminData.active !== true || !["main", "limited"].includes(adminData.role)) {
+      await signOut(auth);
+      loginPanel.hidden = false;
+      dashboard.hidden = true;
+      showError(loginError, "This account does not have active MCT administrator access.");
+      return;
+    }
+    currentRole = adminData.role;
+    loginPanel.hidden = true;
+    dashboard.hidden = false;
+    document.getElementById("adminWelcome").textContent = "Signed in as " + (adminData.name || "MCT Admin");
+    document.getElementById("adminRole").textContent = currentRole === "main" ? "MAIN ADMIN" : "LIMITED ADMIN · VIEW ONLY";
+    await loadProjects();
+  } catch {
+    await signOut(auth);
+    loginPanel.hidden = false;
+    dashboard.hidden = true;
+    showError(loginError, "Could not verify administrator access. Please check Firestore rules.");
+  }
+});
+
+logoutButton.addEventListener("click", () => signOut(auth));
+refreshButton.addEventListener("click", loadProjects);
+filter.addEventListener("change", renderProjects);
+search.addEventListener("input", renderProjects);
