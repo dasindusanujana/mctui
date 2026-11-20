@@ -13,3 +13,11 @@
 .footer-bottom a{color:#aeb6c5;text-decoration:none}
 @media(max-width:700px){.footer-container{width:calc(100% - 32px)}.footer-main{grid-template-columns:1fr 1fr;gap:30px}.footer-brand{grid-column:1/-1}.footer-bottom{flex-direction:column;gap:10px}}
 @media(prefers-reduced-motion:reduce){.site-footer *{scroll-behavior:auto}}
+
+
+/* Homepage footer visual refinement */
+body.homepage .site-footer{position:relative;background:linear-gradient(135deg,#0b1428 0%,#111c33 55%,#101725 100%);padding-top:68px}
+body.homepage .site-footer::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#3159d9,#8ba5ff,transparent)}
+body.homepage .footer-column a,body.homepage .footer-bottom a{transition:color .2s ease,transform .2s ease}
+body.homepage .footer-column a:hover{transform:translateX(3px)}
+@media(prefers-reduced-motion:reduce){body.homepage .footer-column a,body.homepage .footer-bottom a{transition:none}}
