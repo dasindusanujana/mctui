@@ -61,7 +61,7 @@ a.admin-module-card:hover{transform:translateY(-4px);border-color:#b8c9ff;box-sh
 /* Admin Google sign-in */
 .admin-login-divider{display:flex;align-items:center;gap:12px;margin:18px 0;color:#7b8496;font-size:12px;font-weight:700;letter-spacing:.12em}
 .admin-login-divider::before,.admin-login-divider::after{content:"";height:1px;flex:1;background:#dce2ec}
-.admin-google-button{width:100%;min-height:48px;display:flex;align-items:center;justify-content:center;gap:12px;border:1px solid #d7deea;border-radius:12px;background:#fff;color:#17233b;font:600 15px inherit;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.admin-google-button{width:100%;min-height:48px;display:flex;align-items:center;justify-content:center;gap:12px;border:1px solid #d7deea;border-radius:12px;background:#fff;color:#17233b;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
 .admin-google-button:hover{background:#f7f9fc;border-color:#aebbd0;transform:translateY(-1px)}
 .admin-google-button:disabled{opacity:.65;cursor:wait;transform:none}
 .admin-google-button svg{flex:0 0 19px}
