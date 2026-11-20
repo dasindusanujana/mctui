@@ -5,7 +5,7 @@
 .auth-eyebrow{margin:0 0 10px;color:#7890b8;font-size:9px;font-weight:800;letter-spacing:.16em}
 .auth-card h1{margin:0;color:#10213d;font-size:30px;font-weight:700;letter-spacing:-.045em}
 .auth-description{max-width:310px;margin:12px auto 28px;color:#78869b;font-size:13px;line-height:1.8}
-.auth-google-button{display:flex;width:100%;min-height:52px;align-items:center;justify-content:center;gap:12px;border:1px solid #dce3ed;border-radius:10px;background:#fff;color:#25334a;font:600 13px inherit;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s}
+.auth-google-button{display:flex;width:100%;min-height:52px;align-items:center;justify-content:center;gap:12px;border:1px solid #dce3ed;border-radius:10px;background:#fff;color:#25334a;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s}
 .auth-google-button:hover{transform:translateY(-1px);border-color:#aebfe0;box-shadow:0 8px 22px rgba(20,48,92,.08)}
 .auth-google-button:disabled{opacity:.65;cursor:wait;transform:none}
 .auth-google-button svg{width:19px;height:19px;flex:none}
