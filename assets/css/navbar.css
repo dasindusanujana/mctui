@@ -111,3 +111,38 @@ body.homepage .nav-links>a.nav-project-cta:hover{transform:translateY(-2px);box-
     display:none;
   }
 }
+
+
+/* Mobile navigation: smooth open and close without display toggling */
+@media(max-width:900px){
+  .nav-links{
+    display:flex;
+    max-height:0;
+    overflow:hidden;
+    padding-top:0;
+    padding-bottom:0;
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(-10px);
+    pointer-events:none;
+    transition:max-height .36s cubic-bezier(.2,.7,.2,1),padding .28s ease,opacity .22s ease,transform .28s ease,visibility .28s;
+  }
+  .nav-links.is-open{
+    display:flex;
+    max-height:min(80vh,560px);
+    overflow-y:auto;
+    padding-top:12px;
+    padding-bottom:22px;
+    opacity:1;
+    visibility:visible;
+    transform:translateY(0);
+    pointer-events:auto;
+    animation:none;
+  }
+  .nav-links.is-open>a{animation:none}
+  .nav-menu-toggle span{transform-origin:center}
+  .nav-menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(7.5px) rotate(45deg)}
+  .nav-menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0;transform:scaleX(.4)}
+  .nav-menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-7.5px) rotate(-45deg)}
+}
+@media(prefers-reduced-motion:reduce){.nav-links{transition:none!important}}
