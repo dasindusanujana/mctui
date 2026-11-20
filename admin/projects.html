@@ -54,7 +54,7 @@
         </div>
         <div class="admin-table-wrap">
           <table class="admin-table">
-            <thead><tr><th>Project</th><th>Customer</th><th>Type / Package</th><th>Phone</th><th>Tracking code</th><th>Submitted</th><th>Status</th></tr></thead>
+            <thead><tr><th>Project</th><th>Customer</th><th>Type / Package</th><th>Phone</th><th>Customer email</th><th>Tracking code</th><th>Submitted</th><th>Status</th></tr></thead>
             <tbody id="projectsTableBody"><tr><td class="admin-empty" colspan="7">Loading project enquiries…</td></tr></tbody>
           </table>
         </div>
@@ -69,6 +69,8 @@
       </div>
       <div id="projectDetails" class="project-details"></div>
       <div class="project-update">
+        <label class="admin-field" for="modalCustomerEmail">Customer email</label>
+        <input class="admin-input" id="modalCustomerEmail" type="email" autocomplete="email" maxlength="254" required>
         <label class="admin-field" for="modalProjectStatus">Tracking status</label>
         <select class="admin-input" id="modalProjectStatus">
           <option>New</option><option>Reviewing</option><option>In Progress</option><option>Completed</option><option>Rejected</option>
