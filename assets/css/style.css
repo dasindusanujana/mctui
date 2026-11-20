@@ -25,7 +25,7 @@ img{max-width:100%;display:block}
 .nav-cta{background:var(--ink);color:#fff}
 .menu-toggle{display:none}
 .hero-section{padding-top:78px;padding-bottom:90px}
-.hero-grid{display:grid;grid-template-columns:1fr .94fr;gap:76px;align-items:center}
+.hero-grid{display:grid;grid-template-columns:minmax(0,760px);align-items:center}
 .eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 22px;color:var(--blue);font-size:10px;font-weight:700;letter-spacing:.17em}
 .eyebrow-line{width:26px;height:1px;background:var(--blue)}
 .hero-copy h1,.section-heading h2,.closing-inner h2{margin:0;font-size:clamp(42px,5.2vw,68px);line-height:1.12;letter-spacing:-.055em;font-weight:600}
@@ -38,23 +38,6 @@ img{max-width:100%;display:block}
 .text-link:hover{color:var(--blue);border-color:var(--blue)}
 .hero-note{display:flex;align-items:center;gap:9px;margin-top:54px;color:#737b89;font-size:11px}
 .status-dot{width:7px;height:7px;border-radius:50%;background:#39a67b}
-.hero-visual{padding:22px;background:#e9edf5;border:1px solid #dfe4ed;border-radius:16px}
-.visual-topline,.visual-caption{display:flex;justify-content:space-between;color:#737d90;font-size:9px;font-weight:600;letter-spacing:.13em}
-.visual-topline{padding:0 2px 17px}
-.visual-window{background:#fff;border:1px solid #dce1ea;border-radius:8px;overflow:hidden;box-shadow:0 18px 50px rgba(35,48,77,.08)}
-.window-bar{height:35px;background:#f4f5f8;border-bottom:1px solid #e8eaf0;display:flex;align-items:center;gap:5px;padding:0 12px}
-.window-bar i{width:6px;height:6px;border-radius:50%;background:#c7ccd6}
-.window-bar span{margin:auto;font-size:8px;color:#969dab}
-.window-content{padding:23px 25px 17px;min-height:350px;background:linear-gradient(135deg,#fff 0%,#f3f5fb 100%)}
-.mock-nav{display:flex;justify-content:space-between;font-size:7px;color:#727b8c;letter-spacing:.08em}
-.mock-nav b{color:#222b40;font-size:9px}
-.mock-hero{padding:52px 0 35px 9px}
-.mock-kicker{font-size:7px;letter-spacing:.17em;color:var(--blue);font-weight:700}
-.mock-heading{margin-top:12px;font-size:42px;line-height:1.04;letter-spacing:-.06em;font-weight:600;color:#202a42}
-.mock-heading em{font-style:normal;color:var(--blue)}
-.mock-button{display:inline-block;margin-top:19px;padding:8px 12px;background:var(--blue);color:#fff;border-radius:3px;font-size:8px}
-.mock-bottom{display:flex;justify-content:space-between;border-top:1px solid #e1e5ed;padding-top:12px;color:#929aaa;font-size:7px;letter-spacing:.12em}
-.visual-caption{padding:15px 2px 0}
 .intro-strip{background:var(--blue);color:#fff}
 .intro-strip-inner{min-height:92px;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .intro-strip p{font-size:17px;margin:0}
