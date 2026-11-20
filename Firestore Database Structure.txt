@@ -1,0 +1,11 @@
+mctui (Firebase Project)
+│
+└── Cloud Firestore
+    │
+    ├── users
+    ├── admins
+    ├── projects
+    ├── messages
+    ├── applications
+    ├── settings
+    └── notifications
