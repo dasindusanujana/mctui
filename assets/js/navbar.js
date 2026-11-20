@@ -31,6 +31,8 @@
       }
     });
 
+    document.documentElement.classList.add("mct-navigation-ready");
+
     const button = mount.querySelector(".nav-menu-toggle");
     const navigation = mount.querySelector(".nav-links");
     if (button && navigation) {
