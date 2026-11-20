@@ -3,7 +3,6 @@
 @media(max-width:480px){.container{width:calc(100% - 32px)}.hero-actions{align-items:flex-start;flex-direction:column;gap:17px}.values-grid,.services-grid{grid-template-columns:1fr}.value-card{min-height:0;padding:27px}.service-card{min-height:240px}.service-card h3{margin-top:38px}.process-list li{padding:20px 0}.process-list h3{font-size:16px}.closing-section{padding:70px 0}.closing-inner h2{font-size:39px}.footer-main{grid-template-columns:1fr;gap:28px}.footer-brand{grid-column:auto}.footer-bottom{font-size:9px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
-
-@media(max-width:1000px){.hero-grid{grid-template-columns:minmax(0,1fr);gap:38px}.mct-neural-visual{width:min(100%,560px);margin-inline:auto;min-height:440px}}
-@media(max-width:760px){.mct-neural-visual{min-height:390px;padding:20px 14px 26px;border-radius:17px}.neural-art{width:min(100%,390px)}.neural-brand-name{font-size:48px}.neural-brand-full{font-size:9px;letter-spacing:.2em}}
-@media(max-width:480px){.mct-neural-visual{min-height:350px;padding:12px 8px 25px}.neural-art{width:100%}.neural-brand-name{font-size:42px}.neural-brand-full{font-size:8px}.neural-caption{font-size:7px}}
+@media(max-width:1000px){.hero-grid{grid-template-columns:minmax(0,1fr);gap:36px}.mct-logo-frame{width:min(100%,390px)}}
+@media(max-width:760px){.mct-logo-frame{width:min(100%,350px);border-radius:18px}}
+@media(max-width:480px){.mct-logo-frame{width:min(100%,310px);border-radius:15px}}
