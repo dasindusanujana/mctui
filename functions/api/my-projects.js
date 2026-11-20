@@ -85,33 +85,25 @@ export async function onRequestPost({ request, env }) {
 
     const accessToken = await getGoogleAccessToken(serviceAccount);
     const queryUrl = "https://firestore.googleapis.com/v1/projects/mct-project-hub/databases/(default)/documents:runQuery";
-    const filters = [{
-      fieldFilter: {
-        field: { fieldPath: "userId" },
-        op: "EQUAL",
-        value: { stringValue: user.uid }
-      }
-    }];
-    // A separately verified account using the original submission email can also find the project.
-    // Admin-edited contact email is deliberately not used as an ownership field.
-    if (user.emailVerified && user.email) {
-      filters.push({
-        fieldFilter: {
-          field: { fieldPath: "submittedEmail" },
-          op: "EQUAL",
-          value: { stringValue: user.email }
-        }
-      });
+    // Tracking ownership follows the current customer email stored on the project.
+    // Main Admin can change userEmail; the verified account matching that value gains access.
+    if (!user.emailVerified || !user.email) {
+      return json({ error: "Please verify your sign-in email before viewing project tracking." }, 403);
     }
+    const filter = {
+      fieldFilter: {
+        field: { fieldPath: "userEmail" },
+        op: "EQUAL",
+        value: { stringValue: user.email }
+      }
+    };
     const queryResponse = await fetch(queryUrl, {
       method: "POST",
       headers: { "Authorization": "Bearer " + accessToken, "Content-Type": "application/json" },
       body: JSON.stringify({
         structuredQuery: {
           from: [{ collectionId: "projects" }],
-          where: filters.length === 1 ? filters[0] : {
-            compositeFilter: { op: "OR", filters }
-          }
+          where: filter
         }
       })
     });
