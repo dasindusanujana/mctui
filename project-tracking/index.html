@@ -4,16 +4,97 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f8fa">
+  <meta name="description" content="View your MCT Corporation project enquiries and track their progress.">
+  <meta name="robots" content="noindex,nofollow">
   <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
-  <title>Project Tracking | MCT Corporation</title>
+  <title>My Projects | MCT Corporation</title>
   <link rel="stylesheet" href="/assets/css/navbar.css">
+  <style>
+    @font-face{font-family:"HONOR Sans";src:url("/assets/fonts/honor-sans/HONORSans-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+    @font-face{font-family:"HONOR Sans";src:url("/assets/fonts/honor-sans/HONORSans-Medium.ttf") format("truetype");font-weight:500;font-display:swap}
+    *{box-sizing:border-box}
+    body{margin:0;background:#f7f8fa;color:#14213a;font-family:"HONOR Sans",sans-serif}
+    .tracking-hero{padding:76px 24px 65px;background:linear-gradient(110deg,rgba(4,17,43,.96),rgba(8,39,91,.82)),url("/assets/images/Neon%20Blue%20Cyber%20Grid%20Horizon.webp") center/cover;color:#fff}
+    .tracking-wrap{width:min(1080px,calc(100% - 40px));margin:auto}
+    .tracking-eyebrow{margin:0 0 12px;color:#91afff;font-size:10px;font-weight:600;letter-spacing:.17em}
+    .tracking-hero h1{margin:0;font-size:clamp(38px,6vw,62px);letter-spacing:-.055em}
+    .tracking-hero p:last-child{max-width:600px;color:#c7d3e8;font-size:13px;line-height:1.8}
+    .tracking-main{padding:42px 0 90px}
+    .tracking-account{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px;padding:18px 20px;border:1px solid #e5eaf2;border-radius:13px;background:#fff}
+    .tracking-account small{display:block;margin-bottom:5px;color:#8793a7;font-size:9px;letter-spacing:.12em}
+    .tracking-account strong{font-size:12px;overflow-wrap:anywhere}
+    .tracking-button{min-height:40px;padding:0 15px;border:0;border-radius:8px;background:#1d5dff;color:#fff;font:600 11px "HONOR Sans",sans-serif;cursor:pointer}
+    .tracking-button.secondary{border:1px solid #dce3ee;background:#fff;color:#4b5b74}
+    .tracking-button:disabled{opacity:.55;cursor:wait}
+    .tracking-message{padding:18px;border:1px solid #e5eaf2;border-radius:12px;background:#fff;color:#65738a;font-size:12px;line-height:1.7}
+    .tracking-message.error{border-color:#f0ceca;background:#fff7f6;color:#a33c36}
+    .tracking-list{display:grid;gap:13px}
+    .tracking-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding:21px;border:1px solid #e5eaf2;border-radius:13px;background:#fff;box-shadow:0 8px 26px rgba(20,43,82,.035)}
+    .tracking-card h2{margin:0 0 10px;font-size:17px;letter-spacing:-.025em}
+    .tracking-meta{display:flex;flex-wrap:wrap;gap:8px 19px;color:#7d899c;font-size:10px}
+    .tracking-code{margin-top:12px;color:#315ed0;font-size:10px;font-weight:600;overflow-wrap:anywhere}
+    .tracking-status{display:inline-flex;align-items:center;margin-top:12px;padding:6px 9px;border-radius:20px;background:#edf2ff;color:#3159c9;font-size:9px;font-weight:600}
+    .tracking-status.completed{background:#eaf8f0;color:#23754b}
+    .tracking-status.rejected{background:#fff0ef;color:#a73c36}
+    .tracking-status.in-progress{background:#fff6e7;color:#946016}
+    .tracking-view{min-width:88px}
+    .tracking-modal{width:min(620px,calc(100% - 28px));max-height:min(82vh,760px);overflow:auto;padding:0;border:1px solid #e2e8f1;border-radius:16px;background:#fff;color:#17243a;box-shadow:0 25px 90px #061a4233}
+    .tracking-modal::backdrop{background:#07152c99;backdrop-filter:blur(4px)}
+    .tracking-modal-head{display:flex;justify-content:space-between;align-items:start;gap:15px;padding:22px 24px;border-bottom:1px solid #edf0f5}
+    .tracking-modal-head h2{margin:5px 0 0;font-size:21px}
+    .tracking-close{width:32px;height:32px;border:1px solid #e4e9f1;border-radius:50%;background:#fff;color:#5c6980;font-size:20px;cursor:pointer}
+    .tracking-details{display:grid;grid-template-columns:1fr 1fr;gap:13px;padding:22px 24px}
+    .tracking-detail{min-width:0;padding:12px;border:1px solid #edf0f4;border-radius:9px}
+    .tracking-detail.full{grid-column:1/-1}
+    .tracking-detail span{display:block;margin-bottom:6px;color:#8994a6;font-size:9px}
+    .tracking-detail strong{display:block;color:#25334c;font-size:11px;line-height:1.7;overflow-wrap:anywhere;white-space:pre-wrap}
+    .tracking-update{margin:0 24px 24px;padding:16px;border-radius:10px;background:#f4f7ff}
+    .tracking-update h3{margin:0 0 8px;font-size:12px}
+    .tracking-update p{margin:0;color:#586985;font-size:11px;line-height:1.8;white-space:pre-wrap}
+    @media(max-width:620px){.tracking-wrap{width:calc(100% - 30px)}.tracking-hero{padding:58px 0 48px}.tracking-main{padding:26px 0 60px}.tracking-card{grid-template-columns:1fr;gap:14px}.tracking-view{width:100%}.tracking-details{grid-template-columns:1fr;padding:16px}.tracking-detail.full{grid-column:auto}.tracking-modal-head{padding:18px}.tracking-update{margin:0 16px 16px}}
+  </style>
 </head>
 <body>
   <a class="nav-skip-link" href="#main-content">Skip to content</a>
   <div data-site-navbar></div>
-  <main id="main-content"></main>
+  <header class="tracking-hero">
+    <div class="tracking-wrap">
+      <p class="tracking-eyebrow">MCT CORPORATION · PROJECT UNIT</p>
+      <h1>My Projects</h1>
+      <p>See the projects you submitted to MCT and follow each project's progress with your personal account.</p>
+    </div>
+  </header>
+  <main id="main-content" class="tracking-main">
+    <div class="tracking-wrap">
+      <section id="trackingSignedOut" class="tracking-message" hidden>
+        <strong>Sign in to view your projects.</strong><br>
+        Your project enquiries are linked securely to the MCT account you used when submitting them.
+        <p><a id="trackingSignIn" href="/auth/signin.html?next=%2Fproject-tracking%2F">Sign in to your MCT account ↗</a></p>
+      </section>
+      <section id="trackingDashboard" hidden>
+        <div class="tracking-account">
+          <div><small>SIGNED IN ACCOUNT</small><strong id="trackingEmail"></strong></div>
+          <button class="tracking-button secondary" id="trackingRefresh" type="button">Refresh projects</button>
+        </div>
+        <div id="trackingFeedback" class="tracking-message" role="status" aria-live="polite">Loading your projects…</div>
+        <div id="trackingList" class="tracking-list"></div>
+      </section>
+    </div>
+  </main>
+  <dialog id="trackingModal" class="tracking-modal" aria-labelledby="trackingModalTitle">
+    <div class="tracking-modal-head">
+      <div><p class="tracking-eyebrow">PROJECT DETAILS</p><h2 id="trackingModalTitle">Project status</h2></div>
+      <button class="tracking-close" id="trackingClose" type="button" aria-label="Close">×</button>
+    </div>
+    <div id="trackingDetails" class="tracking-details"></div>
+    <section class="tracking-update">
+      <h3>MCT team update</h3>
+      <p id="trackingAdminMessage">No additional update has been added yet.</p>
+    </section>
+  </dialog>
   <div data-site-footer></div>
   <script src="/assets/js/navbar.js" defer></script>
   <script src="/assets/js/footer.js" defer></script>
+  <script type="module" src="/assets/js/project-tracking.js"></script>
 </body>
 </html>
