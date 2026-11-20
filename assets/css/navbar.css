@@ -86,3 +86,28 @@ body.homepage .nav-links>a.nav-project-cta:hover{transform:translateY(-2px);box-
 @media(prefers-reduced-motion:reduce){
   .site-header--glass{transition:none}
 }
+
+
+/* Clear active-page indicator for the shared navigation on every page */
+.nav-links>a[aria-current="page"]:not(.nav-project-cta){
+  color:#1d5dff;
+  font-weight:700;
+}
+.nav-links>a:not(.nav-project-cta)::after{
+  height:2px;
+  border-radius:99px;
+}
+.nav-links>a[aria-current="page"]:not(.nav-project-cta)::after{
+  transform:scaleX(1);
+  box-shadow:0 0 8px rgba(29,93,255,.22);
+}
+@media(max-width:900px){
+  .nav-links>a[aria-current="page"]:not(.nav-project-cta){
+    padding-left:12px;
+    border-left:2px solid #1d5dff;
+    background:linear-gradient(90deg,rgba(29,93,255,.07),transparent 72%);
+  }
+  .nav-links>a[aria-current="page"]:not(.nav-project-cta)::after{
+    display:none;
+  }
+}
