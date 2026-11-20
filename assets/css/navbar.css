@@ -1,3 +1,4 @@
+@font-face{font-family:"HONOR Sans";src:url("../fonts/honor-sans/HONORSans-Regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
 .site-header{position:relative;z-index:100;width:100%;background:rgba(247,248,250,.97);border-bottom:1px solid #e4e7ec}
 .nav-container{width:min(1160px,calc(100% - 48px));min-height:82px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:28px}
 .nav-brand{display:inline-flex;align-items:center;gap:10px;flex:none;color:#171b26;text-decoration:none;font-family:"HONOR Sans",sans-serif;font-weight:700;letter-spacing:.08em}
