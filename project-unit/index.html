@@ -83,6 +83,7 @@
             <div class="pu-submit-area">
               <p>By submitting, you agree that MCT Corporation may contact you about this project enquiry.</p>
               <div class="cf-turnstile" data-sitekey="0x4AAAAAAGKaruczJWG7cGYD" data-theme="light"></div>
+              <div id="projectSignInNotice" class="pu-submission-message" role="status" aria-live="polite" hidden>Project submission requires a signed-in MCT account. <a id="projectSignInLink" href="/auth/signin.html?next=%2Fproject-unit%2F">Sign in with Google</a>.</div>
               <div id="submissionMessage" class="pu-submission-message" role="status" aria-live="polite" hidden></div>
               <button class="pu-submit" type="submit">Submit Project Enquiry <span>↗</span></button>
               <small class="pu-submit-note">Your details are securely submitted to MCT Corporation.</small>
@@ -97,7 +98,6 @@
   <script src="../assets/js/navbar.js" defer></script>
   <script src="../assets/js/footer.js" defer></script>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-  <script type="module" src="../assets/js/firebase.js"></script>
-  <script src="../assets/js/project-unit.js" defer></script>
+  <script type="module" src="../assets/js/project-unit.js"></script>
 </body>
 </html>
