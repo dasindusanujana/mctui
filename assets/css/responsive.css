@@ -38,3 +38,82 @@
  body.homepage .closing-section{padding:68px 0}
 }
 @media(hover:none){body.homepage .service-card:hover,body.homepage .value-card:hover,body.homepage .audience-card:hover{transform:none;box-shadow:0 8px 28px rgba(17,31,61,.035)}}
+
+
+/* =========================================================
+   MCT Corporation — shared responsive foundation
+   Loaded on every page through the shared navigation loader.
+   ========================================================= */
+:root{--mct-page-gutter:clamp(16px,4vw,40px)}
+html{width:100%;max-width:100%;overflow-x:clip;scroll-padding-top:92px}
+body{width:100%;max-width:100%;min-width:0;overflow-x:clip}
+*,*::before,*::after{min-width:0}
+img,picture,video,canvas,iframe,svg{max-width:100%}
+img,video{height:auto}
+iframe{border:0}
+button,input,select,textarea{max-width:100%;font:inherit}
+input,select,textarea{min-width:0}
+textarea{resize:vertical}
+pre,code{max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere}
+table{max-width:100%;border-collapse:collapse}
+th,td{overflow-wrap:anywhere}
+a,button{touch-action:manipulation}
+h1,h2,h3,h4,h5,h6,p,li,a,button,label{overflow-wrap:anywhere}
+.container,.page-container,.content-container,.content-wrap,.section-container,.main-container{
+  width:min(100% - (var(--mct-page-gutter) * 2),1200px);
+  margin-inline:auto;
+}
+.grid,.cards-grid,.card-grid,.features-grid,.services-grid,.projects-grid,.solutions-grid,.stats-grid,.dashboard-grid,.admin-grid,.form-grid,.content-grid,.two-column,.three-column{
+  min-width:0;
+}
+.grid>*,.cards-grid>*,.card-grid>*,.features-grid>*,.services-grid>*,.projects-grid>*,.solutions-grid>*,.stats-grid>*,.dashboard-grid>*,.admin-grid>*,.form-grid>*,.content-grid>*,.two-column>*,.three-column>*{
+  min-width:0;max-width:100%;
+}
+button,.button,.btn,[role="button"]{min-height:42px}
+:focus-visible{scroll-margin-block:100px}
+@media(max-width:1024px){
+  html{scroll-padding-top:82px}
+  .container,.page-container,.content-container,.content-wrap,.section-container,.main-container{
+    width:min(100% - 40px,1200px);
+  }
+  .cards-grid,.card-grid,.features-grid,.services-grid,.projects-grid,.solutions-grid,.stats-grid,.dashboard-grid,.admin-grid,.content-grid,.three-column{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .two-column{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,44px)}
+  .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .table-wrap,.table-responsive,.data-table-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
+@media(max-width:760px){
+  html{scroll-padding-top:74px}
+  .container,.page-container,.content-container,.content-wrap,.section-container,.main-container{
+    width:calc(100% - 32px);
+  }
+  .cards-grid,.card-grid,.features-grid,.services-grid,.projects-grid,.solutions-grid,.stats-grid,.dashboard-grid,.admin-grid,.content-grid,.two-column,.three-column,.form-grid{
+    grid-template-columns:minmax(0,1fr);
+  }
+  .section,.page-section,.section-space{padding-block:clamp(44px,9vw,72px)}
+  .section-header,.section-heading,.page-heading{max-width:100%}
+  .page-heading h1,h1{font-size:clamp(2rem,7vw,3.25rem);line-height:1.12}
+  h2{font-size:clamp(1.55rem,5.4vw,2.35rem);line-height:1.18}
+  .button-row,.button-group,.actions-row{flex-wrap:wrap;gap:10px}
+  .button-row>* ,.button-group>* ,.actions-row>*{max-width:100%}
+  .form-row,.field-row{grid-template-columns:minmax(0,1fr)}
+  input,select,textarea{font-size:16px}
+  .table-wrap,.table-responsive,.data-table-wrap{width:100%;overflow-x:auto}
+  table{min-width:560px}
+  dialog,.modal,.modal-dialog,.popup{max-width:calc(100vw - 24px)}
+}
+@media(max-width:480px){
+  .container,.page-container,.content-container,.content-wrap,.section-container,.main-container{width:calc(100% - 28px)}
+  .button-row,.button-group,.actions-row{align-items:stretch;flex-direction:column}
+  .button-row>* ,.button-group>* ,.actions-row>*{width:100%}
+  .card,.panel,.surface{border-radius:14px}
+  .modal,.modal-dialog,.popup{padding:18px}
+}
+@media(hover:none){
+  .card:hover,.service-card:hover,.project-card:hover,.feature-card:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
