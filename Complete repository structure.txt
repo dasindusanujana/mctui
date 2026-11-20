@@ -76,9 +76,12 @@ mctui/
 └── README.md
 
 SHARED NAVBAR
-- components/navbar.html is the one source of truth for the navigation markup.
-- assets/css/navbar.css contains its shared styling, HONOR Sans font declaration and responsive mobile menu styles.
-- assets/js/navbar.js fetches the shared HTML and inserts it into each page's <div data-site-navbar></div> mount point.
+- components/navbar.html
+├── footer.html is the one source of truth for the navigation markup.
+- assets/css/navbar.css
+│   ├── footer.css contains its shared styling, HONOR Sans font declaration and responsive mobile menu styles.
+- assets/js/navbar.js
+│   ├── footer.js fetches the shared HTML and inserts it into each page's <div data-site-navbar></div> mount point.
 - navbar.js resolves the repository root from its own script URL, so nested pages can use the same component.
 - The current page is marked with aria-current="page".
 - To change navigation labels, links or the CTA, edit components/navbar.html once; the change is shared across all pages.
@@ -101,3 +104,11 @@ HONOR Sans is the only approved website font family.
 HOMEPAGE HERO
 - The decorative browser mockup / DIGITAL STUDIO visual from the homepage hero has been removed at the user's request.
 - The homepage hero now uses the text-led layout only.
+
+
+SHARED FOOTER
+- components/footer.html is the single source of truth for the footer markup.
+- assets/css/footer.css contains the shared footer layout and responsive styles.
+- assets/js/footer.js loads the shared footer into each page's <div data-site-footer></div> mount point and updates the copyright year automatically.
+- Every public, app, project-unit, authentication and admin HTML page loads the same footer component using the correct relative script path.
+- To change footer content, contact details or links, edit components/footer.html once; the change is shared across all pages.
