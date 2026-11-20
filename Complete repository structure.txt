@@ -1,27 +1,33 @@
+MCT CORPORATION WEBSITE — COMPLETE REPOSITORY STRUCTURE
+Repository: dasindusanujana/mctui
+Branch: main
+Hosting: Cloudflare Pages
+
 mctui/
 │
-├── index.html
-├── about.html
-├── services.html
-├── solutions.html
-├── projects.html
-├── contact.html
-├── legal.html
-├── 404.html
+├── index.html                         # Homepage
+├── about.html                         # About MCT
+├── services.html                      # Services
+├── solutions.html                     # Digital solutions
+├── projects.html                      # Projects / portfolio
+├── contact.html                       # Contact page
+├── legal.html                         # Privacy, terms and legal information
+├── 404.html                           # Custom not-found page
 │
 ├── components/
-│   ├── navbar.html                 # Single shared navigation markup
-│   └── footer.html                 # Single shared footer markup
+│   ├── navbar.html                     # Shared navigation markup
+│   ├── footer.html                     # Shared footer markup
+│   └── scroll.html                     # Shared scroll-progress component
 │
 ├── apps/
-│   └── index.html
+│   └── index.html                      # MCT Apps page
 │
 ├── project-unit/
-│   └── index.html
+│   └── index.html                      # Project request form
 │
 ├── auth/
-│   ├── signin.html
-│   └── signup.html
+│   ├── signin.html                     # Sign-in page
+│   └── signup.html                     # Sign-up page
 │
 ├── admin/
 │   ├── index.html
@@ -33,21 +39,23 @@ mctui/
 │
 ├── assets/
 │   ├── css/
-│   │   ├── style.css
-│   │   ├── responsive.css
-│   │   ├── animations.css
-│   │   ├── navbar.css               # Shared responsive navbar styles
-│   │   └── footer.css               # Shared footer styles
+│   │   ├── style.css                   # Main website styles
+│   │   ├── responsive.css               # Shared desktop, tablet and mobile rules
+│   │   ├── animations.css               # Animation styles
+│   │   ├── navbar.css                   # Shared navbar and mobile menu styles
+│   │   ├── footer.css                   # Shared footer styles
+│   │   └── scroll.css                   # Branded scrollbar and scroll progress styles
 │   │
 │   ├── js/
-│   │   ├── main.js
-│   │   ├── navigation.js
-│   │   ├── navbar.js                # Loads shared navbar on every page
-│   │   └── footer.js                # Loads shared footer on every page
-│   │   ├── firebase.js
-│   │   ├── auth.js
-│   │   ├── project-unit.js
-│   │   └── admin.js
+│   │   ├── main.js                      # Homepage interactions and animations
+│   │   ├── navigation.js                # Page navigation helpers
+│   │   ├── navbar.js                    # Loads shared navbar and shared UI assets
+│   │   ├── footer.js                    # Shared footer loader
+│   │   ├── scroll.js                    # Scroll progress behaviour
+│   │   ├── firebase.js                  # Firebase initialization
+│   │   ├── auth.js                      # Authentication logic
+│   │   ├── project-unit.js               # Project Unit form logic
+│   │   └── admin.js                     # Admin functionality
 │   │
 │   ├── fonts/
 │   │   └── honor-sans/
@@ -62,36 +70,58 @@ mctui/
 │   │       ├── HONORSans-Heavy.ttf
 │   │       └── LICENSE.txt
 │   │
-│   ├── images/
-│   │   ├── logo.jpg
-│   │   ├── hero/
-│   │   ├── services/
-│   │   └── projects/
+│   ├── icons/
+│   │   ├── logo.jpg                    # MCT brand logo
+│   │   └── favicon.svg                 # Circular logo favicon
 │   │
-│   └── icons/
+│   └── images/
+│       ├── Neon Blue Cyber Grid Horizon.webp  # Homepage hero background
+│       ├── hero/
+│       ├── services/
+│       └── projects/
 │
 ├── seo/
 │   ├── robots.txt
 │   └── sitemap.xml
 │
-├── Complete repository structure.txt
-├── Firestore Database Structure.txt
-└── README.md
+├── Complete repository structure.txt   # This documentation file
+├── Firestore Database Structure.txt    # Firestore collection documentation
+└── README.md                            # Project overview
 
 SHARED NAVBAR
 - components/navbar.html is the single source of truth for navigation markup.
-- assets/css/navbar.css contains shared navbar styling, HONOR Sans declaration and responsive mobile menu styles.
-- assets/js/navbar.js loads the shared navigation into each page's <div data-site-navbar></div> mount point.
-- The current page is marked with aria-current="page".
-- Edit components/navbar.html once to update navigation labels, links or the CTA across all pages.
+- assets/css/navbar.css contains the shared navbar, sticky glass appearance and responsive menu styles.
+- assets/js/navbar.js loads the shared navbar into each page using the [data-site-navbar] mount.
+- The shared loader also loads the global responsive stylesheet and scroll UI assets.
+- The current page receives its active navigation indicator.
+- The Project Unit page can omit the Start Project navigation CTA where configured.
+- Edit components/navbar.html to update shared navigation content.
 
 SHARED FOOTER
 - components/footer.html is the single source of truth for footer markup.
-- assets/css/footer.css contains shared footer layout and responsive styles.
-- assets/js/footer.js loads the shared footer into each page's <div data-site-footer></div> mount point.
+- assets/css/footer.css contains shared footer styling.
+- assets/js/footer.js loads the footer into each page using the [data-site-footer] mount.
 - The copyright year is updated automatically.
-- All 17 HTML pages (public, apps, project-unit, authentication and admin) include the shared footer mount and load the script with the correct relative path.
-- Edit components/footer.html once to update footer content, contact details or links across all pages.
+- Edit components/footer.html to update footer content, contact details or links.
+
+SHARED SCROLL UI
+- components/scroll.html contains the shared scroll-progress markup.
+- assets/css/scroll.css styles the branded browser scrollbar and top scroll-progress indicator.
+- assets/js/scroll.js calculates and updates scroll progress.
+- assets/js/navbar.js loads the shared scroll component and its stylesheet/script across pages.
+- The progress indicator responds to scrolling, resizing and content-size changes.
+
+RESPONSIVE DESIGN
+- assets/css/responsive.css provides shared responsive rules for desktop, tablet and mobile layouts.
+- The shared navbar loader loads the responsive stylesheet.
+- Pages should retain their viewport meta tag and use responsive layouts.
+- Homepage-specific responsive refinements remain in the relevant homepage stylesheets.
+- Reduced-motion preferences should be respected by animations and interactions.
+
+HOMEPAGE HERO
+- The homepage uses a text-led hero layout.
+- The hero background uses assets/images/Neon Blue Cyber Grid Horizon.webp.
+- The hero presents MCT Corporation's digital services and links to Project Unit and the services section.
 
 TECHNOLOGY STACK
 - HTML5
@@ -101,20 +131,17 @@ TECHNOLOGY STACK
 - Firebase Cloud Firestore
 - Firebase Storage
 - Cloudflare Pages
-- Cloudflare Turnstile
 - Cloudflare DNS
+- Cloudflare Turnstile
 
-No PHP, Node.js, Python, or additional backend language is planned.
-HONOR Sans is the only approved website font family.
+DESIGN SYSTEM
+- Brand: MCT Corporation (Micro Central Technology).
+- Main visual direction: clean, premium, minimal and modern.
+- Brand colours include navy (#061A42) and blue (#1D5DFF).
+- HONOR Sans is the approved website font family.
 
-HOMEPAGE HERO
-- The decorative browser mockup / DIGITAL STUDIO visual from the homepage hero has been removed at the user's request.
-- The homepage hero now uses the text-led layout only.
-
-
-SHARED FOOTER
-- components/footer.html is the single source of truth for the footer markup.
-- assets/css/footer.css contains the shared footer layout and responsive styles.
-- assets/js/footer.js loads the shared footer into each page's <div data-site-footer></div> mount point and updates the copyright year automatically.
-- Every public, app, project-unit, authentication and admin HTML page loads the same footer component using the correct relative script path.
-- To change footer content, contact details or links, edit components/footer.html once; the change is shared across all pages.
+MAINTENANCE NOTES
+- Keep shared components in the components/ directory.
+- Keep stylesheets in assets/css/ and JavaScript files in assets/js/.
+- Update this structure document whenever repository files or directories are added, removed or renamed.
+- Preserve existing Firebase configuration and working authentication flows when making unrelated UI changes.
