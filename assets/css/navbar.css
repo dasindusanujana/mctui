@@ -48,3 +48,12 @@ html,body{margin:0;padding:0}
  .site-header,.nav-links.is-open,.nav-links.is-open>a,::view-transition-old(root),::view-transition-new(root){animation:none!important}
  .nav-links>a:not(.nav-project-cta)::after,.nav-menu-toggle span{transition:none}
 }
+
+
+/* Homepage navigation finishing details */
+body.homepage .site-header{backdrop-filter:saturate(150%) blur(14px);background:rgba(250,251,253,.88);border-bottom-color:rgba(220,226,237,.8)}
+body.homepage .nav-links>a{font-size:12px;letter-spacing:.005em}
+body.homepage .nav-links>a:not(.nav-project-cta)::after{height:2px;border-radius:2px}
+body.homepage .nav-links>a.nav-project-cta{border-radius:8px;box-shadow:0 5px 14px rgba(6,26,66,.12);transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
+body.homepage .nav-links>a.nav-project-cta:hover{transform:translateY(-2px);box-shadow:0 9px 20px rgba(29,93,255,.2)}
+@media(prefers-reduced-motion:reduce){body.homepage .nav-links>a.nav-project-cta{transition:none}}
