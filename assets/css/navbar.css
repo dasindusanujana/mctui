@@ -57,3 +57,32 @@ body.homepage .nav-links>a:not(.nav-project-cta)::after{height:2px;border-radius
 body.homepage .nav-links>a.nav-project-cta{border-radius:8px;box-shadow:0 5px 14px rgba(6,26,66,.12);transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
 body.homepage .nav-links>a.nav-project-cta:hover{transform:translateY(-2px);box-shadow:0 9px 20px rgba(29,93,255,.2)}
 @media(prefers-reduced-motion:reduce){body.homepage .nav-links>a.nav-project-cta{transition:none}}
+
+
+/* Shared sticky glass navigation — applies to every page using components/navbar.html */
+.site-header--glass{
+  position:sticky;
+  top:0;
+  isolation:isolate;
+  background:rgba(247,248,250,.78);
+  -webkit-backdrop-filter:saturate(165%) blur(18px);
+  backdrop-filter:saturate(165%) blur(18px);
+  border-bottom:1px solid rgba(220,226,237,.68);
+  box-shadow:0 5px 22px rgba(8,24,55,.045);
+  transition:background .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+.site-header--glass .nav-links{
+  background:transparent;
+}
+@media(max-width:900px){
+  .site-header--glass .nav-links{
+    background:rgba(247,248,250,.94);
+    -webkit-backdrop-filter:saturate(165%) blur(18px);
+    backdrop-filter:saturate(165%) blur(18px);
+    border-bottom:1px solid rgba(220,226,237,.72);
+    box-shadow:0 14px 24px rgba(8,24,55,.07);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .site-header--glass{transition:none}
+}
