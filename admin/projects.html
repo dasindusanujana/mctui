@@ -61,6 +61,27 @@
       </section>
       <p class="admin-muted">Customer information is confidential. Only use it to respond to project enquiries.</p>
     </section>
+
+    <dialog class="project-modal" id="projectModal" aria-labelledby="projectModalTitle">
+      <div class="project-modal-head">
+        <div><p class="admin-eyebrow">PROJECT ENQUIRY</p><h2 id="projectModalTitle">Project details</h2></div>
+        <button class="project-modal-close" id="closeProjectModal" type="button" aria-label="Close">×</button>
+      </div>
+      <div id="projectDetails" class="project-details"></div>
+      <div class="project-update">
+        <label class="admin-field" for="modalProjectStatus">Tracking status</label>
+        <select class="admin-input" id="modalProjectStatus">
+          <option>New</option><option>Reviewing</option><option>In Progress</option><option>Completed</option><option>Rejected</option>
+        </select>
+        <label class="admin-field" for="modalAdminMessage">Message for customer</label>
+        <textarea class="admin-input project-message" id="modalAdminMessage" maxlength="1200" placeholder="Write an update that the customer can see on the tracking page…"></textarea>
+        <p id="projectModalError" class="admin-alert" role="alert" hidden></p>
+        <div class="project-modal-actions">
+          <span id="projectModalSaveNote" class="admin-muted"></span>
+          <button class="admin-primary" id="saveProjectUpdate" type="button">Save updates</button>
+        </div>
+      </div>
+    </dialog>
   </main>
   <div data-site-footer></div>
   <script src="../assets/js/navbar.js" defer></script>
