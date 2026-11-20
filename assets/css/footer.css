@@ -23,6 +23,6 @@ body.homepage .footer-column a:hover{transform:translateX(3px)}
 @media(prefers-reduced-motion:reduce){body.homepage .footer-column a,body.homepage .footer-bottom a{transition:none}}
 
 
-/* Footer brand logo — vector lockup designed for the dark footer */
-.footer-brand .footer-brand-logo{display:block;width:min(215px,100%);height:auto;max-height:42px;object-fit:contain;object-position:left center}
-@media(max-width:700px){.footer-brand .footer-brand-logo{width:min(205px,100%);max-height:39px}}
+/* Footer brand logo — MCT wordmark matched to navlog.png and tuned for the dark footer */
+.footer-brand .footer-brand-logo{display:block;width:min(255px,100%);height:auto;max-height:58px;object-fit:contain;object-position:left center}
+@media(max-width:700px){.footer-brand .footer-brand-logo{width:min(235px,100%);max-height:52px}}
