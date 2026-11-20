@@ -1,0 +1,52 @@
+@font-face{font-family:"HONOR Sans";src:url("../fonts/honor-sans/HONORSans-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"HONOR Sans";src:url("../fonts/honor-sans/HONORSans-Medium.ttf") format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:"HONOR Sans";src:url("../fonts/honor-sans/HONORSans-Demibold.ttf") format("truetype");font-weight:600;font-display:swap}
+.project-tracking-page{margin:0;background:#f7f8fa;color:#111a2c;font-family:"HONOR Sans",sans-serif}
+.project-tracking-page *{box-sizing:border-box}
+.tracking-container{width:min(1120px,calc(100% - 48px));margin-inline:auto}
+.tracking-hero{position:relative;isolation:isolate;overflow:hidden;padding:100px 0 76px;background:linear-gradient(135deg,#f8faff 0%,#eef3ff 52%,#f8f9fc 100%)}
+.tracking-hero::before{content:"";position:absolute;inset:0;z-index:-2;background-image:linear-gradient(rgba(29,93,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(29,93,255,.035) 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(90deg,#000,transparent 88%)}
+.tracking-hero::after{content:"";position:absolute;z-index:-1;width:520px;height:520px;right:-155px;top:-190px;border:1px solid rgba(29,93,255,.12);border-radius:50%;box-shadow:0 0 0 54px rgba(29,93,255,.025),0 0 0 108px rgba(29,93,255,.02)}
+.tracking-eyebrow,.section-kicker,.lookup-kicker{display:flex;align-items:center;gap:9px;margin:0;color:#3159d9;font-size:10px;font-weight:600;letter-spacing:.16em}
+.tracking-eyebrow span{width:7px;height:7px;border-radius:50%;background:#1d5dff;box-shadow:0 0 0 4px rgba(29,93,255,.1)}
+.tracking-hero h1{margin:24px 0 15px;font-size:clamp(48px,7vw,82px);font-weight:600;line-height:1.02;letter-spacing:-.065em}
+.tracking-hero h1 span{color:#3159d9}
+.tracking-intro{max-width:610px;margin:0;color:#687386;font-size:15px;line-height:1.9}
+.tracking-lookup{position:relative;max-width:760px;margin-top:42px;padding:27px 30px 25px;border:1px solid rgba(215,224,242,.9);border-radius:18px;background:rgba(255,255,255,.88);box-shadow:0 22px 60px rgba(28,54,105,.08);backdrop-filter:blur(12px)}
+.lookup-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:23px}
+.lookup-kicker{font-size:9px;color:#7c879a}
+.lookup-heading h2{margin:7px 0 0;font-size:22px;letter-spacing:-.04em;font-weight:600}
+.lookup-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#edf2ff;color:#3159d9;font-size:21px}
+.tracking-form label{display:block;margin-bottom:9px;color:#35415a;font-size:12px;font-weight:600}
+.tracking-input-row{display:flex;gap:10px}
+.tracking-input-row input{flex:1;min-width:0;height:50px;padding:0 15px;border:1px solid #dfe4ed;border-radius:8px;background:#f6f7fa;color:#687386;font:inherit;font-size:13px}
+.tracking-input-row input::placeholder{color:#9aa3b2}
+.tracking-input-row button{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-width:160px;padding:0 18px;border:0;border-radius:8px;background:#1d5dff;color:#fff;font:inherit;font-size:12px;font-weight:600;opacity:.55;cursor:not-allowed}
+.lookup-note{display:flex;align-items:flex-start;gap:8px;margin:13px 0 0;color:#7a8495;font-size:10px;line-height:1.7}
+.lookup-note span{display:grid;place-items:center;flex:none;width:15px;height:15px;border:1px solid #aeb9ce;border-radius:50%;font-size:9px}
+.tracking-meta{display:flex;flex-wrap:wrap;gap:22px;margin-top:22px;color:#7b8596;font-size:10px}
+.tracking-meta span{display:flex;align-items:center;gap:8px}
+.tracking-meta i{width:6px;height:6px;border-radius:50%;background:#31b88a}
+.tracking-orbit{position:absolute;z-index:-1;border:1px solid rgba(49,89,217,.08);border-radius:50%;pointer-events:none}
+.tracking-orbit-one{width:300px;height:300px;right:8%;bottom:-220px}
+.tracking-orbit-two{width:430px;height:430px;right:4%;bottom:-300px}
+.tracking-how{padding:88px 0 94px;background:#fff}
+.how-heading{max-width:590px}
+.how-heading h2,.help-panel h2{margin:14px 0 10px;font-size:clamp(30px,4vw,43px);line-height:1.12;letter-spacing:-.055em;font-weight:600}
+.how-heading>p:last-child,.help-panel>div>p:last-child{margin:0;color:#758093;font-size:13px;line-height:1.85}
+.tracking-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:38px}
+.tracking-step{position:relative;min-height:220px;padding:24px;border:1px solid #e7eaf0;border-radius:15px;background:#fbfcfe}
+.step-number{color:#8a95a8;font-size:9px;font-weight:600;letter-spacing:.12em}
+.step-symbol{display:grid;place-items:center;width:40px;height:40px;margin:25px 0 17px;border-radius:12px;background:#edf2ff;color:#3159d9;font-size:21px}
+.tracking-step h3{margin:0 0 8px;font-size:16px;font-weight:600;letter-spacing:-.025em}
+.tracking-step p{max-width:290px;margin:0;color:#788294;font-size:11px;line-height:1.8}
+.tracking-help{padding:0 0 88px;background:#fff}
+.help-panel{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:34px 38px;border-radius:17px;background:linear-gradient(120deg,#071b43,#16346d);color:#fff}
+.help-panel .section-kicker{color:#9bb8ff}
+.help-panel h2{max-width:550px;margin-top:12px;font-size:clamp(25px,3vw,34px)}
+.help-panel>div>p:last-child{color:#c2cde0}
+.help-panel>a{display:inline-flex;align-items:center;justify-content:center;gap:20px;flex:none;min-height:46px;padding:0 19px;border:1px solid rgba(255,255,255,.28);border-radius:8px;color:#fff;text-decoration:none;font-size:11px;font-weight:600;transition:background .2s ease,border-color .2s ease}
+.help-panel>a:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.55)}
+@media(max-width:760px){.tracking-hero{padding:75px 0 62px}.tracking-container{width:calc(100% - 36px)}.tracking-lookup{padding:23px 20px}.tracking-steps{grid-template-columns:1fr;gap:10px}.tracking-step{min-height:0;padding:20px}.step-symbol{margin:18px 0 13px}.tracking-how{padding:68px 0}.tracking-help{padding-bottom:65px}.help-panel{align-items:flex-start;flex-direction:column;padding:28px 24px}.help-panel>a{width:100%}}
+@media(max-width:480px){.tracking-container{width:calc(100% - 30px)}.tracking-hero h1{font-size:clamp(43px,13vw,58px)}.tracking-intro{font-size:13px}.tracking-input-row{flex-direction:column}.tracking-input-row button{width:100%;min-height:48px}.tracking-meta{gap:10px 16px}.lookup-heading h2{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.help-panel>a{transition:none}}
