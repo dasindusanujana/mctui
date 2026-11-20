@@ -155,7 +155,7 @@ The following is the agreed working sequence for designing, improving and checki
 06. MCT Apps — apps/index.html
 07. Project Unit — project-unit/index.html
 08. Project Tracking — project-tracking/index.html
-    Status: Planned page; customer-facing project status lookup and progress details.
+    Status: Initial responsive front-end page created with shared navbar, footer and scroll UI. Secure tracking lookup integration remains pending.
 09. Contact — contact.html
 10. Sign In — auth/signin.html
 11. Sign Up — auth/signup.html
