@@ -27,6 +27,7 @@ const modalMessage = document.getElementById("modalAdminMessage");
 const modalCustomerEmail = document.getElementById("modalCustomerEmail");
 const modalError = document.getElementById("projectModalError");
 const saveProjectButton = document.getElementById("saveProjectUpdate");
+const deleteProjectButton = document.getElementById("deleteProject");
 
 function showError(element, message) {
   element.textContent = message;
@@ -131,6 +132,7 @@ function openProjectModal(project) {
   modalStatus.disabled = !canEdit;
   modalMessage.disabled = !canEdit;
   saveProjectButton.hidden = !canEdit;
+  deleteProjectButton.hidden = currentRole !== "main";
   document.getElementById("projectModalSaveNote").textContent = canEdit
     ? "Changes will be visible to the customer on the tracking page."
     : "View-only access";
@@ -167,6 +169,34 @@ saveProjectButton.addEventListener("click", async () => {
   } finally {
     saveProjectButton.disabled = false;
     saveProjectButton.textContent = "Save updates";
+  }
+});
+
+deleteProjectButton.addEventListener("click", async () => {
+  if (!selectedProject || currentRole !== "main") return;
+  const confirmed = window.confirm("Permanently delete this project and its tracking record? This cannot be undone.");
+  if (!confirmed) return;
+  deleteProjectButton.disabled = true;
+  deleteProjectButton.textContent = "Deleting…";
+  showError(modalError, "");
+  try {
+    const idToken = await auth.currentUser.getIdToken();
+    const response = await fetch("/api/admin-delete-project", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ idToken, projectId: selectedProject.id })
+    });
+    const result = await response.json();
+    if (!response.ok || !result.success) throw new Error(result.error || "Could not delete this project.");
+    allProjects = allProjects.filter(project => project.id !== selectedProject.id);
+    selectedProject = null;
+    projectModal.close();
+    renderProjects();
+  } catch (error) {
+    showError(modalError, error.message || "Could not delete this project. Please try again.");
+  } finally {
+    deleteProjectButton.disabled = false;
+    deleteProjectButton.textContent = "Delete project";
   }
 });
 
