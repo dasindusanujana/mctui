@@ -154,3 +154,23 @@ img{max-width:100%;display:block}
 .text-link:hover{transform:translateX(3px)}
 @media(max-width:760px){.hero-section{animation-duration:32s}.service-card:hover,.value-card:hover{transform:translateY(-2px)}}
 @media(prefers-reduced-motion:reduce){.hero-section{animation:none!important;background-position:center 58%}.hero-copy>.hero-reveal{opacity:1;transform:none;animation:none}.motion-ready .reveal-item{opacity:1;transform:none;transition:none}.service-card,.value-card,.benefit-list article,.process-list li,.button,.text-link{transition:none}.button:hover,.text-link:hover,.service-card:hover,.value-card:hover{transform:none}}
+
+
+/* MCT premium interaction polish — preserves existing layout and colours */
+.service-card,.value-card,.portfolio-empty,.faq-list details,.process-list li{will-change:transform}
+.service-card .service-icon{transition:transform .3s cubic-bezier(.2,.7,.2,1),background-color .3s ease,color .3s ease}
+.service-card:hover .service-icon{transform:translateY(-3px) rotate(5deg);background:#dce5ff}
+.service-card .card-link b,.process-arrow{display:inline-block;transition:transform .25s ease}
+.service-card:hover .card-link b{transform:translateX(4px)}
+.process-list li:hover .process-arrow{transform:translate(3px,-3px);color:var(--blue)}
+.portfolio-placeholder{position:relative;overflow:hidden}
+.portfolio-placeholder::after{content:"";position:absolute;inset:-40% auto -40% -45%;width:35%;transform:skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.48),transparent);animation:showcase-sheen 7s ease-in-out infinite}
+@keyframes showcase-sheen{0%,62%{left:-45%}100%{left:125%}}
+.faq-list summary span{display:inline-block;transition:transform .25s ease}
+.faq-list details[open] summary span{transform:rotate(45deg)}
+.button,.nav-cta{position:relative;overflow:hidden}
+.button::after,.nav-cta::after{content:"";position:absolute;inset:0;transform:translateX(-130%);background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%);transition:transform .65s ease}
+.button:hover::after,.nav-cta:hover::after{transform:translateX(130%)}
+.intro-strip{background-size:180% 100%;animation:intro-gradient-drift 18s ease-in-out infinite alternate}
+@keyframes intro-gradient-drift{from{background-position:0% 50%}to{background-position:100% 50%}}
+@media(prefers-reduced-motion:reduce){.service-card .service-icon,.service-card .card-link b,.process-arrow,.faq-list summary span,.button::after,.nav-cta::after{transition:none}.portfolio-placeholder::after,.intro-strip{animation:none}}
