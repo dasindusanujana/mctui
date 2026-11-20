@@ -24,6 +24,7 @@ const projectModal = document.getElementById("projectModal");
 const projectDetails = document.getElementById("projectDetails");
 const modalStatus = document.getElementById("modalProjectStatus");
 const modalMessage = document.getElementById("modalAdminMessage");
+const modalCustomerEmail = document.getElementById("modalCustomerEmail");
 const modalError = document.getElementById("projectModalError");
 const saveProjectButton = document.getElementById("saveProjectUpdate");
 
@@ -50,7 +51,7 @@ function renderProjects() {
   const term = search.value.trim().toLowerCase();
   const filtered = allProjects.filter(project => {
     const matchesStatus = !statusFilter || project.status === statusFilter;
-    const haystack = [project.projectName, project.yourName, project.phone, project.trackingCode, project.projectType].join(" ").toLowerCase();
+    const haystack = [project.projectName, project.yourName, project.phone, project.userEmail, project.trackingCode, project.projectType].join(" ").toLowerCase();
     return matchesStatus && haystack.includes(term);
   });
   projectsBody.replaceChildren();
@@ -58,7 +59,7 @@ function renderProjects() {
   if (!filtered.length) {
     const tr = document.createElement("tr");
     const td = document.createElement("td");
-    td.colSpan = 7;
+    td.colSpan = 8;
     td.className = "admin-empty";
     td.textContent = allProjects.length ? "No projects match your search." : "No project enquiries have been submitted yet.";
     tr.append(td);
@@ -72,6 +73,7 @@ function renderProjects() {
     tr.append(cell(project.yourName));
     tr.append(cell(project.projectType + (project.webPackage ? " · " + project.webPackage : "")));
     tr.append(cell(project.phone));
+    tr.append(cell(project.userEmail));
     tr.append(cell(project.trackingCode));
     tr.append(cell(formatDate(project.createdAt)));
     const statusCell = document.createElement("td");
@@ -116,9 +118,12 @@ function openProjectModal(project) {
   addDetail("Selected package", project.webPackage);
   addDetail("Phone", project.phone);
   addDetail("NIC", project.nic);
+  addDetail("Firebase account UID", project.userId);
   addDetail("Tracking code", project.trackingCode);
   addDetail("Submitted", formatDate(project.createdAt));
   addDetail("Project description", project.description);
+  modalCustomerEmail.value = project.userEmail || "";
+  modalCustomerEmail.disabled = currentRole !== "main";
   modalStatus.value = project.status || "New";
   modalMessage.value = project.adminMessage || "";
   const canEdit = currentRole === "main";
@@ -138,16 +143,20 @@ projectModal.addEventListener("click", event => {
 
 saveProjectButton.addEventListener("click", async () => {
   if (!selectedProject || currentRole !== "main") return;
+  if (!modalCustomerEmail.reportValidity()) return;
   saveProjectButton.disabled = true;
   saveProjectButton.textContent = "Saving…";
   showError(modalError, "");
   try {
     const nextStatus = modalStatus.value;
     const nextMessage = modalMessage.value.trim();
+    const nextEmail = modalCustomerEmail.value.trim().toLowerCase();
     await updateDoc(doc(db, "projects", selectedProject.id), {
+      userEmail: nextEmail,
       status: nextStatus,
       adminMessage: nextMessage
     });
+    selectedProject.userEmail = nextEmail;
     selectedProject.status = nextStatus;
     selectedProject.adminMessage = nextMessage;
     renderProjects();
