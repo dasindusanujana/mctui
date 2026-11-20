@@ -1,0 +1,52 @@
+"use strict";
+(async function loadSharedNavbar() {
+  const script = document.currentScript;
+  const mount = document.querySelector("[data-site-navbar]");
+  if (!script || !mount) return;
+
+  const scriptUrl = new URL(script.src, window.location.href);
+  const siteRoot = new URL("../../", scriptUrl);
+  const componentUrl = new URL("components/navbar.html", siteRoot);
+  const stylesheetUrl = new URL("assets/css/navbar.css", siteRoot);
+
+  if (!document.querySelector('link[data-mct-navbar-styles]')) {
+    const stylesheet = document.createElement("link");
+    stylesheet.rel = "stylesheet";
+    stylesheet.href = stylesheetUrl.href;
+    stylesheet.dataset.mctNavbarStyles = "true";
+    document.head.appendChild(stylesheet);
+  }
+
+  try {
+    const response = await fetch(componentUrl.href, { credentials: "same-origin" });
+    if (!response.ok) throw new Error("Unable to load shared navigation.");
+    mount.innerHTML = await response.text();
+
+    const currentPath = window.location.pathname.replace(/index\.html$/, "").replace(/\/$/, "") || "/";
+    mount.querySelectorAll(".nav-links a[href]").forEach((link) => {
+      const linkUrl = new URL(link.href, window.location.href);
+      const linkPath = linkUrl.pathname.replace(/index\.html$/, "").replace(/\/$/, "") || "/";
+      if (linkPath === currentPath || (linkPath !== "/" && currentPath.startsWith(linkPath + "/"))) {
+        link.setAttribute("aria-current", "page");
+      }
+    });
+
+    const button = mount.querySelector(".nav-menu-toggle");
+    const navigation = mount.querySelector(".nav-links");
+    if (button && navigation) {
+      button.addEventListener("click", () => {
+        const expanded = button.getAttribute("aria-expanded") === "true";
+        button.setAttribute("aria-expanded", String(!expanded));
+        button.setAttribute("aria-label", expanded ? "Open navigation" : "Close navigation");
+        navigation.classList.toggle("is-open", !expanded);
+      });
+      navigation.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
+        button.setAttribute("aria-expanded", "false");
+        button.setAttribute("aria-label", "Open navigation");
+        navigation.classList.remove("is-open");
+      }));
+    }
+  } catch (error) {
+    console.error("MCT navigation:", error);
+  }
+})();
