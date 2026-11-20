@@ -45,11 +45,21 @@
         button.setAttribute("aria-label", expanded ? "Open navigation" : "Close navigation");
         navigation.classList.toggle("is-open", !expanded);
       });
-      navigation.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
+      const closeNavigation = () => {
         button.setAttribute("aria-expanded", "false");
         button.setAttribute("aria-label", "Open navigation");
         navigation.classList.remove("is-open");
-      }));
+      };
+      navigation.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeNavigation));
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") {
+          closeNavigation();
+          button.focus();
+        }
+      });
+      document.addEventListener("click", (event) => {
+        if (!mount.contains(event.target) && button.getAttribute("aria-expanded") === "true") closeNavigation();
+      });
     }
   } catch (error) {
     console.error("MCT navigation:", error);
