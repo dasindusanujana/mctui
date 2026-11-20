@@ -48,7 +48,7 @@ async function verifyFirebaseUser(idToken) {
   const data = await response.json();
   const user = Array.isArray(data.users) ? data.users[0] : null;
   if (!user || !user.localId || user.disabled) return null;
-  return { uid: user.localId };
+  return { uid: user.localId, email: String(user.email || "").trim().toLowerCase(), emailVerified: user.emailVerified === true };
 }
 
 function decodeValue(value) {
@@ -85,32 +85,50 @@ export async function onRequestPost({ request, env }) {
 
     const accessToken = await getGoogleAccessToken(serviceAccount);
     const queryUrl = "https://firestore.googleapis.com/v1/projects/mct-project-hub/databases/(default)/documents:runQuery";
+    const filters = [{
+      fieldFilter: {
+        field: { fieldPath: "userId" },
+        op: "EQUAL",
+        value: { stringValue: user.uid }
+      }
+    }];
+    // A separately verified account using the original submission email can also find the project.
+    // Admin-edited contact email is deliberately not used as an ownership field.
+    if (user.emailVerified && user.email) {
+      filters.push({
+        fieldFilter: {
+          field: { fieldPath: "submittedEmail" },
+          op: "EQUAL",
+          value: { stringValue: user.email }
+        }
+      });
+    }
     const queryResponse = await fetch(queryUrl, {
       method: "POST",
       headers: { "Authorization": "Bearer " + accessToken, "Content-Type": "application/json" },
       body: JSON.stringify({
         structuredQuery: {
           from: [{ collectionId: "projects" }],
-          where: {
-            fieldFilter: {
-              field: { fieldPath: "userId" },
-              op: "EQUAL",
-              value: { stringValue: user.uid }
-            }
+          where: filters.length === 1 ? filters[0] : {
+            compositeFilter: { op: "OR", filters }
           }
         }
       })
     });
     if (!queryResponse.ok) return json({ error: "Could not retrieve your project records. Please try again later." }, 502);
     const rows = await queryResponse.json();
-    const projects = (Array.isArray(rows) ? rows : []).filter(row => row.document).map(row => {
+    const uniqueDocuments = new Map();
+    for (const row of Array.isArray(rows) ? rows : []) {
+      if (!row.document) continue;
       const doc = row.document;
       const fields = doc.fields || {};
       const item = {};
       for (const [key, value] of Object.entries(fields)) item[key] = decodeValue(value);
       item.projectId = doc.name.split("/").pop();
-      return item;
-    }).sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
+      uniqueDocuments.set(item.projectId, item);
+    }
+    const projects = Array.from(uniqueDocuments.values())
+      .sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
 
     return json({ success: true, projects });
   } catch {
