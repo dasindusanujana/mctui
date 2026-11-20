@@ -117,13 +117,3 @@ img{max-width:100%;display:block}
 .footer-column a:hover,.footer-bottom a:hover{color:#fff}
 .footer-bottom{border-top:1px solid #303746;padding-top:18px;display:flex;justify-content:space-between;gap:15px;color:#929bad;font-size:10px}
 :focus-visible{outline:3px solid #7894ff;outline-offset:3px}
-
-/* Original MCT logo presentation */
-.hero-grid{grid-template-columns:minmax(0,1fr) minmax(330px,.82fr);gap:54px}
-.mct-logo-frame{position:relative;width:min(100%,410px);aspect-ratio:1/1;margin-inline:auto;overflow:hidden;border-radius:22px;background:#071a2e;isolation:isolate;box-shadow:0 24px 70px rgba(6,23,43,.16);opacity:0;transform:translateY(18px) scale(.97);animation:mct-logo-enter 1.15s cubic-bezier(.2,.75,.25,1) .15s forwards}
-.mct-original-logo{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.96) saturate(1.04);animation:mct-logo-breathe 6s ease-in-out 1.5s infinite}
-.mct-logo-scan{position:absolute;inset:-40% -30%;pointer-events:none;background:linear-gradient(115deg,transparent 43%,rgba(110,239,255,.02) 47%,rgba(110,239,255,.23) 50%,rgba(255,255,255,.09) 52%,transparent 57%);transform:translateX(-85%);animation:mct-logo-scan 5.5s ease-in-out 1.4s infinite;mix-blend-mode:screen}
-@keyframes mct-logo-enter{to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes mct-logo-breathe{0%,100%{filter:brightness(.96) saturate(1.04)}50%{filter:brightness(1.08) saturate(1.12)}}
-@keyframes mct-logo-scan{0%,12%{transform:translateX(-85%);opacity:0}22%{opacity:.9}55%,100%{transform:translateX(85%);opacity:0}}
-@media(prefers-reduced-motion:reduce){.mct-logo-frame,.mct-original-logo,.mct-logo-scan{animation:none!important;opacity:1;transform:none}}
