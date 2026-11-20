@@ -9,7 +9,6 @@ mctui/
 ├── about.html                         # About MCT
 ├── services.html                      # Services
 ├── solutions.html                     # Digital solutions
-├── projects.html                      # Projects / portfolio
 ├── contact.html                       # Contact page
 ├── legal.html                         # Privacy, terms and legal information
 ├── 404.html                           # Custom not-found page
@@ -151,22 +150,21 @@ The following is the agreed working sequence for designing, improving and checki
 02. About MCT — about.html
 03. Services — services.html
 04. Solutions — solutions.html
-05. Projects / Portfolio — projects.html
-06. MCT Apps — apps/index.html
-07. Project Unit — project-unit/index.html
-08. Project Tracking — project-tracking/index.html
+05. MCT Apps — apps/index.html
+06. Project Unit — project-unit/index.html
+07. Project Tracking — project-tracking/index.html
     Status: Initial responsive front-end page created with shared navbar, footer and scroll UI. Secure tracking lookup integration remains pending.
-09. Contact — contact.html
-10. Sign In — auth/signin.html
-11. Sign Up — auth/signup.html
-12. Admin Entry / Redirect — admin/index.html
-13. Admin Login — admin/login.html
-14. Admin Dashboard — admin/dashboard.html
-15. Project Management — admin/projects.html
-16. Message Management — admin/messages.html
-17. Admin Settings — admin/settings.html
-18. Legal Information — legal.html
-19. Custom Not Found Page — 404.html
+08. Contact — contact.html
+09. Sign In — auth/signin.html
+10. Sign Up — auth/signup.html
+11. Admin Entry / Redirect — admin/index.html
+12. Admin Login — admin/login.html
+13. Admin Dashboard — admin/dashboard.html
+14. Project Management — admin/projects.html
+15. Message Management — admin/messages.html
+16. Admin Settings — admin/settings.html
+17. Legal Information — legal.html
+18. Custom Not Found Page — 404.html
 
 PAGE DEVELOPMENT RULES
 - Follow the numbered sequence above as the working page-development roadmap.
