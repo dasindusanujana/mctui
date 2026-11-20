@@ -43,6 +43,16 @@ mctui/
 │   │
 │   ├── fonts/
 │   │   └── honor-sans/
+│   │       ├── HONORSans-Thin.ttf
+│   │       ├── HONORSans-ExtraLight.ttf
+│   │       ├── HONORSans-Light.ttf
+│   │       ├── HONORSans-Regular.ttf
+│   │       ├── HONORSans-Medium.ttf
+│   │       ├── HONORSans-Demibold.ttf
+│   │       ├── HONORSans-Bold.ttf
+│   │       ├── HONORSans-ExtraBold.ttf
+│   │       ├── HONORSans-Heavy.ttf
+│   │       └── LICENSE.txt
 │   │
 │   ├── images/
 │   │   ├── logo.jpg
@@ -56,4 +66,20 @@ mctui/
 │   ├── robots.txt
 │   └── sitemap.xml
 │
+├── Complete repository structure.txt
+├── Firestore Database Structure.txt
 └── README.md
+
+Technology stack:
+- HTML5
+- CSS3
+- Vanilla JavaScript
+- Firebase Authentication
+- Firebase Cloud Firestore
+- Firebase Storage
+- Cloudflare Pages
+- Cloudflare Turnstile
+- Cloudflare DNS
+
+No PHP, Node.js, Python, or additional backend language is planned.
+HONOR Sans is the only approved website font family.
