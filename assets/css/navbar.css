@@ -185,10 +185,9 @@ body.homepage .nav-links>a.nav-project-cta:hover{transform:translateY(-2px);box-
 .nav-brand{gap:11px;letter-spacing:normal;white-space:nowrap;transition:opacity .2s ease,transform .2s ease}
 .nav-brand:hover{opacity:.88;transform:translateY(-1px)}
 .nav-brand-mark{position:relative;display:inline-flex;align-items:center;font-size:27px;font-weight:800;letter-spacing:-.095em;line-height:1;color:#1d5dff}
-.nav-brand-mark-dot{display:block;width:5px;height:5px;margin:0 0 1px 4px;border-radius:50%;background:#ff6b38;box-shadow:0 0 0 3px rgba(255,107,56,.12)}
 .nav-brand-divider{width:1px;height:22px;background:linear-gradient(180deg,transparent,#c8d2e5 20%,#c8d2e5 80%,transparent)}
 .nav-brand-name{color:#17233c;font-size:10px;font-weight:700;letter-spacing:.2em;line-height:1}
 @media(max-width:900px){.nav-brand-mark{font-size:25px}.nav-brand-divider{height:20px}.nav-brand-name{font-size:9px;letter-spacing:.17em}}
-@media(max-width:480px){.nav-brand{gap:8px}.nav-brand-mark{font-size:23px}.nav-brand-mark-dot{width:4px;height:4px;margin-left:3px}.nav-brand-divider{height:18px}.nav-brand-name{font-size:8px;letter-spacing:.14em}}
+@media(max-width:480px){.nav-brand{gap:8px}.nav-brand-mark{font-size:23px}.nav-brand-divider{height:18px}.nav-brand-name{font-size:8px;letter-spacing:.14em}}
 @media(max-width:360px){.nav-brand{gap:6px}.nav-brand-mark{font-size:21px}.nav-brand-name{font-size:7px;letter-spacing:.11em}}
 @media(prefers-reduced-motion:reduce){.nav-brand{transition:none}}
