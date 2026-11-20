@@ -24,3 +24,13 @@
 .auth-continue-button:hover{background:#1949cc}
 .auth-signout-button{margin-top:9px;border:1px solid #e0e6ef;background:#fff;color:#64728a}
 @media(max-width:520px){.auth-main{min-height:calc(100vh - 140px);padding:36px 15px}.auth-card{padding:32px 22px;border-radius:17px}.auth-card h1{font-size:26px}}
+
+
+/* Use HONOR Sans consistently throughout the authentication page */
+.auth-page,
+.auth-page button,
+.auth-page input,
+.auth-page textarea,
+.auth-page select{
+  font-family:"HONOR Sans",sans-serif;
+}
