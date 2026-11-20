@@ -149,6 +149,7 @@ export async function onRequestPost({ request, env }) {
       trackingCode: { stringValue: trackingCode },
       userId: { stringValue: authenticatedUser.uid },
       userEmail: { stringValue: authenticatedUser.email },
+      submittedEmail: { stringValue: authenticatedUser.email },
       status: { stringValue: "New" },
       createdAt: { timestampValue: new Date().toISOString() }
     };
