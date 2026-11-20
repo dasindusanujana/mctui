@@ -1,19 +1,99 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f8fa">
-  <title>Project Unit | MCT Corporation</title>
+  <meta name="description" content="Tell MCT Corporation about your website or Windows application project.">
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+  <title>Start a Project | MCT Corporation</title>
   <link rel="stylesheet" href="../assets/css/navbar.css">
+  <link rel="stylesheet" href="../assets/css/project-unit.css">
 </head>
-<body>
+<body class="project-unit-page">
   <a class="nav-skip-link" href="#main-content">Skip to content</a>
   <div data-site-navbar></div>
-  <main id="main-content"></main>
+
+  <main id="main-content">
+    <section class="pu-hero">
+      <div class="pu-container">
+        <p class="pu-eyebrow"><span></span> MCT PROJECT UNIT</p>
+        <h1>Let's build something<br><span>meaningful.</span></h1>
+        <p class="pu-hero-copy">Tell us what you have in mind. Share a few details about your project and the MCT team will be ready to take it forward.</p>
+        <div class="pu-hero-meta"><span><i></i> Project enquiries</span><span>Websites &amp; Windows applications</span></div>
+      </div>
+      <div class="pu-hero-grid" aria-hidden="true"></div>
+    </section>
+
+    <section class="pu-form-section" aria-labelledby="pu-form-title">
+      <div class="pu-container pu-layout">
+        <aside class="pu-aside">
+          <p class="pu-kicker">01 — YOUR IDEA</p>
+          <h2>Every great project starts with a conversation.</h2>
+          <p>Give us a clear picture of what you want to create. You don't need every detail figured out — we'll work through the next steps together.</p>
+          <div class="pu-aside-note"><span class="pu-note-icon">✳</span><div><strong>Not sure what you need?</strong><p>Describe the problem you're trying to solve. We can help shape the right solution.</p></div></div>
+          <div class="pu-aside-contact"><span>NEED TO TALK FIRST?</span><a href="tel:+94758060077">+94 75 806 0077 <b>↗</b></a></div>
+        </aside>
+
+        <div class="pu-form-card">
+          <div class="pu-form-heading">
+            <div><p class="pu-kicker">PROJECT ENQUIRY</p><h2 id="pu-form-title">Tell us about your project</h2></div>
+            <span class="pu-step-label">STEP 01 <i>/</i> 01</span>
+          </div>
+          <form id="projectRequestForm" novalidate>
+            <fieldset class="pu-fieldset">
+              <legend><span>01</span> Project details</legend>
+              <label class="pu-label" for="projectName">Project name <span>*</span></label>
+              <input class="pu-control" id="projectName" name="projectName" type="text" placeholder="e.g. Business website" maxlength="100" required>
+
+              <span class="pu-label">What would you like to build? <span>*</span></span>
+              <div class="pu-type-options" role="group" aria-label="Project type">
+                <button class="pu-type-option is-selected" type="button" data-project-type="Website" aria-pressed="true"><span class="pu-type-icon">⌘</span><span><strong>Website</strong><small>Business sites &amp; web platforms</small></span><i>✓</i></button>
+                <button class="pu-type-option" type="button" data-project-type="Windows App" aria-pressed="false"><span class="pu-type-icon">▣</span><span><strong>Windows App</strong><small>Desktop software for Windows</small></span><i>✓</i></button>
+              </div>
+              <input type="hidden" id="projectType" name="projectType" value="Website">
+
+              <div class="pu-packages" id="websitePackages">
+                <div class="pu-package-heading"><span class="pu-label">Choose a website package</span><span>OPTIONAL</span></div>
+                <div class="pu-package-grid">
+                  <button class="pu-package" type="button" data-package="Starter Website"><span class="pu-package-name">Starter Website</span><strong>LKR 15,000<span>+</span></strong><small>For a simple professional presence</small><i>SELECT</i></button>
+                  <button class="pu-package" type="button" data-package="Business Pro"><span class="pu-package-name">Business Pro</span><strong>LKR 35,000<span>+</span></strong><small>For growing businesses</small><i>SELECT</i></button>
+                  <button class="pu-package" type="button" data-package="Enterprise"><span class="pu-package-name">Enterprise</span><strong>LKR 75,000<span>+</span></strong><small>For advanced requirements</small><i>SELECT</i></button>
+                  <button class="pu-package" type="button" data-package="Custom Solution"><span class="pu-package-name">Custom Solution</span><strong>Let's talk</strong><small>Built around your requirements</small><i>SELECT</i></button>
+                </div>
+                <input type="hidden" id="webPackage" name="webPackage" value="">
+              </div>
+              <div class="pu-selected-package" id="selectedPackage" hidden>Selected package: <strong id="selectedPackageName"></strong><button type="button" id="clearPackage" aria-label="Clear package selection">×</button></div>
+
+              <label class="pu-label" for="projectDescription">Describe your project <span>*</span></label>
+              <textarea class="pu-control pu-textarea" id="projectDescription" name="description" rows="5" maxlength="1500" placeholder="What do you want to create? What should it do? Share any important features or ideas..." required></textarea>
+              <div class="pu-field-foot"><span>Up to 200 words</span><span id="descriptionCount">0 / 200 words</span></div>
+            </fieldset>
+
+            <fieldset class="pu-fieldset pu-contact-fields">
+              <legend><span>02</span> Your details</legend>
+              <div class="pu-two-fields">
+                <div><label class="pu-label" for="yourName">Your name <span>*</span></label><input class="pu-control" id="yourName" name="yourName" type="text" autocomplete="name" placeholder="Full name" maxlength="100" required></div>
+                <div><label class="pu-label" for="phone">Phone number <span>*</span></label><input class="pu-control" id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+94 7X XXX XXXX" maxlength="20" required></div>
+              </div>
+              <label class="pu-label" for="nic">NIC number <small>OPTIONAL</small></label>
+              <input class="pu-control" id="nic" name="nic" type="text" placeholder="Your NIC number" maxlength="20" autocomplete="off">
+            </fieldset>
+
+            <div class="pu-submit-area">
+              <p>By submitting, you agree that MCT Corporation may contact you about this project enquiry.</p>
+              <button class="pu-submit" type="submit" disabled>Submission setup in progress <span>↗</span></button>
+              <small class="pu-submit-note">Project submission will be enabled after secure Firebase and verification setup.</small>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
   <div data-site-footer></div>
   <script src="../assets/js/navbar.js" defer></script>
   <script src="../assets/js/footer.js" defer></script>
+  <script src="../assets/js/project-unit.js" defer></script>
 </body>
 </html>
