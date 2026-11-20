@@ -23,6 +23,9 @@
     mount.innerHTML = await response.text();
 
     const currentPath = window.location.pathname.replace(/index\.html$/, "").replace(/\/$/, "") || "/";
+    if (currentPath === "/project-unit" || currentPath.startsWith("/project-unit/")) {
+      mount.querySelector(".nav-project-cta")?.remove();
+    }
     mount.querySelectorAll(".nav-links a[href]").forEach((link) => {
       const linkUrl = new URL(link.href, window.location.href);
       const linkPath = linkUrl.pathname.replace(/index\.html$/, "").replace(/\/$/, "") || "/";
