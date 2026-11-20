@@ -9,6 +9,9 @@
   const componentUrl = new URL("components/navbar.html", siteRoot);
   const stylesheetUrl = new URL("assets/css/navbar.css", siteRoot);
   const responsiveStylesheetUrl = new URL("assets/css/responsive.css", siteRoot);
+  const scrollComponentUrl = new URL("components/scroll.html", siteRoot);
+  const scrollStylesheetUrl = new URL("assets/css/scroll.css", siteRoot);
+  const scrollScriptUrl = new URL("assets/js/scroll.js", siteRoot);
 
   if (!document.querySelector('link[data-mct-navbar-styles]')) {
     const stylesheet = document.createElement("link");
@@ -26,9 +29,28 @@
     document.head.appendChild(responsiveStylesheet);
   }
 
+  if (!document.querySelector('link[data-mct-scroll-styles]')) {
+    const scrollStylesheet = document.createElement("link");
+    scrollStylesheet.rel = "stylesheet";
+    scrollStylesheet.href = scrollStylesheetUrl.href;
+    scrollStylesheet.dataset.mctScrollStyles = "true";
+    document.head.appendChild(scrollStylesheet);
+  }
+
   try {
-    const response = await fetch(componentUrl.href, { credentials: "same-origin" });
+    const [response, scrollResponse] = await Promise.all([
+      fetch(componentUrl.href, { credentials: "same-origin" }),
+      fetch(scrollComponentUrl.href, { credentials: "same-origin" })
+    ]);
     if (!response.ok) throw new Error("Unable to load shared navigation.");
+    if (scrollResponse.ok && !document.querySelector(".mct-scroll-progress")) {
+      const scrollMarkup = await scrollResponse.text();
+      mount.insertAdjacentHTML("beforebegin", scrollMarkup);
+      const scrollScript = document.createElement("script");
+      scrollScript.src = scrollScriptUrl.href;
+      scrollScript.defer = true;
+      document.body.appendChild(scrollScript);
+    }
     mount.innerHTML = await response.text();
 
     const currentPath = window.location.pathname.replace(/index\.html$/, "").replace(/\/$/, "") || "/";
