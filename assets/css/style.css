@@ -117,3 +117,19 @@ img{max-width:100%;display:block}
 .footer-column a:hover,.footer-bottom a:hover{color:#fff}
 .footer-bottom{border-top:1px solid #303746;padding-top:18px;display:flex;justify-content:space-between;gap:15px;color:#929bad;font-size:10px}
 :focus-visible{outline:3px solid #7894ff;outline-offset:3px}
+
+/* MCT homepage hero background image */
+.hero-section{position:relative;isolation:isolate;overflow:hidden;min-height:620px;display:flex;align-items:center;background:#030b1c url("/assets/images/Neon%20Blue%20Cyber%20Grid%20Horizon.webp") center 58%/cover no-repeat}
+.hero-section::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(2,8,22,.91) 0%,rgba(2,9,26,.76) 48%,rgba(2,9,26,.25) 100%),linear-gradient(0deg,rgba(2,8,22,.28),rgba(2,8,22,.12))}
+.hero-section .hero-grid{position:relative;z-index:1;width:min(100% - 48px,var(--container));grid-template-columns:minmax(0,760px);padding-top:30px;padding-bottom:30px}
+.hero-section .eyebrow{color:#65dfff}
+.hero-section .eyebrow-line{background:#65dfff}
+.hero-section .hero-copy h1{color:#fff}
+.hero-section .hero-copy h1 span{color:#55cfff}
+.hero-section .hero-lede{color:rgba(235,244,255,.82)}
+.hero-section .hero-note{color:rgba(219,235,255,.72)}
+.hero-section .status-dot{background:#5de6c0;box-shadow:0 0 10px rgba(93,230,192,.65)}
+.hero-section .button-dark{background:#1678ed;color:#fff;border:1px solid rgba(130,203,255,.32);box-shadow:0 8px 28px rgba(0,95,220,.25)}
+.hero-section .button-dark:hover{background:#3296ff}
+.hero-section .text-link{color:#e8f5ff;border-color:rgba(210,232,255,.5)}
+.hero-section .text-link:hover{color:#65dfff;border-color:#65dfff}
