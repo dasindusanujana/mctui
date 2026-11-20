@@ -64,3 +64,22 @@
 @media(max-width:900px){.services-grid{grid-template-columns:repeat(2,1fr)}.services-why-layout{grid-template-columns:1fr;gap:45px}.services-why .services-section-heading{position:static}.services-steps{grid-template-columns:repeat(3,1fr)}.services-steps li:nth-child(4){border-left:0;padding-left:0}}
 @media(max-width:640px){.services-container{width:calc(100% - 36px)}.services-hero{min-height:520px;background-position:58% center}.services-hero-inner{padding-top:70px;padding-bottom:55px}.services-hero h1{font-size:clamp(42px,11vw,58px)}.services-hero-copy{font-size:14px}.services-hero-meta{margin-top:52px;font-size:8px}.services-section,.services-why,.services-process{padding:76px 0}.services-section-heading{margin-bottom:34px}.services-grid{grid-template-columns:1fr}.service-card{min-height:235px;padding:24px}.service-card h3{margin-top:28px}.services-steps{grid-template-columns:1fr}.services-steps li,.services-steps li+li{min-height:0;padding:20px 0;border-left:0}.services-steps h3{margin:10px 0 5px}.services-cta{padding:76px 0}}
 @media(prefers-reduced-motion:reduce){.services-page *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* Subtle page motion */
+@keyframes servicesHeroRise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.services-hero .services-eyebrow{animation:servicesHeroRise .7s ease both}
+.services-hero h1{animation:servicesHeroRise .8s .08s ease both}
+.services-hero .services-hero-copy{animation:servicesHeroRise .8s .16s ease both}
+.services-hero .services-hero-meta{animation:servicesHeroRise .8s .24s ease both}
+.services-motion-ready .services-reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1);transition-delay:var(--reveal-delay,0ms)}
+.services-motion-ready .services-reveal.is-visible{opacity:1;transform:translateY(0)}
+.service-card{will-change:transform}
+.service-card .service-symbol{transition:transform .3s ease,color .3s ease}
+.service-card:hover .service-symbol{transform:translateY(-4px) rotate(7deg);color:var(--services-blue)}
+.services-steps li{transition:background .25s ease}
+.services-steps li:hover{background:rgba(49,89,217,.035)}
+@media(prefers-reduced-motion:reduce){
+.services-hero .services-eyebrow,.services-hero h1,.services-hero .services-hero-copy,.services-hero .services-hero-meta{animation:none!important}
+.services-motion-ready .services-reveal{opacity:1;transform:none;transition:none}
+.service-card .service-symbol,.services-steps li{transition:none}
+}
