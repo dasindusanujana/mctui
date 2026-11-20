@@ -18,3 +18,33 @@ html,body{margin:0;padding:0}
 @media(prefers-reduced-motion:reduce){.nav-links>a{transition:none}}
 .nav-skip-link{position:absolute;top:10px;left:12px;z-index:1000;transform:translateY(-160%);padding:10px 16px;border-radius:6px;background:#171b26;color:#fff;font-family:"HONOR Sans",sans-serif;font-size:13px;text-decoration:none}
 .nav-skip-link:focus,.nav-skip-link:focus-visible{transform:translateY(0);outline:3px solid #7894ff;outline-offset:3px}
+
+/* Shared navigation motion and cross-page transitions */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:mct-page-out .18s ease both}
+::view-transition-new(root){animation:mct-page-in .34s cubic-bezier(.2,.7,.2,1) both}
+@keyframes mct-page-in{from{opacity:.72;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes mct-page-out{to{opacity:.88}}
+.site-header{animation:mct-nav-enter .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes mct-nav-enter{from{opacity:0;transform:translateY(-9px)}to{opacity:1;transform:translateY(0)}}
+.nav-links>a:not(.nav-project-cta){position:relative}
+.nav-links>a:not(.nav-project-cta)::after{content:"";position:absolute;left:0;right:0;bottom:5px;height:1px;background:#3159d9;transform:scaleX(0);transform-origin:left;transition:transform .24s ease}
+.nav-links>a:not(.nav-project-cta):hover::after,.nav-links>a[aria-current="page"]::after{transform:scaleX(1)}
+.nav-menu-toggle span{transition:transform .25s ease,opacity .2s ease}
+.nav-menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(7.5px) rotate(45deg)}
+.nav-menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-7.5px) rotate(-45deg)}
+@media(max-width:900px){
+ .nav-links.is-open{animation:mct-menu-in .24s ease both}
+ .nav-links.is-open>a{animation:mct-menu-item-in .28s ease both}
+ .nav-links.is-open>a:nth-child(2){animation-delay:25ms}
+ .nav-links.is-open>a:nth-child(3){animation-delay:50ms}
+ .nav-links.is-open>a:nth-child(4){animation-delay:75ms}
+ .nav-links.is-open>a:nth-child(5){animation-delay:100ms}
+}
+@keyframes mct-menu-in{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes mct-menu-item-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){
+ .site-header,.nav-links.is-open,.nav-links.is-open>a,::view-transition-old(root),::view-transition-new(root){animation:none!important}
+ .nav-links>a:not(.nav-project-cta)::after,.nav-menu-toggle span{transition:none}
+}
