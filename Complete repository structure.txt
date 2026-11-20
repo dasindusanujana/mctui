@@ -140,6 +140,39 @@ DESIGN SYSTEM
 - Brand colours include navy (#061A42) and blue (#1D5DFF).
 - HONOR Sans is the approved website font family.
 
+PAGE DEVELOPMENT ORDER
+The following is the agreed working sequence for designing, improving and checking the website pages. Complete each page in order while preserving the shared design system and existing functionality.
+
+01. Homepage — index.html
+    Status: Main homepage layout and hero foundation completed.
+02. About MCT — about.html
+03. Services — services.html
+04. Solutions — solutions.html
+05. Projects / Portfolio — projects.html
+06. MCT Apps — apps/index.html
+07. Project Unit — project-unit/index.html
+08. Contact — contact.html
+09. Sign In — auth/signin.html
+10. Sign Up — auth/signup.html
+11. Admin Entry / Redirect — admin/index.html
+12. Admin Login — admin/login.html
+13. Admin Dashboard — admin/dashboard.html
+14. Project Management — admin/projects.html
+15. Message Management — admin/messages.html
+16. Admin Settings — admin/settings.html
+17. Legal Information — legal.html
+18. Custom Not Found Page — 404.html
+
+PAGE DEVELOPMENT RULES
+- Follow the numbered sequence above as the working page-development roadmap.
+- Before starting a page, inspect its current HTML, CSS and JavaScript and preserve working features.
+- Reuse components/navbar.html and components/footer.html; do not create separate page-specific copies of shared navigation or footer.
+- Keep all pages responsive across desktop, tablet and mobile.
+- Use the approved MCT visual identity, colour palette and HONOR Sans font.
+- Keep Firebase configuration and authentication logic unchanged unless the requested page task specifically requires a change.
+- After completing each page, verify its navigation links, responsive layout and existing interactions before moving to the next page.
+- Update the status in this section as each page is completed.
+
 MAINTENANCE NOTES
 - Keep shared components in the components/ directory.
 - Keep stylesheets in assets/css/ and JavaScript files in assets/js/.
