@@ -2,6 +2,9 @@
   const form = document.getElementById("projectRequestForm");
   if (!form) return;
 
+  const submitButton = form.querySelector(".pu-submit");
+  const submitLabel = submitButton.querySelector("span");
+  const statusMessage = document.getElementById("submissionMessage");
   const typeInput = document.getElementById("projectType");
   const packageInput = document.getElementById("webPackage");
   const packages = document.getElementById("websitePackages");
@@ -9,6 +12,7 @@
   const selectedName = document.getElementById("selectedPackageName");
   const description = document.getElementById("projectDescription");
   const count = document.getElementById("descriptionCount");
+  const originalButtonText = submitButton.firstChild.textContent.trim();
 
   document.querySelectorAll("[data-project-type]").forEach((button) => {
     button.addEventListener("click", () => {
@@ -48,5 +52,77 @@
     count.classList.toggle("is-over-limit", words > 200);
   });
 
-  form.addEventListener("submit", (event) => event.preventDefault());
+  function showMessage(message, isError = false) {
+    statusMessage.textContent = message;
+    statusMessage.classList.toggle("is-error", isError);
+    statusMessage.hidden = !message;
+  }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    showMessage("");
+
+    if (!form.reportValidity()) return;
+    const words = description.value.trim().split(/\s+/).length;
+    if (words > 200) {
+      showMessage("Please keep your project description within 200 words.", true);
+      description.focus();
+      return;
+    }
+
+    const tokenField = form.querySelector('[name="cf-turnstile-response"]');
+    const turnstileToken = tokenField ? tokenField.value : "";
+    if (!turnstileToken) {
+      showMessage("Please complete the security verification before submitting.", true);
+      return;
+    }
+
+    submitButton.disabled = true;
+    submitButton.classList.add("is-loading");
+    submitButton.firstChild.textContent = "Submitting your project...";
+    submitLabel.textContent = "…";
+
+    const payload = {
+      projectName: form.elements.projectName.value.trim(),
+      projectType: typeInput.value,
+      webPackage: packageInput.value,
+      description: description.value.trim(),
+      yourName: form.elements.yourName.value.trim(),
+      phone: form.elements.phone.value.trim(),
+      nic: form.elements.nic.value.trim(),
+      turnstileToken
+    };
+
+    try {
+      const response = await fetch("/api/project-submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.error || "Your project could not be submitted.");
+
+      showMessage("Your project enquiry was submitted successfully. Your tracking code is " + result.trackingCode + ". Please keep it safe.", false);
+      form.reset();
+      typeInput.value = "Website";
+      packages.hidden = false;
+      document.querySelectorAll("[data-project-type]").forEach((button) => {
+        const active = button.dataset.projectType === "Website";
+        button.classList.toggle("is-selected", active);
+        button.setAttribute("aria-pressed", String(active));
+      });
+      clearPackage();
+      count.textContent = "0 / 200 words";
+      count.classList.remove("is-over-limit");
+      if (window.turnstile) window.turnstile.reset();
+    } catch (error) {
+      showMessage(error.message || "Something went wrong. Please try again.", true);
+      if (window.turnstile) window.turnstile.reset();
+    } finally {
+      submitButton.disabled = false;
+      submitButton.classList.remove("is-loading");
+      submitButton.firstChild.textContent = originalButtonText;
+      submitLabel.textContent = "↗";
+    }
+  });
 })();
