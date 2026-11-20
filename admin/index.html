@@ -3,15 +3,55 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#061a42">
+  <meta name="theme-color" content="#f5f7fb">
   <meta name="robots" content="noindex,nofollow">
   <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
-  <title>MCT Admin | Redirecting</title>
-  <link rel="canonical" href="https://mctui.pages.dev/admin/projects.html">
-  <meta http-equiv="refresh" content="0;url=projects.html">
-  <script>window.location.replace("projects.html");</script>
+  <title>Admin Dashboard | MCT Corporation</title>
+  <link rel="stylesheet" href="../assets/css/navbar.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
 </head>
-<body>
-  <p>Opening MCT Admin… <a href="projects.html">Continue to the Admin Dashboard</a></p>
+<body class="admin-page">
+  <a class="nav-skip-link" href="#main-content">Skip to content</a>
+  <div data-site-navbar></div>
+  <main id="main-content" class="admin-wrap admin-home">
+    <header class="admin-home-header">
+      <div>
+        <p class="admin-eyebrow">MCT CORPORATION · CONTROL CENTER</p>
+        <h1 class="admin-title">Admin Dashboard</h1>
+        <p class="admin-subtitle">Choose a section to manage your MCT platform.</p>
+      </div>
+      <span class="admin-home-mark">MCT <span>ADMIN</span></span>
+    </header>
+
+    <section class="admin-module-grid" aria-label="Admin sections">
+      <a class="admin-module-card admin-module-active" href="projects.html">
+        <span class="admin-module-icon" aria-hidden="true">▤</span>
+        <span class="admin-module-tag">PROJECT UNIT</span>
+        <strong>Projects</strong>
+        <span class="admin-module-description">View project submissions, tracking codes and update project status.</span>
+        <span class="admin-module-action">Open Projects <span aria-hidden="true">↗</span></span>
+      </a>
+
+      <article class="admin-module-card admin-module-disabled" aria-disabled="true">
+        <span class="admin-module-icon" aria-hidden="true">✉</span>
+        <span class="admin-module-tag">COMMUNICATION</span>
+        <strong>Messages</strong>
+        <span class="admin-module-description">Manage messages and customer enquiries from MCT channels.</span>
+        <span class="admin-module-action">Coming soon</span>
+      </article>
+
+      <article class="admin-module-card admin-module-disabled" aria-disabled="true">
+        <span class="admin-module-icon" aria-hidden="true">⚙</span>
+        <span class="admin-module-tag">ADMINISTRATION</span>
+        <strong>Admin Accounts</strong>
+        <span class="admin-module-description">Manage authorised administrator accounts and access levels.</span>
+        <span class="admin-module-action">Coming soon</span>
+      </article>
+    </section>
+    <p class="admin-home-footnote">Secure administrator area · Access is limited to authorised MCT admins.</p>
+  </main>
+  <div data-site-footer></div>
+  <script src="../assets/js/navbar.js" defer></script>
+  <script src="../assets/js/footer.js" defer></script>
 </body>
 </html>
