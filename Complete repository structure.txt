@@ -97,3 +97,7 @@ TECHNOLOGY STACK
 
 No PHP, Node.js, Python, or additional backend language is planned.
 HONOR Sans is the only approved website font family.
+
+HOMEPAGE HERO
+- The decorative browser mockup / DIGITAL STUDIO visual from the homepage hero has been removed at the user's request.
+- The homepage hero now uses the text-led layout only.
