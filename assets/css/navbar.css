@@ -189,3 +189,6 @@ body.homepage .nav-links>a.nav-project-cta:hover{transform:translateY(-2px);box-
 @media(max-width:480px){.nav-brand-logo{height:35px;max-width:155px}}
 @media(max-width:360px){.nav-brand-logo{height:32px;max-width:140px}}
 @media(prefers-reduced-motion:reduce){.nav-brand{transition:none}}
+
+/* Rounded corners for the shared navbar PNG brand logo */
+.nav-brand-logo{border-radius:12px;overflow:hidden}
