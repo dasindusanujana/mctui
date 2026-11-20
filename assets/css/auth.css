@@ -1,0 +1,26 @@
+.auth-page{min-height:100vh;background:#f5f7fb;color:#10213d}
+.auth-main{display:grid;min-height:calc(100vh - 180px);place-items:center;padding:64px 20px}
+.auth-card{width:min(100%,440px);padding:42px;border:1px solid #e4eaf3;border-radius:22px;background:#fff;box-shadow:0 24px 70px rgba(18,42,82,.09);text-align:center}
+.auth-brand-mark{display:grid;width:54px;height:54px;place-items:center;margin:0 auto 22px;border-radius:16px;background:linear-gradient(135deg,#0b2c67,#2866ed);color:#fff;font-size:16px;font-weight:800;letter-spacing:.04em;box-shadow:0 10px 24px rgba(35,88,220,.2)}
+.auth-eyebrow{margin:0 0 10px;color:#7890b8;font-size:9px;font-weight:800;letter-spacing:.16em}
+.auth-card h1{margin:0;color:#10213d;font-size:30px;font-weight:700;letter-spacing:-.045em}
+.auth-description{max-width:310px;margin:12px auto 28px;color:#78869b;font-size:13px;line-height:1.8}
+.auth-google-button{display:flex;width:100%;min-height:52px;align-items:center;justify-content:center;gap:12px;border:1px solid #dce3ed;border-radius:10px;background:#fff;color:#25334a;font:600 13px inherit;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s}
+.auth-google-button:hover{transform:translateY(-1px);border-color:#aebfe0;box-shadow:0 8px 22px rgba(20,48,92,.08)}
+.auth-google-button:disabled{opacity:.65;cursor:wait;transform:none}
+.auth-google-button svg{width:19px;height:19px;flex:none}
+.auth-note{margin:14px 0 0;color:#929daf;font-size:10px;line-height:1.7}
+.auth-feedback{min-height:20px;margin:14px 0 0;color:#b23b36;font-size:11px;line-height:1.6}
+.auth-feedback.is-success{color:#218052}
+.auth-divider{height:1px;margin:24px 0 16px;background:#edf0f5}
+.auth-footer-copy{margin:0;color:#9aa5b5;font-size:10px}
+.auth-user-panel{padding-top:4px}
+.auth-avatar{display:grid;width:58px;height:58px;place-items:center;margin:0 auto 14px;border-radius:50%;background:#eaf0ff;color:#2458e8;font-size:22px;font-weight:700}
+.auth-success-title{margin:0;color:#1c744b;font-size:15px;font-weight:700}
+.auth-user-name{margin:12px 0 3px;color:#20314d;font-size:14px;font-weight:650}
+.auth-user-email{margin:0 0 20px;color:#8793a5;font-size:11px}
+.auth-continue-button,.auth-signout-button{width:100%;min-height:46px;border-radius:9px;font:600 12px inherit;cursor:pointer}
+.auth-continue-button{border:0;background:#2458e8;color:#fff}
+.auth-continue-button:hover{background:#1949cc}
+.auth-signout-button{margin-top:9px;border:1px solid #e0e6ef;background:#fff;color:#64728a}
+@media(max-width:520px){.auth-main{min-height:calc(100vh - 140px);padding:36px 15px}.auth-card{padding:32px 22px;border-radius:17px}.auth-card h1{font-size:26px}}
