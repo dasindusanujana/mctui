@@ -8,6 +8,7 @@
   const siteRoot = new URL("../../", scriptUrl);
   const componentUrl = new URL("components/navbar.html", siteRoot);
   const stylesheetUrl = new URL("assets/css/navbar.css", siteRoot);
+  const responsiveStylesheetUrl = new URL("assets/css/responsive.css", siteRoot);
 
   if (!document.querySelector('link[data-mct-navbar-styles]')) {
     const stylesheet = document.createElement("link");
@@ -15,6 +16,14 @@
     stylesheet.href = stylesheetUrl.href;
     stylesheet.dataset.mctNavbarStyles = "true";
     document.head.appendChild(stylesheet);
+  }
+
+  if (!document.querySelector('link[data-mct-responsive-styles]')) {
+    const responsiveStylesheet = document.createElement("link");
+    responsiveStylesheet.rel = "stylesheet";
+    responsiveStylesheet.href = responsiveStylesheetUrl.href;
+    responsiveStylesheet.dataset.mctResponsiveStyles = "true";
+    document.head.appendChild(responsiveStylesheet);
   }
 
   try {
