@@ -111,6 +111,10 @@ import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/f
       idToken = await currentUser.getIdToken();
     } catch {
       showMessage("Your sign-in session has expired. Please sign in again.", true);
+      submitButton.disabled = !currentUser;
+      submitButton.classList.remove("is-loading");
+      submitButton.firstChild.textContent = originalButtonText;
+      submitLabel.textContent = "↗";
       return;
     }
 
