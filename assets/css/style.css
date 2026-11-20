@@ -133,3 +133,24 @@ img{max-width:100%;display:block}
 .hero-section .button-dark:hover{background:#3296ff}
 .hero-section .text-link{color:#e8f5ff;border-color:rgba(210,232,255,.5)}
 .hero-section .text-link:hover{color:#65dfff;border-color:#65dfff}
+
+/* Homepage motion — subtle, accessible and performance-friendly */
+.hero-section{background-position:50% 58%;animation:hero-background-drift 24s ease-in-out infinite alternate}
+@keyframes hero-background-drift{from{background-position:50% 58%}to{background-position:53% 61%}}
+.hero-copy>.hero-reveal{opacity:0;transform:translateY(22px);animation:hero-copy-enter .8s cubic-bezier(.2,.7,.2,1) forwards}
+.hero-copy>.hero-reveal:nth-child(1){animation-delay:.12s}
+.hero-copy>.hero-reveal:nth-child(2){animation-delay:.25s}
+.hero-copy>.hero-reveal:nth-child(3){animation-delay:.39s}
+.hero-copy>.hero-reveal:nth-child(4){animation-delay:.53s}
+.hero-copy>.hero-reveal:nth-child(5){animation-delay:.67s}
+@keyframes hero-copy-enter{to{opacity:1;transform:translateY(0)}}
+.motion-ready .reveal-item{opacity:0;transform:translateY(24px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1);transition-delay:var(--reveal-delay,0ms)}
+.motion-ready .reveal-item.is-visible{opacity:1;transform:translateY(0)}
+.service-card,.value-card,.benefit-list article,.process-list li{transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+.service-card:hover,.value-card:hover{transform:translateY(-5px);box-shadow:0 16px 36px rgba(20,36,70,.08)}
+.service-card:hover{border-color:#a9baff}
+.button,.text-link{transition:color .25s ease,background-color .25s ease,border-color .25s ease,box-shadow .25s ease,transform .25s ease}
+.button:hover{transform:translateY(-2px)}
+.text-link:hover{transform:translateX(3px)}
+@media(max-width:760px){.hero-section{animation-duration:32s}.service-card:hover,.value-card:hover{transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){.hero-section{animation:none!important;background-position:center 58%}.hero-copy>.hero-reveal{opacity:1;transform:none;animation:none}.motion-ready .reveal-item{opacity:1;transform:none;transition:none}.service-card,.value-card,.benefit-list article,.process-list li,.button,.text-link{transition:none}.button:hover,.text-link:hover,.service-card:hover,.value-card:hover{transform:none}}
