@@ -1,19 +1,70 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f8fa">
-  <title>Manage Projects | MCT Corporation</title>
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+  <title>Project Management | MCT Corporation</title>
   <link rel="stylesheet" href="../assets/css/navbar.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
 </head>
-<body>
+<body class="admin-page">
   <a class="nav-skip-link" href="#main-content">Skip to content</a>
   <div data-site-navbar></div>
-  <main id="main-content"></main>
+  <main id="main-content" class="admin-wrap">
+    <section id="adminLoginPanel" class="admin-login-card" hidden>
+      <p class="admin-eyebrow">MCT CORPORATION · SECURE AREA</p>
+      <h1>Administrator sign in</h1>
+      <p class="admin-subtitle">Sign in with your authorised MCT administrator account.</p>
+      <form id="adminLoginForm">
+        <label class="admin-field" for="adminEmail">Email address</label>
+        <input class="admin-input" id="adminEmail" name="email" type="email" autocomplete="username" required>
+        <label class="admin-field" for="adminPassword">Password</label>
+        <input class="admin-input" id="adminPassword" name="password" type="password" autocomplete="current-password" required>
+        <p id="adminLoginError" class="admin-alert" role="alert" hidden></p>
+        <button class="admin-primary" type="submit">Sign in</button>
+      </form>
+    </section>
+
+    <section id="adminProjectsDashboard" hidden>
+      <div class="admin-top">
+        <div>
+          <p class="admin-eyebrow">MCT PROJECT UNIT</p>
+          <h1 class="admin-title">Project enquiries</h1>
+          <p class="admin-subtitle" id="adminWelcome">Administrator</p>
+          <span class="admin-role" id="adminRole">ADMIN</span>
+        </div>
+        <div class="admin-top-actions">
+          <a class="admin-muted" href="../project-unit/">Open Project Unit ↗</a>
+          <button class="admin-primary admin-logout" id="adminLogout" type="button">Sign out</button>
+        </div>
+      </div>
+      <p id="adminAccessMessage" class="admin-alert" role="alert" hidden></p>
+      <section class="admin-panel" aria-label="Project enquiries">
+        <div class="admin-toolbar">
+          <input class="admin-input" id="projectSearch" type="search" placeholder="Search name, phone or tracking code" aria-label="Search projects">
+          <select class="admin-input" id="projectStatusFilter" aria-label="Filter by status">
+            <option value="">All statuses</option>
+            <option>New</option><option>Reviewing</option><option>In Progress</option><option>Completed</option><option>Rejected</option>
+          </select>
+          <span class="admin-count" id="projectsCount">0 projects</span>
+          <button class="admin-primary" id="refreshProjects" type="button">Refresh</button>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Project</th><th>Customer</th><th>Type / Package</th><th>Phone</th><th>Tracking code</th><th>Submitted</th><th>Status</th></tr></thead>
+            <tbody id="projectsTableBody"><tr><td class="admin-empty" colspan="7">Loading project enquiries…</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <p class="admin-muted">Customer information is confidential. Only use it to respond to project enquiries.</p>
+    </section>
+  </main>
   <div data-site-footer></div>
   <script src="../assets/js/navbar.js" defer></script>
   <script src="../assets/js/footer.js" defer></script>
+  <script type="module" src="../assets/js/admin-projects.js"></script>
 </body>
 </html>
