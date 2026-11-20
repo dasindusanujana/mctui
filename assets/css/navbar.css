@@ -146,3 +146,36 @@ body.homepage .nav-links>a.nav-project-cta:hover{transform:translateY(-2px);box-
   .nav-menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-7.5px) rotate(-45deg)}
 }
 @media(prefers-reduced-motion:reduce){.nav-links{transition:none!important}}
+
+
+/* Shared sign-in action */
+.nav-links>a.nav-signin-link{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:42px;
+  padding:0 15px;
+  border:1px solid #d7deeb;
+  border-radius:7px;
+  color:#1d3768;
+  font-weight:600;
+  transition:color .2s ease,background .2s ease,border-color .2s ease,transform .2s ease;
+}
+.nav-links>a.nav-signin-link:hover{
+  color:#1d5dff;
+  background:rgba(29,93,255,.06);
+  border-color:#9bb4ff;
+}
+.nav-links>a.nav-signin-link::after{display:none}
+@media(max-width:900px){
+  .nav-links>a.nav-signin-link{
+    justify-content:center;
+    margin-top:12px;
+    min-height:44px;
+    border:1px solid #d7deeb;
+  }
+  .nav-links>a.nav-project-cta{margin-top:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .nav-links>a.nav-signin-link{transition:none}
+}
