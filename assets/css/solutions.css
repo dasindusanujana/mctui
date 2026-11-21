@@ -20,3 +20,8 @@
 .solution-card--conversion .solution-card-badge{position:absolute;right:18px;bottom:18px;padding:5px 8px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font-size:8px;font-weight:600;letter-spacing:.1em}
 .solution-card--conversion:hover{transform:translateY(-6px);border-color:#b9d7ff;box-shadow:0 22px 46px rgba(35,76,170,.25)}
 @media(max-width:640px){.solution-card--conversion h3{font-size:21px}.solution-card--conversion .solution-card-badge{right:14px;bottom:14px}}
+
+/* Center the featured marker and make the full featured card feel clickable */
+.solution-card--conversion .solution-index{display:block;width:100%;margin:0 auto 0;text-align:center}
+.solution-card--conversion{display:block;cursor:pointer}
+.solution-card--conversion:focus-visible{outline:3px solid #8ee7ff;outline-offset:4px}
