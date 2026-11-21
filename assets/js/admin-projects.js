@@ -170,7 +170,7 @@ saveProjectButton.addEventListener("click", async () => {
 
 deleteProjectButton.addEventListener("click", async () => {
   if (!selectedProject || currentRole !== "main") return;
-  const confirmed = window.confirm("Permanently delete this project and its tracking record? This cannot be undone.");
+  const confirmed = await window.MCTDialog.confirm("Permanently delete this project and its tracking record? This cannot be undone.");
   if (!confirmed) return;
   deleteProjectButton.disabled = true;
   deleteProjectButton.textContent = "Deleting…";
