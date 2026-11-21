@@ -24,6 +24,9 @@ const emailForm = document.getElementById("emailAuthForm");
 const emailSubmit = document.getElementById("emailAuthSubmit");
 const modeToggle = document.getElementById("authModeToggle");
 const resetPasswordButton = document.getElementById("authResetPassword");
+const verifyModal = document.getElementById("authVerifyModal");
+const verifyEmail = document.getElementById("authVerifyEmail");
+const verifyClose = document.getElementById("authVerifyClose");
 let isCreateMode = false;
 
 provider.setCustomParameters({ prompt: "select_account" });
@@ -83,7 +86,9 @@ emailForm?.addEventListener("submit", async (event) => {
       const credential = await createUserWithEmailAndPassword(auth, email, password);
       await sendEmailVerification(credential.user);
       await signOut(auth);
-      showFeedback("Your account has been created. Please check your email and verify your address before signing in.", true);
+      if (verifyEmail) verifyEmail.textContent = email;
+      verifyModal?.showModal();
+      showFeedback("");
     } else {
       const credential = await signInWithEmailAndPassword(auth, email, password);
       if (!credential.user.emailVerified) {
@@ -110,6 +115,11 @@ emailForm?.addEventListener("submit", async (event) => {
     emailSubmit.disabled = false;
     emailSubmit.textContent = isCreateMode ? "Create MCT Account" : "Sign in with Email";
   }
+});
+
+verifyClose?.addEventListener("click", () => verifyModal?.close());
+verifyModal?.addEventListener("click", (event) => {
+  if (event.target === verifyModal) verifyModal.close();
 });
 
 modeToggle?.addEventListener("click", () => {
