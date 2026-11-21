@@ -1,16 +1,10 @@
 import { auth, db } from "./firebase.js";
-import {
-  signInWithEmailAndPassword, onAuthStateChanged, signOut, GoogleAuthProvider, signInWithPopup
-} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 import {
   collection, doc, getDoc, getDocs, orderBy, query, updateDoc
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
-const loginPanel = document.getElementById("adminLoginPanel");
 const dashboard = document.getElementById("adminProjectsDashboard");
-const loginForm = document.getElementById("adminLoginForm");
-const loginError = document.getElementById("adminLoginError");
-const googleSignInButton = document.getElementById("adminGoogleSignIn");
 const accessMessage = document.getElementById("adminAccessMessage");
 const projectsBody = document.getElementById("projectsTableBody");
 const projectsCount = document.getElementById("projectsCount");
@@ -220,48 +214,9 @@ async function loadProjects() {
   }
 }
 
-googleSignInButton.addEventListener("click", async () => {
-  showError(loginError, "");
-  googleSignInButton.disabled = true;
-  googleSignInButton.textContent = "Connecting to Google…";
-  try {
-    const provider = new GoogleAuthProvider();
-    provider.setCustomParameters({ prompt: "select_account" });
-    await signInWithPopup(auth, provider);
-    // onAuthStateChanged performs the same Firestore admin-role verification.
-  } catch (error) {
-    const message = error?.code === "auth/popup-closed-by-user"
-      ? "Google sign-in was cancelled."
-      : error?.code === "auth/unauthorized-domain"
-        ? "This website domain is not authorised in Firebase Authentication."
-        : "Google sign-in failed. Please try again.";
-    showError(loginError, message);
-  } finally {
-    googleSignInButton.disabled = false;
-    googleSignInButton.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true" width="19" height="19"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.9c-.58 2.96-2.26 5.48-4.74 7.18l7.73 6C44.4 37.97 46.98 31.9 46.98 24.55z"/><path fill="#FBBC05" d="M10.54 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.54 2.56 10.78l7.98-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.8l-7.73-6c-2.14 1.44-4.89 2.3-8.17 2.3-6.26 0-11.57-4.22-13.46-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg> Continue with Google';
-  }
-});
-
-loginForm.addEventListener("submit", async event => {
-  event.preventDefault();
-  showError(loginError, "");
-  const button = loginForm.querySelector("button[type=submit]");
-  button.disabled = true;
-  button.textContent = "Signing in…";
-  try {
-    await signInWithEmailAndPassword(auth, loginForm.elements.email.value.trim(), loginForm.elements.password.value);
-  } catch {
-    showError(loginError, "Sign-in failed. Check your email and password.");
-  } finally {
-    button.disabled = false;
-    button.textContent = "Sign in";
-  }
-});
-
 onAuthStateChanged(auth, async user => {
   if (!user) {
-    loginPanel.hidden = false;
-    dashboard.hidden = true;
+    window.location.replace("/auth/signin.html?next=%2Fadmin%2Fprojects.html");
     return;
   }
   try {
@@ -269,22 +224,17 @@ onAuthStateChanged(auth, async user => {
     const adminData = adminSnapshot.exists() ? adminSnapshot.data() : null;
     if (user.uid !== MAIN_ADMIN_UID || !adminData || adminData.active !== true || adminData.role !== "main") {
       await signOut(auth);
-      loginPanel.hidden = false;
-      dashboard.hidden = true;
-      showError(loginError, "This account does not have active MCT administrator access.");
+      window.location.replace("/");
       return;
     }
     currentRole = "main";
-    loginPanel.hidden = true;
     dashboard.hidden = false;
     document.getElementById("adminWelcome").textContent = "Signed in as " + (adminData.name || "MCT Admin");
     document.getElementById("adminRole").textContent = currentRole === "main" ? "MAIN ADMIN" : "LIMITED ADMIN · VIEW ONLY";
     await loadProjects();
   } catch {
-    await signOut(auth);
-    loginPanel.hidden = false;
     dashboard.hidden = true;
-    showError(loginError, "Could not verify administrator access. Please check Firestore rules.");
+    showError(accessMessage, "Could not verify administrator access. Please check Firestore rules.");
   }
 });
 
