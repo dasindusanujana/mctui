@@ -116,7 +116,7 @@ function openProjectModal(project) {
   addDetail("Phone", project.phone);
   addDetail("NIC", project.nic);
   addDetail("Original submitted email", project.submittedEmail || project.userEmail);
-  addDetail("Firebase account UID", project.userId);
+  addDetail("Account UID", project.userId);
   addDetail("Tracking code", project.trackingCode);
   addDetail("Submitted", formatDate(project.createdAt));
   addDetail("Project description", project.description);
