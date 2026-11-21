@@ -56,18 +56,29 @@ if (yearElement) yearElement.textContent = String(new Date().getFullYear());
 
     const mobile = window.matchMedia("(max-width: 760px)").matches;
     revealItems.forEach((item) => {
+      const siblings = [...item.parentElement.children].filter((el) => el.classList.contains("reveal-item"));
+      const stagger = Math.max(0, siblings.indexOf(item)) * (mobile ? 0.045 : 0.075);
       gsap.fromTo(item,
-        { autoAlpha: 0, y: mobile ? 28 : 46, scale: 0.985 },
+        {
+          autoAlpha: 0,
+          y: mobile ? 48 : 76,
+          scale: mobile ? 0.84 : 0.78,
+          rotationX: mobile ? 0 : -13,
+          transformOrigin: "50% 80%"
+        },
         {
           autoAlpha: 1,
           y: 0,
           scale: 1,
-          ease: "none",
+          rotationX: 0,
+          duration: mobile ? 0.58 : 0.76,
+          delay: stagger,
+          ease: "back.out(1.65)",
+          clearProps: "transform",
           scrollTrigger: {
             trigger: item,
-            start: "top 91%",
-            end: "top 63%",
-            scrub: 0.65,
+            start: "top 86%",
+            toggleActions: "play reverse play reverse",
             invalidateOnRefresh: true
           }
         }
