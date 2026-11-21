@@ -48,7 +48,7 @@ async function verifyFirebaseUser(idToken) {
   const data = await response.json();
   const user = Array.isArray(data.users) ? data.users[0] : null;
   if (!user || !user.localId || user.disabled) return null;
-  return { uid: user.localId, email: String(user.email || "").trim().toLowerCase(), emailVerified: user.emailVerified === true };
+  return { uid: user.localId, email: String(user.email || "").trim().toLowerCase() };
 }
 
 function decodeValue(value) {
@@ -86,10 +86,8 @@ export async function onRequestPost({ request, env }) {
     const accessToken = await getGoogleAccessToken(serviceAccount);
     const queryUrl = "https://firestore.googleapis.com/v1/projects/mct-project-hub/databases/(default)/documents:runQuery";
     // Tracking ownership follows the current customer email stored on the project.
-    // Main Admin can change userEmail; the verified account matching that value gains access.
-    if (!user.emailVerified || !user.email) {
-      return json({ error: "Please verify your sign-in email before viewing project tracking." }, 403);
-    }
+    // Email verification is not required; a signed-in account matching userEmail can view it.
+    if (!user.email) return json({ error: "Your account does not have an email address." }, 403);
     const filter = {
       fieldFilter: {
         field: { fieldPath: "userEmail" },
