@@ -131,7 +131,7 @@ export async function onRequestPost({ request, env }) {
       return json({ error: "Secure submission is not configured correctly." }, 503);
     }
     if (serviceAccount.project_id !== "mct-project-hub" || !serviceAccount.client_email || !serviceAccount.private_key) {
-      return json({ error: "Firebase service account configuration is invalid." }, 503);
+      return json({ error: "Secure account configuration is invalid." }, 503);
     }
 
     const accessToken = await getGoogleAccessToken(serviceAccount);
