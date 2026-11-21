@@ -7,7 +7,7 @@
     #mctDialogRoot dialog{width:min( min(92vw, 440px), 440px);max-width:92vw;padding:0;border:1px solid rgba(20,45,85,.12);border-radius:22px;background:#fff;color:var(--mct-ink);box-shadow:0 28px 90px rgba(5,22,52,.28);font-family:inherit;overflow:hidden}
     #mctDialogRoot dialog::backdrop{background:rgba(5,16,36,.58);backdrop-filter:blur(5px)}
     .mct-dialog-card{padding:26px}
-    .mct-dialog-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:#edf3ff;color:var(--mct-blue);font-size:21px;font-weight:800;margin-bottom:18px}
+    .mct-dialog-mark{width:46px;height:46px;display:block;object-fit:contain;border-radius:13px;margin-bottom:18px}
     .mct-dialog-eyebrow{margin:0 0 7px;color:#6680a8;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
     .mct-dialog-title{margin:0;color:#10264b;font-size:21px;line-height:1.25;font-weight:750}
     .mct-dialog-message{margin:11px 0 0;color:#52627b;font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -29,7 +29,7 @@
 
   const root = document.createElement("div");
   root.id = "mctDialogRoot";
-  root.innerHTML = '<dialog aria-labelledby="mctDialogTitle" aria-describedby="mctDialogMessage"><div class="mct-dialog-card"><div class="mct-dialog-mark" aria-hidden="true">M</div><p class="mct-dialog-eyebrow">MCT CORPORATION</p><h2 class="mct-dialog-title" id="mctDialogTitle"></h2><p class="mct-dialog-message" id="mctDialogMessage"></p><input class="mct-dialog-input" id="mctDialogInput" hidden><div class="mct-dialog-actions" id="mctDialogActions"></div></div></dialog>';
+  root.innerHTML = '<dialog aria-labelledby="mctDialogTitle" aria-describedby="mctDialogMessage"><div class="mct-dialog-card"><img class="mct-dialog-mark" src="/assets/icons/favicon.svg" alt="MCT Corporation"><p class="mct-dialog-eyebrow">MCT CORPORATION</p><h2 class="mct-dialog-title" id="mctDialogTitle"></h2><p class="mct-dialog-message" id="mctDialogMessage"></p><input class="mct-dialog-input" id="mctDialogInput" hidden><div class="mct-dialog-actions" id="mctDialogActions"></div></div></dialog>';
   document.body.append(root);
 
   const dialog = root.querySelector("dialog");
