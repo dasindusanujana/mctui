@@ -12,6 +12,38 @@
   const scrollStylesheetUrl = new URL("assets/css/scroll.css", siteRoot);
   const scrollScriptUrl = new URL("assets/js/scroll.js", siteRoot);
 
+  const aetherStylesheetUrl = new URL("assets/css/aether.css", siteRoot);
+  const aetherComponentUrl = new URL("aether.html", siteRoot);
+  const aetherScriptUrl = new URL("assets/js/aether.js", siteRoot);
+
+  // Load the same MCT Aether assistant on every page using the shared navbar.
+  (async () => {
+    if (!document.querySelector('link[data-mct-aether-styles]')) {
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = aetherStylesheetUrl.href;
+      link.dataset.mctAetherStyles = "true";
+      document.head.appendChild(link);
+    }
+    if (document.getElementById("mct-aether")) return;
+    try {
+      const response = await fetch(aetherComponentUrl.href, { credentials: "same-origin" });
+      if (!response.ok) throw new Error("Unable to load MCT Aether.");
+      const wrapper = document.createElement("div");
+      wrapper.innerHTML = await response.text();
+      const component = wrapper.firstElementChild;
+      if (!component) return;
+      document.body.appendChild(component);
+      const script = document.createElement("script");
+      script.src = aetherScriptUrl.href;
+      script.defer = true;
+      document.body.appendChild(script);
+    } catch (error) {
+      console.error("MCT Aether:", error);
+    }
+  })();
+
+
   if (!document.querySelector('link[data-mct-navbar-styles]')) {
     const stylesheet = document.createElement("link");
     stylesheet.rel = "stylesheet";
