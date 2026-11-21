@@ -476,3 +476,104 @@ body.homepage .home-stat-number.is-counting{animation:homeStatCountPop .55s cubi
 @media(min-width:761px) and (max-width:1100px){
  .deliverable-art-photo{height:clamp(150px,17vw,185px);object-fit:cover;object-position:center center;}
 }
+
+
+/* Homepage editorial photography — responsive and intentionally restrained */
+body.homepage .hero-section .hero-grid{
+  grid-template-columns:minmax(0,1.05fr) minmax(340px,.95fr);
+  gap:clamp(28px,4vw,64px);
+}
+body.homepage .hero-section .hero-copy{max-width:680px}
+body.homepage .hero-section .hero-visual{
+  position:relative;
+  min-height:420px;
+  height:clamp(360px,37vw,500px);
+  overflow:hidden;
+  border:1px solid rgba(185,215,255,.28);
+  border-radius:22px;
+  background:#10203b;
+  box-shadow:0 28px 75px rgba(0,0,0,.28);
+}
+body.homepage .hero-section .hero-visual::after{
+  content:"";
+  position:absolute;
+  inset:45% 0 0;
+  background:linear-gradient(180deg,transparent,rgba(3,12,29,.72));
+  pointer-events:none;
+}
+body.homepage .hero-section .hero-visual>img{
+  display:block;
+  width:100%;
+  height:100%;
+  min-height:420px;
+  object-fit:cover;
+  object-position:center;
+  filter:saturate(.9);
+}
+body.homepage .hero-visual-caption{
+  position:absolute;
+  z-index:2;
+  left:22px;
+  right:22px;
+  bottom:22px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:#fff;
+}
+body.homepage .hero-visual-dot{
+  width:9px;height:9px;flex:0 0 9px;border-radius:50%;
+  background:#63e6c2;box-shadow:0 0 16px rgba(99,230,194,.7);
+}
+body.homepage .hero-visual-caption strong,
+body.homepage .hero-visual-caption small{display:block}
+body.homepage .hero-visual-caption strong{font-size:15px;letter-spacing:-.02em}
+body.homepage .hero-visual-caption small{margin-top:4px;color:rgba(240,247,255,.76);font-size:10px;letter-spacing:.08em}
+body.homepage .hero-visual-index{
+  position:absolute;z-index:2;top:18px;left:20px;
+  color:#fff;font-size:9px;font-weight:700;letter-spacing:.16em;
+  text-shadow:0 1px 8px rgba(0,0,0,.35)
+}
+body.homepage .about-photo-band{
+  position:relative;
+  height:clamp(230px,27vw,340px);
+  margin-top:54px;
+  overflow:hidden;
+  border-radius:20px;
+  background:#dce4ef;
+  box-shadow:0 18px 55px rgba(20,36,68,.10);
+}
+body.homepage .about-photo-band>img{
+  display:block;width:100%;height:100%;object-fit:cover;object-position:center 52%;
+}
+body.homepage .about-photo-band::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(7,19,43,.76),rgba(7,19,43,.18) 78%);
+}
+body.homepage .about-photo-caption{
+  position:absolute;z-index:1;left:clamp(22px,5vw,58px);bottom:clamp(22px,4vw,44px);
+  display:grid;gap:10px;max-width:470px;color:#fff;
+}
+body.homepage .about-photo-caption span{font-size:9px;font-weight:700;letter-spacing:.18em;color:#c5d6ff}
+body.homepage .about-photo-caption strong{font-size:clamp(22px,3vw,34px);line-height:1.2;letter-spacing:-.04em}
+@media(max-width:1000px){
+  body.homepage .hero-section .hero-grid{grid-template-columns:minmax(0,1fr) minmax(280px,.8fr);gap:28px}
+  body.homepage .hero-section .hero-copy h1{font-size:clamp(42px,5.5vw,62px)}
+  body.homepage .hero-section .hero-visual{height:370px;min-height:340px}
+  body.homepage .hero-section .hero-visual>img{min-height:340px}
+}
+@media(max-width:760px){
+  body.homepage .hero-section{min-height:0;padding-top:58px;padding-bottom:58px}
+  body.homepage .hero-section .hero-grid{grid-template-columns:1fr;gap:30px}
+  body.homepage .hero-section .hero-visual{height:clamp(230px,62vw,340px);min-height:230px;border-radius:16px}
+  body.homepage .hero-section .hero-visual>img{min-height:230px}
+  body.homepage .about-photo-band{height:260px;margin-top:36px;border-radius:15px}
+}
+@media(max-width:480px){
+  body.homepage .hero-section .hero-visual{height:230px}
+  body.homepage .hero-visual-caption{left:16px;right:16px;bottom:16px}
+  body.homepage .about-photo-band{height:230px}
+}
+@media(prefers-reduced-motion:reduce){
+  body.homepage .hero-section .hero-visual,body.homepage .about-photo-band{scroll-behavior:auto}
+}
