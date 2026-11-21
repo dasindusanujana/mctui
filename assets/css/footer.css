@@ -37,6 +37,6 @@ body.homepage .footer-column a:hover{transform:translateX(3px)}
 /* SLT-MOBITEL footer icon — prominent, with transparent surroundings */
 .footer-slt-icon-link{display:flex;align-items:center;justify-content:flex-start;width:155px;height:66px;margin-top:18px;padding:0;box-sizing:border-box;border:0;border-radius:0;background:transparent;transition:transform .2s ease}
 .footer-slt-icon-link img{display:block;width:100%;height:100%;object-fit:contain}
-.footer-slt-icon-link:hover{transform:translateY(-3px)}
+.footer-slt-icon-link:hover{transform:none}
 @media(max-width:700px){.footer-slt-icon-link{width:150px;height:64px;margin-top:15px}}
 @media(prefers-reduced-motion:reduce){.footer-slt-icon-link{transition:none}}
