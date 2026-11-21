@@ -55,6 +55,7 @@
 
     /* Keep the dialog frame fixed while its content scrolls inside. */
     .tracking-modal{display:flex;flex-direction:column;overflow:hidden;max-height:min(82dvh,760px)}
+    dialog.tracking-modal:not([open]){display:none}
     .tracking-modal-head{flex:0 0 auto}
     .tracking-modal-body{min-height:0;flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-gutter:stable}
     .tracking-details{padding-bottom:18px}
