@@ -331,6 +331,23 @@ body.homepage :is(
 }
 
 
+
+
+/* Subtle, smooth card lift on hover — no bounce */
+body.homepage.homepage :is(article,.card,[class*="card"],[class*="tile"],[class*="stat"],.portfolio-empty){
+  transition:transform .28s cubic-bezier(.22,.61,.36,1),box-shadow .28s ease!important;
+}
+body.homepage.homepage :is(article,.card,[class*="card"],[class*="tile"],[class*="stat"],.portfolio-empty):hover{
+  transform:translateY(-3px)!important;
+}
+body.homepage.homepage :is(article,.card,[class*="card"],[class*="tile"],[class*="stat"],.portfolio-empty):hover *{
+  transform:none!important;
+}
+@media(prefers-reduced-motion:reduce){
+  body.homepage.homepage :is(article,.card,[class*="card"],[class*="tile"],[class*="stat"],.portfolio-empty){transition:none!important}
+  body.homepage.homepage :is(article,.card,[class*="card"],[class*="tile"],[class*="stat"],.portfolio-empty):hover{transform:none!important}
+}
+
 /* Highest-priority safeguard over legacy homepage hover selectors */
 body.homepage.homepage :is(article,.card,[class*="card"],[class*="tile"],[class*="stat"],.portfolio-empty):hover,
 body.homepage.homepage :is(article,.card,[class*="card"],[class*="tile"],[class*="stat"],.portfolio-empty):hover *{
