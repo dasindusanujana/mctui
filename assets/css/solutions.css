@@ -9,3 +9,14 @@
 @media(max-width:900px){.solutions-grid{grid-template-columns:repeat(2,1fr)}.solutions-windows-layout{grid-template-columns:1fr;gap:45px}.solutions-steps{grid-template-columns:repeat(3,1fr)}.solutions-steps li:nth-child(4){padding-left:0;border-left:0}}
 @media(max-width:640px){.solutions-container{width:calc(100% - 36px)}.solutions-hero{min-height:530px;background-position:58% center}.solutions-hero-inner{padding:70px 0 55px}.solutions-hero h1{font-size:clamp(42px,11vw,58px)}.solutions-hero-copy{font-size:14px}.solutions-hero-meta{margin-top:50px;font-size:8px}.solutions-section,.solutions-windows,.solutions-approach{padding:76px 0}.solutions-heading{margin-bottom:34px}.solutions-grid{grid-template-columns:1fr}.solution-card{min-height:230px;padding:24px}.solution-card h3{margin-top:28px}.solutions-desktop-visual{padding:16px}.desktop-window-content{min-height:230px;grid-template-columns:58px 1fr}.desktop-side{padding:17px 10px}.desktop-main{padding:22px 17px}.desktop-main strong{font-size:27px}.solutions-steps{grid-template-columns:1fr}.solutions-steps li,.solutions-steps li+li{min-height:0;padding:19px 0;border-left:0}.solutions-steps h3{margin:9px 0 5px}.solutions-cta{padding:75px 0}}
 @media(prefers-reduced-motion:reduce){.solutions-page *{scroll-behavior:auto!important;animation:none!important;transition:none!important}.solutions-motion-ready .solutions-reveal{opacity:1;transform:none;transition:none}.desktop-window{transform:none}}
+/* Featured Website-to-Windows-App conversion card */
+.solution-card--conversion{position:relative;overflow:hidden;border:1px solid #7d9cff;background:radial-gradient(ellipse at 100% 0%,rgba(103,145,255,.23),transparent 48%),linear-gradient(135deg,#102b68 0%,#1d4caa 58%,#3159d9 100%);color:#fff;box-shadow:0 16px 38px rgba(35,76,170,.18)}
+.solution-card--conversion:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,#8ee7ff,#fff)}
+.solution-card--conversion .solution-index{color:#b9d7ff}
+.solution-card--conversion .solution-icon{color:#a9dfff;font-size:30px}
+.solution-card--conversion h3{max-width:320px;color:#fff;font-size:22px}
+.solution-card--conversion p{color:#e0eaff}
+.solution-card--conversion .solution-type{border-color:rgba(255,255,255,.28);color:#c8dcff}
+.solution-card--conversion .solution-card-badge{position:absolute;right:18px;bottom:18px;padding:5px 8px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font-size:8px;font-weight:600;letter-spacing:.1em}
+.solution-card--conversion:hover{transform:translateY(-6px);border-color:#b9d7ff;box-shadow:0 22px 46px rgba(35,76,170,.25)}
+@media(max-width:640px){.solution-card--conversion h3{font-size:21px}.solution-card--conversion .solution-card-badge{right:14px;bottom:14px}}
