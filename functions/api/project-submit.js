@@ -63,7 +63,7 @@ async function verifyFirebaseUser(idToken) {
   return { uid: user.localId, email: user.email || "" };
 }
 
-async function verifyTurnstile(secret, token, remoteIp) {
+async function verifyTurnstile(secret, token, remoteIp, expectedHostname) {
   const body = new URLSearchParams({ secret, response: token });
   if (remoteIp) body.set("remoteip", remoteIp);
   const response = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
@@ -73,7 +73,7 @@ async function verifyTurnstile(secret, token, remoteIp) {
   });
   if (!response.ok) return false;
   const result = await response.json();
-  return result.success === true && result.hostname === "mctui.pages.dev";
+  return result.success === true && result.hostname === expectedHostname;
 }
 
 export async function onRequestPost({ request, env }) {
@@ -82,7 +82,7 @@ export async function onRequestPost({ request, env }) {
     const origin = request.headers.get("Origin");
     if (!origin) return json({ error: "Request origin could not be verified." }, 403);
     const originUrl = new URL(origin);
-    const allowedHosts = new Set(["mctui.pages.dev", "mctofficial.com", "www.mctofficial.com"]);
+    const allowedHosts = new Set(["mctofficial.pages.dev", "mctui.pages.dev", "mctofficial.com", "www.mctofficial.com"]);
     if (originUrl.protocol !== "https:" || !allowedHosts.has(originUrl.hostname) || originUrl.host !== requestUrl.host) {
       return json({ error: "Request origin is not allowed." }, 403);
     }
@@ -121,7 +121,7 @@ export async function onRequestPost({ request, env }) {
     if (!authenticatedUser) return json({ error: "Your sign-in session is invalid or expired. Please sign in again." }, 401);
     if (!turnstileToken) return json({ error: "Please complete the security verification." }, 400);
 
-    const verified = await verifyTurnstile(env.TURNSTILE_SECRET_KEY, turnstileToken, request.headers.get("CF-Connecting-IP"));
+    const verified = await verifyTurnstile(env.TURNSTILE_SECRET_KEY, turnstileToken, request.headers.get("CF-Connecting-IP"), requestUrl.hostname);
     if (!verified) return json({ error: "Security verification failed. Please try again." }, 400);
 
     let serviceAccount;
