@@ -1,11 +1,10 @@
 "use strict";
 (async function loadSharedNavbar() {
-  const script = document.currentScript;
   const mount = document.querySelector("[data-site-navbar]");
-  if (!script || !mount) return;
+  if (!mount) return;
 
-  const scriptUrl = new URL(script.src, window.location.href);
-  const siteRoot = new URL("../../", scriptUrl);
+  // Always load shared components from the domain root, including nested pages.
+  const siteRoot = new URL("/", window.location.origin);
   const componentUrl = new URL("components/navbar.html", siteRoot);
   const stylesheetUrl = new URL("assets/css/navbar.css", siteRoot);
   const responsiveStylesheetUrl = new URL("assets/css/responsive.css", siteRoot);
