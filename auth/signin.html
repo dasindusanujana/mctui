@@ -56,6 +56,19 @@
     </section>
   </main>
 
+
+  <dialog class="auth-verify-modal" id="authVerifyModal" aria-labelledby="authVerifyTitle">
+    <div class="auth-verify-modal-card">
+      <div class="auth-verify-icon" aria-hidden="true">✉</div>
+      <p class="auth-verify-eyebrow">EMAIL VERIFICATION REQUIRED</p>
+      <h2 id="authVerifyTitle">Verify your email address</h2>
+      <p class="auth-verify-message">Your MCT account has been created successfully. Before you can sign in, you must verify your email address.</p>
+      <p class="auth-verify-destination">We sent a verification link to <strong id="authVerifyEmail"></strong>.</p>
+      <p class="auth-verify-hint">Open that email and click the <strong>Verify Email</strong> link. If you cannot find it, check your Spam or Junk folder.</p>
+      <button class="auth-verify-close" id="authVerifyClose" type="button">Got it</button>
+    </div>
+  </dialog>
+
   <div data-site-footer></div>
   <script src="../assets/js/navbar.js" defer></script>
   <script src="../assets/js/footer.js" defer></script>
