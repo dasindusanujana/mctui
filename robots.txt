@@ -3,6 +3,5 @@ Allow: /
 
 Disallow: /admin/
 Disallow: /auth/
-Disallow: /project-tracking/
 
 Sitemap: https://mctofficial.pages.dev/seo/sitemap.xml
