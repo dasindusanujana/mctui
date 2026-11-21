@@ -5,6 +5,7 @@ import {
   onAuthStateChanged,
   signOut,
   createUserWithEmailAndPassword,
+  sendEmailVerification,
   signInWithEmailAndPassword,
   sendPasswordResetEmail
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
@@ -79,8 +80,10 @@ emailForm?.addEventListener("submit", async (event) => {
   showFeedback("");
   try {
     if (isCreateMode) {
-      await createUserWithEmailAndPassword(auth, email, password);
-      showFeedback("Your MCT account has been created successfully.", true);
+      const credential = await createUserWithEmailAndPassword(auth, email, password);
+      await sendEmailVerification(credential.user);
+      await signOut(auth);
+      showFeedback("Your account has been created. Please check your email and verify your address before signing in.", true);
     } else {
       await signInWithEmailAndPassword(auth, email, password);
       showFeedback("Email sign-in successful.", true);
