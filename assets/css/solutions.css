@@ -31,3 +31,8 @@
 @media(min-width:901px){.solutions-grid>.solution-card--conversion{grid-column:2;justify-self:stretch}}
 @media(min-width:641px) and (max-width:900px){.solutions-grid>.solution-card--conversion{grid-column:1/-1;width:min(100%,560px);justify-self:center}}
 @media(max-width:640px){.solutions-grid>.solution-card--conversion{grid-column:1;width:100%;justify-self:stretch}}
+
+
+/* Compact four-card desktop row */
+@media(min-width:901px){.solutions-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.solutions-grid>.solution-card--conversion{grid-column:auto;justify-self:stretch}}
+@media(min-width:641px) and (max-width:900px){.solutions-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.solutions-grid>.solution-card--conversion{grid-column:1/-1;width:min(100%,560px);justify-self:center}}
