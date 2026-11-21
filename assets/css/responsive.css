@@ -284,3 +284,48 @@ body.homepage :is(
 ):hover{
   transform:none!important;
 }
+
+
+/* FINAL HOMEPAGE CARD HOVER LOCK
+   Keep every card and all of its inner content completely stationary on hover. */
+body.homepage :is(
+  article,
+  .card,
+  [class*="card"],
+  [class*="tile"],
+  [class*="stat"],
+  .portfolio-empty
+):hover,
+body.homepage :is(
+  article,
+  .card,
+  [class*="card"],
+  [class*="tile"],
+  [class*="stat"],
+  .portfolio-empty
+):hover *{
+  transform:none!important;
+  translate:none!important;
+  rotate:none!important;
+  scale:none!important;
+}
+body.homepage :is(
+  article,
+  .card,
+  [class*="card"],
+  [class*="tile"],
+  [class*="stat"],
+  .portfolio-empty
+){
+  transition-property:opacity,color,background-color,border-color,box-shadow!important;
+}
+body.homepage :is(
+  article,
+  .card,
+  [class*="card"],
+  [class*="tile"],
+  [class*="stat"],
+  .portfolio-empty
+):hover{
+  animation:none!important;
+}
