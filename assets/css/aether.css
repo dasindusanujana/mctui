@@ -28,7 +28,7 @@
 .mct-aether-coming-soon strong{color:#1b3672;font-size:13px}
 .mct-aether-coming-soon p{max-width:250px;margin:0;color:#768196;font-size:10px;line-height:1.7}
 .mct-aether-composer{display:flex;gap:8px;padding:13px 14px;border-top:1px solid #edf0f5;background:#fff}
-.mct-aether-composer input{width:100%;min-width:0;height:42px;padding:0 13px;border:1px solid #e1e6ef;border-radius:10px;background:#f5f7fa;color:#8993a3;font:11px inherit;outline:none}
+.mct-aether-composer input{width:100%;min-width:0;height:42px;padding:0 13px;border:1px solid #e1e6ef;border-radius:10px;background:#f5f7fa;color:#8993a3;font:11px "HONOR Sans",Arial,sans-serif;outline:none}
 .mct-aether-composer input::placeholder{color:#9aa3b2}
 .mct-aether-composer button{width:42px;flex:0 0 42px;border:0;border-radius:10px;background:#dce5f6;color:#8292b1;font-size:20px}
 .mct-aether-footer{margin:0;padding:0 14px 12px;background:#fff;color:#a0a9b8;text-align:center;font-size:7px;letter-spacing:.15em}
