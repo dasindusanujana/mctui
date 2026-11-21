@@ -722,3 +722,18 @@ body.homepage .closing-section{
 .home-track-button:hover{background:#2448bd;transform:translateY(-2px)}
 @media(max-width:600px){.home-track-section{padding-top:18px}.home-track-card{align-items:flex-start;flex-direction:column;padding:21px 19px}.home-track-button{width:100%;margin-left:0}}
 @media(prefers-reduced-motion:reduce){.home-track-button{transition:none}.home-track-button:hover{transform:none}}
+
+
+/* GSAP ScrollTrigger owns homepage reveal transforms when available */
+body.homepage.gsap-scroll-ready .reveal-item{
+  transition:none!important;
+  will-change:transform,opacity;
+}
+@media(prefers-reduced-motion:reduce){
+  body.homepage.gsap-scroll-ready .reveal-item{
+    opacity:1!important;
+    visibility:visible!important;
+    transform:none!important;
+    will-change:auto;
+  }
+}
