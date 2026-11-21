@@ -53,15 +53,26 @@
     }
     mount.innerHTML = await response.text();
 
-    const currentPath = window.location.pathname.replace(/index\.html$/, "").replace(/\/$/, "") || "/";
+    const normalizePath = (pathname) => {
+      let path = decodeURI(pathname || "/");
+      path = path.replace(/index\\.html$/i, "").replace(/\\.html$/i, "").replace(/\\/$/, "");
+      return path || "/";
+    };
+    const currentPath = normalizePath(window.location.pathname);
     if (currentPath === "/project-unit" || currentPath.startsWith("/project-unit/")) {
       mount.querySelector(".nav-project-cta")?.remove();
     }
     mount.querySelectorAll(".nav-links a[href]").forEach((link) => {
+      link.removeAttribute("aria-current");
+      link.classList.remove("is-active");
       const linkUrl = new URL(link.href, window.location.href);
-      const linkPath = linkUrl.pathname.replace(/index\.html$/, "").replace(/\/$/, "") || "/";
-      if (linkPath === currentPath || (linkPath !== "/" && currentPath.startsWith(linkPath + "/"))) {
+      if (linkUrl.origin !== window.location.origin) return;
+      const linkPath = normalizePath(linkUrl.pathname);
+      const isCurrentPage = linkPath === currentPath ||
+        (linkPath !== "/" && currentPath.startsWith(linkPath + "/"));
+      if (isCurrentPage) {
         link.setAttribute("aria-current", "page");
+        link.classList.add("is-active");
       }
     });
 
