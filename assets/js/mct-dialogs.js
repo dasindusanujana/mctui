@@ -38,10 +38,26 @@
   const input = root.querySelector("#mctDialogInput");
   const actions = root.querySelector("#mctDialogActions");
   let settle = null;
+  let currentKind = "alert";
+  function finish(value) {
+    if (!dialog.open) return;
+    dialog.close();
+    const callback = settle;
+    settle = null;
+    if (callback) callback(value);
+  }
+  dialog.addEventListener("cancel", event => {
+    event.preventDefault();
+    finish(currentKind === "confirm" ? false : null);
+  });
+  dialog.addEventListener("click", event => {
+    if (event.target === dialog && currentKind !== "alert") finish(currentKind === "confirm" ? false : null);
+  });
 
   function open({kind="alert", text="", heading, defaultValue="", placeholder=""}={}) {
     return new Promise(resolve => {
       settle = resolve;
+      currentKind = kind;
       title.textContent = heading || (kind === "confirm" ? "Are you sure?" : kind === "prompt" ? "Enter a value" : "Notice");
       message.textContent = String(text ?? "");
       input.hidden = kind !== "prompt";
@@ -49,13 +65,6 @@
       input.placeholder = placeholder;
       actions.replaceChildren();
 
-      const finish = value => {
-        if (!dialog.open) return;
-        dialog.close();
-        const callback = settle;
-        settle = null;
-        if (callback) callback(value);
-      };
       if (kind !== "alert") {
         const cancel = document.createElement("button");
         cancel.type = "button";
@@ -70,8 +79,6 @@
       accept.textContent = kind === "confirm" ? "Confirm" : kind === "prompt" ? "Continue" : "Got it";
       accept.addEventListener("click", () => finish(kind === "confirm" ? true : kind === "prompt" ? input.value : undefined));
       actions.append(accept);
-      dialog.addEventListener("cancel", event => { event.preventDefault(); finish(kind === "confirm" ? false : null); }, {once:true});
-      dialog.addEventListener("click", event => { if (event.target === dialog && kind !== "alert") finish(kind === "confirm" ? false : null); }, {once:true});
       dialog.showModal();
       requestAnimationFrame(() => (kind === "prompt" ? input : accept).focus());
     });
