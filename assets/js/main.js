@@ -74,7 +74,53 @@ if (yearElement) yearElement.textContent = String(new Date().getFullYear());
       );
     });
 
-    // Stagger sibling cards slightly while keeping each reveal tied to scrolling.
+    // A slim page progress indicator follows the reader's scroll position.
+    const progress = document.createElement("div");
+    progress.className = "mct-scroll-progress";
+    progress.setAttribute("aria-hidden", "true");
+    progress.innerHTML = '<span></span>';
+    document.body.appendChild(progress);
+    gsap.to(progress.firstElementChild, {
+      scaleX: 1,
+      ease: "none",
+      scrollTrigger: { trigger: document.documentElement, start: "top top", end: "bottom bottom", scrub: 0.25 }
+    });
+
+    // Gentle image parallax adds depth without moving the surrounding layout.
+    gsap.utils.toArray(".about-photo-band > img, .deliverable-art-photo").forEach((image) => {
+      gsap.fromTo(image, { yPercent: -7, scale: 1.08 }, {
+        yPercent: 7, scale: 1.08, ease: "none",
+        scrollTrigger: { trigger: image, start: "top bottom", end: "bottom top", scrub: 0.7 }
+      });
+    });
+
+    // Process timeline draws forward as the visitor scrolls through the steps.
+    const processList = document.querySelector(".process-list");
+    if (processList) {
+      const line = document.createElement("span");
+      line.className = "process-scroll-line";
+      line.setAttribute("aria-hidden", "true");
+      processList.prepend(line);
+      gsap.fromTo(line, { scaleY: 0 }, {
+        scaleY: 1, ease: "none",
+        scrollTrigger: { trigger: processList, start: "top 72%", end: "bottom 58%", scrub: 0.5 }
+      });
+      gsap.utils.toArray(".process-list li").forEach((step, index) => {
+        gsap.fromTo(step, { x: index % 2 ? 22 : -22, opacity: 0.55 }, {
+          x: 0, opacity: 1, ease: "none",
+          scrollTrigger: { trigger: step, start: "top 88%", end: "top 62%", scrub: 0.45 }
+        });
+      });
+    }
+
+    // Section backgrounds drift subtly at different scroll speeds.
+    gsap.utils.toArray(".intro-strip, .audience-section, .closing-section").forEach((section) => {
+      gsap.fromTo(section, { backgroundPosition: "50% 0%" }, {
+        backgroundPosition: "50% 18%", ease: "none",
+        scrollTrigger: { trigger: section, start: "top bottom", end: "bottom top", scrub: 1 }
+      });
+    });
+
     ScrollTrigger.refresh();
     return;
   }
