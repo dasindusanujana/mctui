@@ -1,19 +1,16 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f8fa">
-  <title>Manage Apps | MCT Corporation</title>
-  <link rel="stylesheet" href="../assets/css/navbar.css">
-</head>
-<body>
-  <a class="nav-skip-link" href="#main-content">Skip to content</a>
-  <div data-site-navbar></div>
-  <main id="main-content"></main>
-  <div data-site-footer></div>
-  <script src="../assets/js/navbar.js" defer></script>
-  <script src="../assets/js/footer.js" defer></script>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f7fb"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="/assets/icons/favicon.svg"><title>Manage Apps | MCT Corporation</title><link rel="stylesheet" href="/assets/css/navbar.css"><link rel="stylesheet" href="/assets/css/admin.css"><link rel="stylesheet" href="/assets/css/admin-apps.css"></head>
+<body class="admin-page"><a class="nav-skip-link" href="#main-content">Skip to content</a><div data-site-navbar></div>
+<main id="main-content" class="admin-wrap apps-admin-wrap"><p id="appsAccessStatus" class="admin-subtitle" role="status">Verifying Main Admin access…</p><div id="appsAdminContent" hidden>
+<header class="apps-admin-header"><div><p class="admin-eyebrow">MCT APPLICATIONS · RELEASE CONTROL</p><h1 class="admin-title">Manage Apps</h1><p class="admin-subtitle">Create app listings and publish them to the public MCT Apps page.</p></div><a class="apps-back-link" href="/admin/index.html">← Dashboard</a></header>
+<section class="apps-editor-panel"><div class="apps-panel-heading"><div><p class="admin-eyebrow">APP DETAILS</p><h2 id="appEditorTitle">Add a new app</h2></div><span class="apps-admin-badge">MAIN ADMIN</span></div>
+<form id="appForm"><input id="appId" type="hidden"><div class="apps-form-grid">
+<label class="apps-field">App name<input class="admin-input" id="appName" maxlength="70" required placeholder="MCT TranslateX"></label>
+<label class="apps-field">Category<input class="admin-input" id="appCategory" maxlength="40" required placeholder="Productivity"></label>
+<label class="apps-field">Version<input class="admin-input" id="appVersion" maxlength="24" placeholder="1.0.0"></label>
+<label class="apps-field">App image URL (optional)<input class="admin-input" id="appImage" type="url" maxlength="500" placeholder="https://…"></label>
+<label class="apps-field apps-field-wide">Short description<textarea class="admin-input apps-textarea" id="appDescription" maxlength="500" required placeholder="Describe what this application does…"></textarea></label>
+<label class="apps-field apps-field-wide">Download / Open URL<input class="admin-input" id="appUrl" type="url" maxlength="1000" required placeholder="https://…"></label></div>
+<p id="appFormMessage" class="admin-alert" role="alert" hidden></p><div class="apps-form-actions"><label class="apps-publish-toggle"><input id="appPublished" type="checkbox" checked> Publish on public Apps page</label><div class="apps-action-buttons"><button class="apps-secondary-button" id="cancelAppEdit" type="button" hidden>Cancel edit</button><button class="admin-primary" id="saveAppButton" type="submit">Save App</button></div></div></form></section>
+<section class="apps-list-section"><div class="apps-list-heading"><div><p class="admin-eyebrow">LIBRARY</p><h2>Your applications</h2></div><span id="appsAdminCount">0 apps</span></div><div id="appsAdminList" class="apps-admin-list"><p class="apps-empty">Loading applications…</p></div></section><p class="apps-security-note">Publishing access is restricted to the configured Main Admin account.</p></div></main>
+<div data-site-footer></div><script src="/assets/js/navbar.js" defer></script><script src="/assets/js/footer.js" defer></script><script type="module" src="/assets/js/admin-apps.js"></script></body></html>
