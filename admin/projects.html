@@ -72,8 +72,9 @@
         <div><p class="admin-eyebrow">PROJECT ENQUIRY</p><h2 id="projectModalTitle">Project details</h2></div>
         <button class="project-modal-close" id="closeProjectModal" type="button" aria-label="Close">×</button>
       </div>
-      <div id="projectDetails" class="project-details"></div>
-      <div class="project-update">
+      <div class="project-modal-body">
+        <div id="projectDetails" class="project-details"></div>
+        <div class="project-update">
         <label class="admin-field" for="modalCustomerEmail">Customer email</label>
         <input class="admin-input" id="modalCustomerEmail" type="email" autocomplete="email" maxlength="254" required>
         <label class="admin-field" for="modalProjectStatus">Tracking status</label>
@@ -89,6 +90,7 @@
             <button class="admin-danger-button" id="deleteProject" type="button" hidden>Delete project</button>
             <button class="admin-primary" id="saveProjectUpdate" type="button">Save updates</button>
           </div>
+        </div>
         </div>
       </div>
     </dialog>
