@@ -931,3 +931,23 @@ body.homepage .hero-morph-blob-cyan{
 @media(prefers-reduced-motion:reduce){
   body.homepage .hero-morph-blob{animation:none!important;will-change:auto}
 }
+
+
+/* Visibility refinement: keep blobs above the hero overlay and below the copy */
+body.homepage .hero-section{isolation:isolate}
+body.homepage .hero-section::before{z-index:0!important}
+body.homepage .hero-morph-blobs{z-index:1!important}
+body.homepage .hero-morph-blob{
+  opacity:.48;
+  filter:blur(46px);
+}
+body.homepage .hero-morph-blob-blue{opacity:.52}
+body.homepage .hero-morph-blob-violet{opacity:.46}
+body.homepage .hero-morph-blob-cyan{opacity:.42}
+body.homepage .hero-section .hero-grid{z-index:2!important}
+@media(max-width:760px){
+  body.homepage .hero-morph-blob{filter:blur(38px)}
+  body.homepage .hero-morph-blob-blue{opacity:.46}
+  body.homepage .hero-morph-blob-violet{opacity:.42}
+  body.homepage .hero-morph-blob-cyan{opacity:.38}
+}
