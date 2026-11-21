@@ -42,7 +42,7 @@
 .contact-bottom-inner{display:flex;justify-content:space-between;align-items:center;gap:28px;padding:34px 38px;border-radius:15px;background:#111a2c;color:#fff}
 .contact-bottom h2{margin:0;font-size:clamp(22px,3vw,30px);letter-spacing:-.04em}
 .contact-bottom p{margin:5px 0 0;color:#c0c9d9;font-size:12px}
-.contact-project-link{flex:none;display:inline-flex;align-items:center;gap:18px;padding:14px 18px;border-radius:7px;background:#fff;color:#171b26;font-size:12px;font-weight:600};text-decoration:none
+.contact-project-link{flex:none;display:inline-flex;align-items:center;gap:18px;padding:14px 18px;border-radius:7px;background:#fff;color:#171b26;font-size:12px;font-weight:600;text-decoration:none}
 .contact-project-link:hover{background:#dce7ff}
 @media(max-width:800px){.contact-layout{grid-template-columns:1fr;gap:42px}.contact-intro h2{max-width:650px}.contact-intro>p:not(.contact-eyebrow){max-width:650px}}
 @media(max-width:600px){.contact-container{width:calc(100% - 36px)}.contact-hero{min-height:390px;background-position:58% center}.contact-hero-inner{padding-top:65px;padding-bottom:60px}.contact-hero h1{font-size:clamp(43px,12vw,60px)}.contact-main{padding:68px 0 76px}.contact-card{padding:25px 20px}.contact-form{grid-template-columns:1fr}.contact-field-full,.contact-submit,.contact-form-note{grid-column:1}.contact-bottom{padding-bottom:65px}.contact-bottom-inner{align-items:flex-start;flex-direction:column;padding:27px 23px}}
