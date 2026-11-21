@@ -25,3 +25,9 @@
 .solution-card--conversion .solution-index{display:block;width:100%;margin:0 auto 0;text-align:center}
 .solution-card--conversion{display:block;cursor:pointer}
 .solution-card--conversion:focus-visible{outline:3px solid #8ee7ff;outline-offset:4px}
+
+
+/* Center the entire featured conversion card in the solutions grid */
+@media(min-width:901px){.solutions-grid>.solution-card--conversion{grid-column:2;justify-self:stretch}}
+@media(min-width:641px) and (max-width:900px){.solutions-grid>.solution-card--conversion{grid-column:1/-1;width:min(100%,560px);justify-self:center}}
+@media(max-width:640px){.solutions-grid>.solution-card--conversion{grid-column:1;width:100%;justify-self:stretch}}
