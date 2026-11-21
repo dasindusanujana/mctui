@@ -460,3 +460,9 @@ body.homepage .home-stat-number.is-counting{animation:homeStatCountPop .55s cubi
   body.homepage .home-stat:hover{transform:none}
   body.homepage.motion-ready .home-stats-section .home-stat.reveal-item{opacity:1;transform:none;transition:none}
 }
+
+
+/* Real photography for homepage deliverable cards */
+.deliverable-art-photo{display:block;width:100%;height:150px;margin:18px 0 0;object-fit:cover;object-position:center;border:1px solid #e0e4ec;border-radius:12px;background:#edf0f5}
+.deliverable-card-featured .deliverable-art-photo{height:150px}
+@media(max-width:700px){.deliverable-art-photo,.deliverable-card-featured .deliverable-art-photo{height:170px}}
