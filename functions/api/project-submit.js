@@ -112,7 +112,7 @@ export async function onRequestPost({ request, env }) {
         !yourName || yourName.length > 100 ||
         !phone || phone.length > 20 ||
         nic.length > 20 ||
-        (projectType === "Website" && webPackage.length > 60) ||
+        (projectType === "Website" && !["Starter Website", "Business Pro", "Enterprise", "Custom Solution"].includes(webPackage)) ||
         (projectType !== "Website" && webPackage)) {
       return json({ error: "Please check the form details and try again." }, 400);
     }
