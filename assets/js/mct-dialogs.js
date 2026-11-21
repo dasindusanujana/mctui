@@ -14,13 +14,13 @@
     .mct-dialog-input{box-sizing:border-box;width:100%;margin-top:18px;padding:13px 14px;border:1px solid #d8e1ef;border-radius:12px;background:#f9fbff;color:#10264b;font:inherit;outline:none}
     .mct-dialog-input:focus{border-color:#155eef;box-shadow:0 0 0 3px rgba(21,94,239,.12)}
     .mct-dialog-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:25px}
-    .mct-dialog-btn{min-height:43px;padding:0 19px;border:1px solid #dce4f0;border-radius:999px;background:#fff;color:#34445e;font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:transform .18s,background .18s,box-shadow .18s}
-    .mct-dialog-btn:hover{transform:translateY(-1px);background:#f5f8fd}
+    .mct-dialog-btn{min-height:43px;padding:0 19px;border:1px solid #dce4f0;border-radius:999px;background:#fff;color:#34445e;font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:opacity .45s ease-in-out,background .45s ease-in-out,box-shadow .45s ease-in-out}
+    .mct-dialog-btn:hover{transform:none;background:#f5f8fd}
     .mct-dialog-btn-primary{border-color:#155eef;background:#155eef;color:#fff;box-shadow:0 7px 18px rgba(21,94,239,.2)}
     .mct-dialog-btn-primary:hover{background:#0d4ed3}
     .mct-dialog-btn-danger{border-color:#d92d20;background:#d92d20;color:#fff}
     @media(max-width:480px){#mctDialogRoot dialog{border-radius:18px}.mct-dialog-card{padding:22px}.mct-dialog-title{font-size:19px}.mct-dialog-actions{display:grid;grid-template-columns:1fr 1fr}.mct-dialog-btn{padding:0 12px}}
-    @media(prefers-reduced-motion:no-preference){#mctDialogRoot dialog[open]{animation:mctDialogIn .2s ease-out}@keyframes mctDialogIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}}
+    @media(prefers-reduced-motion:no-preference){#mctDialogRoot dialog[open]{animation:mctDialogIn .45s ease-in-out}@keyframes mctDialogIn{from{opacity:0}to{opacity:1}}}
   `;
   const style = document.createElement("style");
   style.id = "mct-dialog-styles";
