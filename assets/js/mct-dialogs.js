@@ -20,7 +20,7 @@
     .mct-dialog-btn-primary:hover{background:#0d4ed3}
     .mct-dialog-btn-danger{border-color:#d92d20;background:#d92d20;color:#fff}
     @media(max-width:480px){#mctDialogRoot dialog{border-radius:18px}.mct-dialog-card{padding:22px}.mct-dialog-title{font-size:19px}.mct-dialog-actions{display:grid;grid-template-columns:1fr 1fr}.mct-dialog-btn{padding:0 12px}}
-    @media(prefers-reduced-motion:no-preference){#mctDialogRoot dialog[open]{animation:mctDialogIn .45s ease-in-out}@keyframes mctDialogIn{from{opacity:0}to{opacity:1}}}
+    #mctDialogRoot dialog[open]{animation:none!important;transition:none!important}
   `;
   const style = document.createElement("style");
   style.id = "mct-dialog-styles";
