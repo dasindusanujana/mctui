@@ -108,16 +108,14 @@ if (yearElement) yearElement.textContent = String(new Date().getFullYear());
 })();
 
 
-/* Interactive dotted network — WHO WE WORK WITH */
+/* Interactive dots-only field — WHO WE WORK WITH */
 (() => {
   const section = document.querySelector(".audience-section");
   const canvas = section?.querySelector(".audience-network");
   if (!section || !canvas) return;
-  const context = canvas.getContext("2d");
-  if (!context) return;
 
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reducedMotion) return;
+  const context = canvas.getContext("2d", { alpha: true });
+  if (!context || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   let width = 0;
   let height = 0;
@@ -125,10 +123,9 @@ if (yearElement) yearElement.textContent = String(new Date().getFullYear());
   let points = [];
   let frame = 0;
   let active = false;
-  let pointer = { x: -1000, y: -1000, active: false };
-  const spacing = 43;
-  const linkDistance = 118;
-  const pointerRadius = 175;
+  const pointer = { x: -1000, y: -1000, active: false };
+  const spacing = window.matchMedia("(max-width: 700px)").matches ? 35 : 43;
+  const pointerRadius = 185;
 
   const resize = () => {
     const bounds = section.getBoundingClientRect();
@@ -147,10 +144,11 @@ if (yearElement) yearElement.textContent = String(new Date().getFullYear());
     for (let row = 0; row < rows; row++) {
       for (let column = 0; column < columns; column++) {
         points.push({
-          x: column * spacing + (Math.random() - .5) * 13,
-          y: row * spacing + (Math.random() - .5) * 13,
+          x: column * spacing + (Math.random() - .5) * 10,
+          y: row * spacing + (Math.random() - .5) * 10,
           phase: Math.random() * Math.PI * 2,
-          drift: 2 + Math.random() * 5
+          drift: 1.5 + Math.random() * 3.5,
+          size: .9 + Math.random() * .65
         });
       }
     }
@@ -159,29 +157,34 @@ if (yearElement) yearElement.textContent = String(new Date().getFullYear());
   const draw = (time) => {
     if (!active) return;
     context.clearRect(0, 0, width, height);
-    const positions = points.map((point) => {
-      let x = point.x + Math.sin(time * .00045 + point.phase) * point.drift;
-      let y = point.y + Math.cos(time * .00038 + point.phase) * point.drift;
+
+    for (const point of points) {
+      let x = point.x + Math.sin(time * .00042 + point.phase) * point.drift;
+      let y = point.y + Math.cos(time * .00036 + point.phase) * point.drift;
+      let proximity = 0;
+
       if (pointer.active) {
         const dx = x - pointer.x;
         const dy = y - pointer.y;
         const distance = Math.hypot(dx, dy);
         if (distance < pointerRadius && distance > 0) {
-          const force = Math.pow(1 - distance / pointerRadius, 2) * 15;
+          proximity = 1 - distance / pointerRadius;
+          const force = proximity * proximity * 17;
           x += (dx / distance) * force;
           y += (dy / distance) * force;
         }
       }
-      return { x, y };
-    });
 
-    positions.forEach((point, index) => {
-      const near = pointer.active && Math.hypot(point.x - pointer.x, point.y - pointer.y) < pointerRadius;
+      const pulse = (Math.sin(time * .0011 + point.phase) + 1) * .5;
+      const radius = point.size + pulse * .28 + proximity * 1.25;
+      const alpha = .2 + pulse * .12 + proximity * .38;
+
       context.beginPath();
-      context.arc(point.x, point.y, near ? 2.1 : 1.45, 0, Math.PI * 2);
-      context.fillStyle = near ? "rgba(29,93,255,.72)" : "rgba(49,89,217,.32)";
+      context.arc(x, y, radius, 0, Math.PI * 2);
+      context.fillStyle = `rgba(39, 101, 226, ${alpha})`;
       context.fill();
-    });
+    }
+
     frame = window.requestAnimationFrame(draw);
   };
 
@@ -190,9 +193,11 @@ if (yearElement) yearElement.textContent = String(new Date().getFullYear());
     active = true;
     frame = window.requestAnimationFrame(draw);
   };
+
   const stop = () => {
     active = false;
     if (frame) window.cancelAnimationFrame(frame);
+    context.clearRect(0, 0, width, height);
   };
 
   section.addEventListener("pointermove", (event) => {
@@ -201,11 +206,13 @@ if (yearElement) yearElement.textContent = String(new Date().getFullYear());
     pointer.y = event.clientY - bounds.top;
     pointer.active = true;
   }, { passive: true });
+
   section.addEventListener("pointerleave", () => {
     pointer.active = false;
   }, { passive: true });
 
   resize();
+
   if ("ResizeObserver" in window) {
     new ResizeObserver(resize).observe(section);
   } else {
