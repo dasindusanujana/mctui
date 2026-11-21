@@ -872,3 +872,62 @@ body.homepage.motion-ready .home-stats-section .home-stat.reveal-item.is-visible
   transition:none!important;
   transform:none!important;
 }
+
+
+/* Slow, premium morphing gradient blobs in the homepage hero */
+body.homepage .hero-morph-blobs{
+  position:absolute;
+  z-index:0;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  contain:layout paint;
+}
+body.homepage .hero-morph-blob{
+  position:absolute;
+  display:block;
+  width:clamp(260px,36vw,520px);
+  aspect-ratio:1;
+  border-radius:62% 38% 58% 42% / 42% 56% 44% 58%;
+  filter:blur(62px);
+  opacity:.28;
+  mix-blend-mode:screen;
+  will-change:border-radius,transform;
+  animation:hero-blob-morph 24s ease-in-out infinite alternate;
+}
+body.homepage .hero-morph-blob-blue{
+  top:-22%;
+  right:8%;
+  background:radial-gradient(circle at 35% 35%,rgba(35,112,255,.95),rgba(35,112,255,.12) 68%,transparent 76%);
+  animation-duration:27s;
+}
+body.homepage .hero-morph-blob-violet{
+  top:24%;
+  right:27%;
+  width:clamp(230px,30vw,430px);
+  background:radial-gradient(circle at 48% 45%,rgba(133,83,255,.78),rgba(111,75,240,.1) 68%,transparent 76%);
+  animation-duration:32s;
+  animation-delay:-9s;
+}
+body.homepage .hero-morph-blob-cyan{
+  bottom:-42%;
+  right:-5%;
+  width:clamp(240px,32vw,460px);
+  background:radial-gradient(circle at 45% 45%,rgba(39,205,255,.72),rgba(39,160,255,.08) 68%,transparent 76%);
+  animation-duration:29s;
+  animation-delay:-16s;
+}
+@keyframes hero-blob-morph{
+  0%{border-radius:62% 38% 58% 42% / 42% 56% 44% 58%;transform:translate3d(0,0,0) rotate(0deg) scale(1)}
+  50%{border-radius:43% 57% 39% 61% / 58% 38% 62% 42%;transform:translate3d(-18px,14px,0) rotate(9deg) scale(1.035)}
+  100%{border-radius:55% 45% 64% 36% / 39% 61% 42% 58%;transform:translate3d(14px,-12px,0) rotate(-7deg) scale(.98)}
+}
+@media(max-width:760px){
+  body.homepage .hero-morph-blob{filter:blur(48px);opacity:.23}
+  body.homepage .hero-morph-blob-blue{right:-18%;top:-8%}
+  body.homepage .hero-morph-blob-violet{right:14%;top:34%}
+  body.homepage .hero-morph-blob-cyan{right:-24%;bottom:-26%}
+}
+@media(prefers-reduced-motion:reduce){
+  body.homepage .hero-morph-blob{animation:none!important;will-change:auto}
+}
