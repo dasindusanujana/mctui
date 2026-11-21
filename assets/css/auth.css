@@ -49,3 +49,21 @@
 .auth-email-actions button:hover{text-decoration:underline}
 .auth-email-actions button:disabled{opacity:.6;cursor:wait}
 .auth-email-actions [hidden]{display:none}
+
+
+/* Email verification confirmation modal */
+.auth-verify-modal{width:min(calc(100% - 32px),460px);max-width:460px;padding:0;border:1px solid #e1e8f3;border-radius:20px;background:transparent;color:#10213d;box-shadow:0 28px 90px rgba(7,25,61,.28)}
+.auth-verify-modal::backdrop{background:rgba(5,18,43,.62);backdrop-filter:blur(5px)}
+.auth-verify-modal[open]{animation:authVerifyEnter .22s ease-out}
+.auth-verify-modal-card{padding:34px 30px 28px;background:#fff;border-radius:20px;text-align:center}
+.auth-verify-icon{display:grid;width:58px;height:58px;place-items:center;margin:0 auto 18px;border-radius:18px;background:#edf3ff;color:#2458e8;font-size:25px}
+.auth-verify-eyebrow{margin:0 0 9px;color:#5578c5;font-size:9px;font-weight:800;letter-spacing:.15em}
+.auth-verify-modal h2{margin:0;color:#10213d;font-size:24px;letter-spacing:-.035em}
+.auth-verify-message{margin:14px 0;color:#63728a;font-size:13px;line-height:1.75}
+.auth-verify-destination{margin:0;padding:12px;border:1px solid #e5ecfa;border-radius:10px;background:#f7f9fe;color:#425574;font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+.auth-verify-destination strong{color:#1b438f}
+.auth-verify-hint{margin:14px 0 20px;color:#8995a8;font-size:11px;line-height:1.7}
+.auth-verify-close{width:100%;min-height:47px;border:0;border-radius:10px;background:#2458e8;color:#fff;font:600 12px "HONOR Sans",sans-serif;cursor:pointer;transition:background .2s}
+.auth-verify-close:hover{background:#1949cc}
+@keyframes authVerifyEnter{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:520px){.auth-verify-modal-card{padding:28px 21px 22px}.auth-verify-modal h2{font-size:21px}}
