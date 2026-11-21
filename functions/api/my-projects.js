@@ -48,7 +48,7 @@ async function verifyFirebaseUser(idToken) {
   const data = await response.json();
   const user = Array.isArray(data.users) ? data.users[0] : null;
   if (!user || !user.localId || user.disabled) return null;
-  return { uid: user.localId, email: String(user.email || "").trim().toLowerCase() };
+  return { uid: user.localId, email: String(user.email || "").trim().toLowerCase(), emailVerified: user.emailVerified === true };
 }
 
 function decodeValue(value) {
@@ -75,6 +75,7 @@ export async function onRequestPost({ request, env }) {
     const data = await request.json();
     const user = await verifyFirebaseUser(String(data.idToken || ""));
     if (!user) return json({ error: "Please sign in again to view your projects." }, 401);
+    if (!user.emailVerified) return json({ error: "Please verify your email address before accessing project tracking." }, 403);
 
     let serviceAccount;
     try { serviceAccount = JSON.parse(env.FIREBASE_SERVICE_ACCOUNT); }
@@ -85,8 +86,7 @@ export async function onRequestPost({ request, env }) {
 
     const accessToken = await getGoogleAccessToken(serviceAccount);
     const queryUrl = "https://firestore.googleapis.com/v1/projects/mct-project-hub/databases/(default)/documents:runQuery";
-    // Tracking ownership follows the current customer email stored on the project.
-    // Email verification is not required; a signed-in account matching userEmail can view it.
+    // Tracking ownership follows the current verified customer email stored on the project.
     if (!user.email) return json({ error: "Your account does not have an email address." }, 403);
     const filter = {
       fieldFilter: {
