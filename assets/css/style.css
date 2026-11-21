@@ -835,3 +835,25 @@ body.homepage.motion-ready .home-stats-section .home-stat.reveal-item.is-visible
     opacity:1!important;transition:none!important;transform:none!important;
   }
 }
+
+
+/* Final motion system: fade-only transitions across homepage elements */
+body.homepage .hero-section,
+body.homepage .portfolio-placeholder::after,
+body.homepage .intro-strip{animation:none!important}
+body.homepage .home-stat-number.is-counting{animation:home-stat-fade .55s ease-in-out both!important}
+@keyframes home-stat-fade{from{opacity:.55}to{opacity:1}}
+body.homepage :is(
+  .button,.text-link,.service-card,.value-card,.deliverable-card,.audience-card,
+  .home-solutions-card,.home-stat,.start-steps article,.process-list li,
+  .services-more-link,.home-track-button,.footer-column a
+):hover{transform:none!important}
+body.homepage :is(
+  .service-icon,.card-link b,.process-arrow,.audience-link b,
+  .home-solutions-card-icon,.home-solutions-card-link b,.services-more-link span
+){transform:none!important}
+body.homepage :is(
+  .button,.text-link,.service-card,.value-card,.deliverable-card,.audience-card,
+  .home-solutions-card,.home-stat,.start-steps article,.process-list li,
+  .services-more-link,.home-track-button,.footer-column a
+){transition:opacity .65s ease-in-out,color .65s ease-in-out,background-color .65s ease-in-out,border-color .65s ease-in-out,box-shadow .65s ease-in-out!important}
