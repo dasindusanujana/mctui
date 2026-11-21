@@ -85,7 +85,12 @@ emailForm?.addEventListener("submit", async (event) => {
       await signOut(auth);
       showFeedback("Your account has been created. Please check your email and verify your address before signing in.", true);
     } else {
-      await signInWithEmailAndPassword(auth, email, password);
+      const credential = await signInWithEmailAndPassword(auth, email, password);
+      if (!credential.user.emailVerified) {
+        await signOut(auth);
+        showFeedback("Please verify your email address using the link we sent before signing in.");
+        return;
+      }
       showFeedback("Email sign-in successful.", true);
     }
   } catch (error) {
