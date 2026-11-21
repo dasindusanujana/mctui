@@ -857,3 +857,18 @@ body.homepage :is(
   .home-solutions-card,.home-stat,.start-steps article,.process-list li,
   .services-more-link,.home-track-button,.footer-column a
 ){transition:opacity .65s ease-in-out,color .65s ease-in-out,background-color .65s ease-in-out,border-color .65s ease-in-out,box-shadow .65s ease-in-out!important}
+
+
+/* Disable homepage fade-in/fade-out and scroll reveal effects */
+body.homepage .hero-copy>.hero-reveal,
+body.homepage.motion-ready .reveal-item,
+body.homepage.motion-ready .reveal-item.is-visible,
+body.homepage.gsap-scroll-ready .reveal-item,
+body.homepage.motion-ready .home-stats-section .home-stat.reveal-item,
+body.homepage.motion-ready .home-stats-section .home-stat.reveal-item.is-visible{
+  opacity:1!important;
+  visibility:visible!important;
+  animation:none!important;
+  transition:none!important;
+  transform:none!important;
+}
