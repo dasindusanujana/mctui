@@ -61,15 +61,17 @@ if (yearElement) yearElement.textContent = String(new Date().getFullYear());
       gsap.fromTo(item,
         {
           autoAlpha: 0,
-          y: mobile ? 26 : 38,
+          y: mobile ? 30 : 42,
+          scale: mobile ? 0.94 : 0.92,
           transformOrigin: "50% 80%"
         },
         {
           autoAlpha: 1,
           y: 0,
-          duration: mobile ? 0.82 : 0.98,
+          scale: 1,
+          duration: mobile ? 0.9 : 1.08,
           delay: stagger,
-          ease: "power3.out",
+          ease: "back.out(1.18)",
           clearProps: "transform",
           scrollTrigger: {
             trigger: item,
