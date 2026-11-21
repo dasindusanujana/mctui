@@ -737,3 +737,35 @@ body.homepage.gsap-scroll-ready .reveal-item{
     will-change:auto;
   }
 }
+
+
+/* Additional homepage scroll motion: progress, image depth and process timeline */
+.mct-scroll-progress{
+  position:fixed;z-index:9998;top:0;left:0;width:100%;height:3px;
+  pointer-events:none;background:rgba(49,89,217,.12);
+}
+.mct-scroll-progress span{
+  display:block;width:100%;height:100%;transform:scaleX(0);transform-origin:left center;
+  background:linear-gradient(90deg,#2877f5 0%,#58c8ff 55%,#8eabff 100%);
+  box-shadow:0 0 12px rgba(54,132,255,.42);
+}
+body.homepage .about-photo-band>img,
+body.homepage .deliverable-art-photo{will-change:transform}
+body.homepage .process-list{position:relative}
+body.homepage .process-scroll-line{
+  position:absolute;top:0;bottom:0;left:19px;width:2px;z-index:0;
+  display:block;transform:scaleY(0);transform-origin:top center;
+  background:linear-gradient(180deg,#62b8ff,#3159d9,#9cb8ff);
+  box-shadow:0 0 12px rgba(49,89,217,.28);pointer-events:none;
+}
+body.homepage .process-list li{position:relative;z-index:1}
+@media(max-width:760px){
+  body.homepage .process-scroll-line{left:15px}
+  .mct-scroll-progress{height:2px}
+}
+@media(prefers-reduced-motion:reduce){
+  .mct-scroll-progress{display:none}
+  body.homepage .about-photo-band>img,
+  body.homepage .deliverable-art-photo{will-change:auto;transform:none!important}
+  body.homepage .process-scroll-line{display:none}
+}
