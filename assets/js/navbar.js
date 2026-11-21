@@ -54,7 +54,7 @@
 
     const normalizePath = (pathname) => {
       let path = decodeURI(pathname || "/");
-      path = path.replace(/index\\.html$/i, "").replace(/\\.html$/i, "").replace(/\\/$/, "");
+      path = path.replace(/index\.html$/i, "").replace(/\.html$/i, "").replace(/\/$/, "");
       return path || "/";
     };
     const currentPath = normalizePath(window.location.pathname);
