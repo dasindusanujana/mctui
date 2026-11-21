@@ -72,3 +72,7 @@
 /* Authentication dialogs fade smoothly without scaling or sliding */
 .auth-verify-modal[open]{animation:auth-verify-fade .45s ease-in-out both!important}
 @keyframes auth-verify-fade{from{opacity:0}to{opacity:1}}
+
+
+/* Authentication modal: no fade or entrance animation */
+.auth-verify-modal[open]{animation:none!important;transition:none!important}
