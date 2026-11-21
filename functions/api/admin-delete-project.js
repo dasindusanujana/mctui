@@ -65,7 +65,7 @@ export async function onRequestPost({ request, env }) {
     const origin = request.headers.get("Origin");
     if (!origin) return json({ error: "Request origin could not be verified." }, 403);
     const originUrl = new URL(origin);
-    const allowedHosts = new Set(["mctui.pages.dev", "mctofficial.com", "www.mctofficial.com"]);
+    const allowedHosts = new Set(["mctofficial.pages.dev", "mctui.pages.dev", "mctofficial.com", "www.mctofficial.com"]);
     if (originUrl.protocol !== "https:" || !allowedHosts.has(originUrl.hostname) || originUrl.host !== requestUrl.host) {
       return json({ error: "Request origin is not allowed." }, 403);
     }
