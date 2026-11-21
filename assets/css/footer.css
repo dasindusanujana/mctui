@@ -39,3 +39,10 @@ body.homepage .footer-column a:hover{transform:translateX(3px)}
 .footer-partner-copy>span{display:inline-flex;align-items:center;gap:5px;color:#9eacc7;font-size:8px;font-weight:700;letter-spacing:.13em;line-height:1.4}
 .footer-partner-copy>span svg{display:block;width:11px;height:11px;max-width:none;color:#65d6ad;flex:none}
 @media(max-width:760px){.footer-partner{margin-top:18px}}
+
+
+/* Official SLT-MOBITEL blue/green wordmark in verified partners */
+.footer-partner-slt{align-items:center;gap:9px}
+.footer-partner-logo-slt{display:block;width:132px;max-width:100%;height:auto;object-fit:contain;background:#fff;border-radius:7px;padding:5px 7px;box-sizing:border-box}
+.footer-partner-slt .footer-partner-copy{align-self:center}
+@media(max-width:480px){.footer-partner-logo-slt{width:116px}}
