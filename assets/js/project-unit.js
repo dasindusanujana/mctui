@@ -87,6 +87,14 @@ import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/f
     }
 
     if (!form.reportValidity()) return;
+    if (typeInput.value === "Website" && !packageInput.value) {
+      showMessage("Please choose a website package before submitting.", true);
+      packages.scrollIntoView({ behavior: "smooth", block: "center" });
+      const firstPackage = packages.querySelector("[data-package]");
+      firstPackage?.focus();
+      return;
+    }
+
     const words = description.value.trim().split(/\s+/).length;
     if (words > 200) {
       showMessage("Please keep your project description within 200 words.", true);
