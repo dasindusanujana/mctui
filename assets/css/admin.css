@@ -91,6 +91,7 @@ a.admin-module-card:hover{transform:translateY(-4px);border-color:#b8c9ff;box-sh
 
 /* Keep project dialog scrollbars fully inside the modal frame. */
 .project-modal{display:flex;flex-direction:column;overflow:hidden;max-height:min(88dvh,900px)}
+dialog.project-modal:not([open]){display:none}
 .project-modal-head{flex:0 0 auto}
 .project-modal-body{min-height:0;flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-gutter:stable;padding-right:2px}
 .project-details{margin-bottom:22px}
