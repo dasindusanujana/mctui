@@ -263,3 +263,24 @@ h1,h2,h3,h4,p,a,button,label,li{overflow-wrap:anywhere}
 }
 @media(hover:none){.service-card:hover,.solution-card:hover,.about-purpose-card:hover,.about-values-grid article:hover,.audience-card:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){.nav-links,.nav-links>a,.site-header,.service-card,.solution-card,.about-purpose-card,.about-values-grid article,.about-founder-mark img{transition:none!important;animation:none!important}}
+
+
+/* Disable hover lift on every homepage card type */
+body.homepage :is(
+  .card,
+  .service-card,
+  .project-card,
+  .feature-card,
+  .solution-card,
+  .about-purpose-card,
+  .about-values-grid article,
+  .value-card,
+  .deliverable-card,
+  .audience-card,
+  .home-solutions-card,
+  .portfolio-empty,
+  .home-stat,
+  .home-track-card
+):hover{
+  transform:none!important;
+}
