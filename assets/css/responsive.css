@@ -329,3 +329,13 @@ body.homepage :is(
 ):hover{
   animation:none!important;
 }
+
+
+/* Highest-priority safeguard over legacy homepage hover selectors */
+body.homepage.homepage :is(article,.card,[class*="card"],[class*="tile"],[class*="stat"],.portfolio-empty):hover,
+body.homepage.homepage :is(article,.card,[class*="card"],[class*="tile"],[class*="stat"],.portfolio-empty):hover *{
+  transform:none!important;
+  translate:none!important;
+  rotate:none!important;
+  scale:none!important;
+}
