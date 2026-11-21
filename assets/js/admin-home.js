@@ -1,0 +1,32 @@
+import { auth, db } from "./firebase.js";
+import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+const dashboard = document.getElementById("adminDashboardContent");
+const status = document.getElementById("adminAccessCheck");
+
+onAuthStateChanged(auth, async user => {
+  dashboard.hidden = true;
+  status.hidden = false;
+
+  if (!user) {
+    window.location.replace("/admin/projects.html");
+    return;
+  }
+
+  try {
+    const snapshot = await getDoc(doc(db, "admins", user.uid));
+    const admin = snapshot.exists() ? snapshot.data() : null;
+
+    if (!admin || admin.active !== true || !["main", "limited"].includes(admin.role)) {
+      await signOut(auth);
+      window.location.replace("/admin/projects.html");
+      return;
+    }
+
+    status.hidden = true;
+    dashboard.hidden = false;
+  } catch {
+    status.textContent = "Unable to verify administrator access. Please try again.";
+  }
+});
