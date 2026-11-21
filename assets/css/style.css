@@ -769,3 +769,18 @@ body.homepage .process-list li{position:relative;z-index:1}
   body.homepage .deliverable-art-photo{will-change:auto;transform:none!important}
   body.homepage .process-scroll-line{display:none}
 }
+
+
+/* Punchy pop-in reveals: elements emerge quickly as they enter the viewport */
+body.homepage.gsap-scroll-ready .reveal-item{
+  transform-style:preserve-3d;
+  backface-visibility:hidden;
+  will-change:transform,opacity;
+}
+body.homepage.gsap-scroll-ready .reveal-item.is-visible{will-change:auto}
+@media(prefers-reduced-motion:reduce){
+  body.homepage.gsap-scroll-ready .reveal-item{
+    opacity:1!important;visibility:visible!important;transform:none!important;
+    backface-visibility:visible;will-change:auto;
+  }
+}
