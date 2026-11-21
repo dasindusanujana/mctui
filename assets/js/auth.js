@@ -6,7 +6,9 @@ import {
   signOut,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
-  sendPasswordResetEmail
+  sendPasswordResetEmail,
+  sendEmailVerification,
+  reload
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
 const signInButton = document.getElementById("googleSignIn");
@@ -18,6 +20,8 @@ const userEmail = document.getElementById("authUserEmail");
 const avatar = document.getElementById("authAvatar");
 const continueButton = document.getElementById("authContinue");
 const signOutButton = document.getElementById("authSignOut");
+const verifyEmailButton = document.getElementById("authVerifyEmail");
+const refreshVerificationButton = document.getElementById("authRefreshVerification");
 const provider = new GoogleAuthProvider();
 const emailForm = document.getElementById("emailAuthForm");
 const emailSubmit = document.getElementById("emailAuthSubmit");
@@ -79,11 +83,12 @@ emailForm?.addEventListener("submit", async (event) => {
   showFeedback("");
   try {
     if (isCreateMode) {
-      await createUserWithEmailAndPassword(auth, email, password);
-      showFeedback("Your MCT account has been created successfully.", true);
+      const credential = await createUserWithEmailAndPassword(auth, email, password);
+      await sendEmailVerification(credential.user);
+      showFeedback("Your account is created. Please check your inbox and verify your email before using Project Tracking.", true);
     } else {
-      await signInWithEmailAndPassword(auth, email, password);
-      showFeedback("Email sign-in successful.", true);
+      const credential = await signInWithEmailAndPassword(auth, email, password);
+      showFeedback(credential.user.emailVerified ? "Email sign-in successful." : "You are signed in, but your email is not verified yet. Verify it to access Project Tracking.");
     }
   } catch (error) {
     console.error("MCT email authentication:", error);
@@ -143,7 +148,42 @@ onAuthStateChanged(auth, (user) => {
   userName.textContent = user.displayName || "MCT Member";
   userEmail.textContent = user.email || "";
   avatar.textContent = (user.displayName || user.email || "M").trim().charAt(0).toUpperCase();
-  showFeedback("You are securely signed in.", true);
+  const verified = user.emailVerified || user.providerData.some((item) => item.providerId === "google.com");
+  if (verifyEmailButton) verifyEmailButton.hidden = verified;
+  if (refreshVerificationButton) refreshVerificationButton.hidden = verified;
+  if (!verified) showFeedback("Please verify your email to access Project Tracking.");
+  else showFeedback("You are securely signed in.", true);
+});
+
+verifyEmailButton?.addEventListener("click", async () => {
+  const user = auth.currentUser;
+  if (!user) return;
+  verifyEmailButton.disabled = true;
+  try {
+    await sendEmailVerification(user);
+    showFeedback("A new verification email has been sent. Please check your inbox and spam folder.", true);
+  } catch (error) {
+    console.error("MCT email verification:", error);
+    showFeedback(error.code === "auth/too-many-requests" ? "Please wait before requesting another verification email." : "Unable to send the verification email. Please try again.");
+  } finally { verifyEmailButton.disabled = false; }
+});
+
+refreshVerificationButton?.addEventListener("click", async () => {
+  const user = auth.currentUser;
+  if (!user) return;
+  refreshVerificationButton.disabled = true;
+  try {
+    await reload(user);
+    const verified = auth.currentUser?.emailVerified === true;
+    if (verified) {
+      if (verifyEmailButton) verifyEmailButton.hidden = true;
+      refreshVerificationButton.hidden = true;
+      showFeedback("Your email is verified. Project Tracking is now available.", true);
+    } else showFeedback("Email verification has not been detected yet. Open the verification link in your inbox, then try again.");
+  } catch (error) {
+    console.error("MCT verification refresh:", error);
+    showFeedback("Could not refresh your verification status. Please try again.");
+  } finally { refreshVerificationButton.disabled = false; }
 });
 
 continueButton?.addEventListener("click", () => {
