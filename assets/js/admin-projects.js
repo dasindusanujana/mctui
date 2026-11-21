@@ -19,6 +19,7 @@ const logoutButton = document.getElementById("adminLogout");
 const filter = document.getElementById("projectStatusFilter");
 const search = document.getElementById("projectSearch");
 let allProjects = [];
+const MAIN_ADMIN_UID = "ivseDNipF4QrFEt39VlSuK8oFps2";
 let currentRole = "";
 let selectedProject = null;
 const projectModal = document.getElementById("projectModal");
@@ -266,14 +267,14 @@ onAuthStateChanged(auth, async user => {
   try {
     const adminSnapshot = await getDoc(doc(db, "admins", user.uid));
     const adminData = adminSnapshot.exists() ? adminSnapshot.data() : null;
-    if (!adminData || adminData.active !== true || !["main", "limited"].includes(adminData.role)) {
+    if (user.uid !== MAIN_ADMIN_UID || !adminData || adminData.active !== true || adminData.role !== "main") {
       await signOut(auth);
       loginPanel.hidden = false;
       dashboard.hidden = true;
       showError(loginError, "This account does not have active MCT administrator access.");
       return;
     }
-    currentRole = adminData.role;
+    currentRole = "main";
     loginPanel.hidden = true;
     dashboard.hidden = false;
     document.getElementById("adminWelcome").textContent = "Signed in as " + (adminData.name || "MCT Admin");
