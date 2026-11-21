@@ -59,8 +59,8 @@ signInButton?.addEventListener("click", async () => {
     const messages = {
       "auth/popup-closed-by-user": "The Google sign-in window was closed before completion.",
       "auth/popup-blocked": "Your browser blocked the sign-in window. Allow pop-ups and try again.",
-      "auth/unauthorized-domain": "This website domain is not authorised in Firebase Authentication.",
-      "auth/operation-not-allowed": "Google sign-in is not enabled in Firebase Authentication."
+      "auth/unauthorized-domain": "This website domain is not authorised for sign-in.",
+      "auth/operation-not-allowed": "Google sign-in is not enabled for this website."
     };
     showFeedback(messages[error.code] || "Unable to sign in with Google. Please try again.");
   } finally {
@@ -108,7 +108,7 @@ emailForm?.addEventListener("submit", async (event) => {
       "auth/wrong-password": "The password is incorrect.",
       "auth/weak-password": "Choose a stronger password with at least 6 characters.",
       "auth/too-many-requests": "Too many attempts. Please wait and try again.",
-      "auth/operation-not-allowed": "Email and password sign-in is not enabled in Firebase."
+      "auth/operation-not-allowed": "Email and password sign-in is not enabled for this website."
     };
     showFeedback(messages[error.code] || "Unable to authenticate. Please try again.");
   } finally {
