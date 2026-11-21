@@ -595,3 +595,116 @@ body.homepage .audience-section .audience-card{backdrop-filter:blur(2px)}
 @media(prefers-reduced-motion:reduce){
   body.homepage .audience-network{display:none}
 }
+
+
+/* MCT homepage visual refresh — web design studio hero */
+body.homepage .hero-section{
+  min-height:660px;
+  padding-top:86px;
+  padding-bottom:86px;
+  background-color:#050d22;
+  background-image:
+    linear-gradient(90deg,rgba(3,9,25,.96) 0%,rgba(3,9,25,.88) 36%,rgba(3,9,25,.52) 61%,rgba(3,9,25,.18) 100%),
+    linear-gradient(0deg,rgba(3,9,25,.38),transparent 48%),
+    url("https://mir-s3-cdn-cf.behance.net/project_modules/1400/9a5d8b195865917.661579f8f3331.jpg");
+  background-position:center,center,center right;
+  background-size:cover;
+  background-repeat:no-repeat;
+  animation:none;
+}
+body.homepage .hero-section::before{
+  z-index:0;
+  background:
+    radial-gradient(ellipse at 14% 15%,rgba(31,104,255,.22),transparent 38%),
+    linear-gradient(90deg,rgba(3,9,25,.24),transparent 75%);
+}
+body.homepage .hero-section .hero-grid{
+  width:min(100% - 48px,1200px);
+  grid-template-columns:minmax(0,760px);
+  padding-top:24px;
+  padding-bottom:24px;
+}
+body.homepage .hero-section .hero-copy{max-width:740px}
+body.homepage .hero-section .hero-copy h1{
+  max-width:740px;
+  font-size:clamp(48px,6.3vw,78px);
+  line-height:1.04;
+  letter-spacing:-.065em;
+}
+body.homepage .hero-section .hero-copy h1 span{
+  background:linear-gradient(100deg,#55cfff 0%,#8ba8ff 55%,#c2d7ff 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+body.homepage .hero-section .hero-lede{
+  max-width:560px;
+  font-size:15px;
+  line-height:1.9;
+}
+body.homepage .hero-section .hero-note{
+  width:fit-content;
+  max-width:100%;
+  margin-top:38px;
+  padding:10px 14px;
+  border:1px solid rgba(154,194,255,.2);
+  border-radius:999px;
+  background:rgba(4,17,43,.55);
+  backdrop-filter:blur(12px);
+}
+body.homepage .hero-section .hero-visual{display:none}
+body.homepage .home-stats-section{
+  background:linear-gradient(180deg,#fff 0%,#f7f9ff 100%);
+}
+body.homepage .home-stat{
+  border-radius:16px;
+}
+body.homepage .intro-strip{
+  background:linear-gradient(105deg,#123b9b 0%,#245de0 55%,#347df4 100%);
+}
+body.homepage .value-card,
+body.homepage .service-card,
+body.homepage .deliverable-card,
+body.homepage .audience-card{
+  box-shadow:0 12px 34px rgba(13,35,78,.055);
+  transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease;
+}
+body.homepage .service-card:hover,
+body.homepage .value-card:hover,
+body.homepage .deliverable-card:hover,
+body.homepage .audience-card:hover{
+  transform:translateY(-5px);
+  border-color:#a9bfff;
+  box-shadow:0 20px 46px rgba(13,35,78,.11);
+}
+body.homepage .closing-section{
+  background:
+    radial-gradient(ellipse at 88% 12%,rgba(91,145,255,.27),transparent 34%),
+    linear-gradient(125deg,#061735 0%,#0a2c68 58%,#1646a0 100%);
+}
+@media(max-width:760px){
+  body.homepage .hero-section{
+    min-height:590px;
+    padding-top:68px;
+    padding-bottom:68px;
+    background-image:
+      linear-gradient(90deg,rgba(3,9,25,.93),rgba(3,9,25,.74)),
+      linear-gradient(0deg,rgba(3,9,25,.34),transparent 55%),
+      url("https://mir-s3-cdn-cf.behance.net/project_modules/1400/9a5d8b195865917.661579f8f3331.jpg");
+    background-position:center,center,58% center;
+  }
+  body.homepage .hero-section .hero-grid{width:calc(100% - 36px)}
+  body.homepage .hero-section .hero-copy h1{font-size:clamp(43px,10vw,62px)}
+  body.homepage .hero-section .hero-note{border-radius:12px}
+}
+@media(max-width:480px){
+  body.homepage .hero-section{min-height:560px;background-position:center,center,60% center}
+  body.homepage .hero-section .hero-copy h1{font-size:clamp(40px,10.8vw,52px)}
+}
+@media(prefers-reduced-motion:reduce){
+  body.homepage .hero-section{animation:none!important}
+  body.homepage .service-card:hover,
+  body.homepage .value-card:hover,
+  body.homepage .deliverable-card:hover,
+  body.homepage .audience-card:hover{transform:none}
+}
