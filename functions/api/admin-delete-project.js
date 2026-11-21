@@ -80,9 +80,9 @@ export async function onRequestPost({ request, env }) {
 
     let serviceAccount;
     try { serviceAccount = JSON.parse(env.FIREBASE_SERVICE_ACCOUNT); }
-    catch { return json({ error: "Firebase service account configuration is invalid." }, 503); }
+    catch { return json({ error: "Secure account configuration is invalid." }, 503); }
     if (serviceAccount.project_id !== "mct-project-hub" || !serviceAccount.client_email || !serviceAccount.private_key) {
-      return json({ error: "Firebase service account configuration is invalid." }, 503);
+      return json({ error: "Secure account configuration is invalid." }, 503);
     }
 
     const accessToken = await getGoogleAccessToken(serviceAccount);
