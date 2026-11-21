@@ -87,3 +87,14 @@ a.admin-module-card:hover{transform:translateY(-4px);border-color:#b8c9ff;box-sh
 .admin-danger-button:hover{background:#ffe9e7;border-color:#e8a6a0;transform:translateY(-1px)}
 .admin-danger-button:focus-visible{outline:3px solid #f3b5b0;outline-offset:2px}
 .admin-danger-button:disabled{opacity:.6;cursor:wait;transform:none}
+
+
+/* Keep project dialog scrollbars fully inside the modal frame. */
+.project-modal{display:flex;flex-direction:column;overflow:hidden;max-height:min(88dvh,900px)}
+.project-modal-head{flex:0 0 auto}
+.project-modal-body{min-height:0;flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-gutter:stable;padding-right:2px}
+.project-details{margin-bottom:22px}
+@media(max-width:560px){
+  .project-modal{max-height:86dvh;padding:16px}
+  .project-modal-body{padding-right:0}
+}
