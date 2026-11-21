@@ -88,3 +88,12 @@
 .pu-submit:disabled{opacity:.65;cursor:wait;transform:none}
 .pu-submit-note{color:#8a94a5}
 .cf-turnstile{margin:16px 0 14px;min-height:65px}
+
+.pu-track-section{padding:28px 0 0}
+.pu-track-card{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:25px 30px;border:1px solid #e2e8f2;border-radius:14px;background:linear-gradient(110deg,#fff 0%,#f1f5ff 100%)}
+.pu-track-copy .pu-kicker{margin-bottom:8px}
+.pu-track-copy h2{margin:0;color:#14213a;font-size:clamp(19px,2.5vw,25px);letter-spacing:-.04em}
+.pu-track-copy>p:last-child{margin:5px 0 0;color:#778398;font-size:11px}
+.pu-track-button{display:inline-flex;align-items:center;justify-content:center;gap:18px;flex:none;min-height:44px;padding:0 17px;border-radius:7px;background:#1d5dff;color:#fff;text-decoration:none;font-size:11px;font-weight:600;transition:background .18s,transform .18s}
+.pu-track-button:hover{background:#124bd8;transform:translateY(-1px)}
+@media(max-width:600px){.pu-track-section{padding-top:18px}.pu-track-card{align-items:flex-start;flex-direction:column;padding:22px 19px}.pu-track-button{width:100%}}
