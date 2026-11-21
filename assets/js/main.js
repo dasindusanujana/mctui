@@ -124,7 +124,7 @@ if (yearElement) yearElement.textContent = String(new Date().getFullYear());
   let frame = 0;
   let active = false;
   const pointer = { x: -1000, y: -1000, active: false };
-  const spacing = window.matchMedia("(max-width: 700px)").matches ? 35 : 43;
+  const spacing = window.matchMedia("(max-width: 700px)").matches ? 21 : 26;
   const pointerRadius = 185;
 
   const resize = () => {
@@ -147,8 +147,9 @@ if (yearElement) yearElement.textContent = String(new Date().getFullYear());
           x: column * spacing + (Math.random() - .5) * 10,
           y: row * spacing + (Math.random() - .5) * 10,
           phase: Math.random() * Math.PI * 2,
-          drift: 1.5 + Math.random() * 3.5,
-          size: .9 + Math.random() * .65
+          orbitRadius: 2.5 + Math.random() * 4.5,
+          orbitSpeed: .00028 + Math.random() * .00042,
+          size: .85 + Math.random() * .55
         });
       }
     }
@@ -159,8 +160,10 @@ if (yearElement) yearElement.textContent = String(new Date().getFullYear());
     context.clearRect(0, 0, width, height);
 
     for (const point of points) {
-      let x = point.x + Math.sin(time * .00042 + point.phase) * point.drift;
-      let y = point.y + Math.cos(time * .00036 + point.phase) * point.drift;
+      // Each dot continuously circles its own anchor, even when the pointer is still.
+      const angle = time * point.orbitSpeed + point.phase;
+      let x = point.x + Math.cos(angle) * point.orbitRadius;
+      let y = point.y + Math.sin(angle) * point.orbitRadius;
       let proximity = 0;
 
       if (pointer.active) {
