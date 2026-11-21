@@ -220,3 +220,18 @@ body.homepage .nav-links>a.nav-project-cta:hover{transform:translateY(-2px);box-
 .nav-links.is-open>a{transform:none!important}
 .nav-links>a:not(.nav-project-cta)::after{transform-origin:center}
 .nav-menu-toggle span{transition:opacity .35s ease-in-out!important}
+
+
+/* Disable page, header and navigation fade transitions */
+@view-transition{navigation:none!important}
+::view-transition-old(root),
+::view-transition-new(root){animation:none!important}
+.site-header{animation:none!important}
+@media(max-width:760px){
+  .nav-links{
+    opacity:1;
+    transition:max-height .32s ease,padding .25s ease,transform .25s ease,visibility 0s!important;
+  }
+  .nav-links.is-open{animation:none!important}
+  .nav-links.is-open>a{animation:none!important}
+}
