@@ -2,7 +2,51 @@
 const yearElement = document.getElementById("current-year");
 if (yearElement) yearElement.textContent = String(new Date().getFullYear());
 
-/* Homepage scroll reveal and fade-in/fade-out effects removed. */
+/* Homepage: reveal sections and their content in a calm, one-by-one sequence */
+(() => {
+  if (!document.body.classList.contains("homepage")) return;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const targets = new Set();
+
+  document.querySelectorAll("main > section:not(.hero-section)").forEach((section) => {
+    targets.add(section);
+  });
+
+  const staggerGroups = [
+    ".home-stats-grid > *",
+    ".values-grid > *",
+    ".services-grid > *",
+    ".deliverables-grid > *",
+    ".audience-grid > *",
+    ".process-list > li",
+    ".start-steps > article",
+    ".faq-list > *"
+  ];
+  staggerGroups.forEach((selector) => {
+    document.querySelectorAll(selector).forEach((item) => targets.add(item));
+  });
+
+  const items = [...targets];
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    items.forEach((item) => item.classList.add("scroll-reveal-visible"));
+    return;
+  }
+
+  items.forEach((item) => item.classList.add("scroll-reveal-item"));
+  const observer = new IntersectionObserver((entries, currentObserver) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const item = entry.target;
+      const siblings = item.parentElement ? [...item.parentElement.children] : [];
+      const index = siblings.indexOf(item);
+      item.style.setProperty("--reveal-delay", Math.min(Math.max(index, 0) * 95, 475) + "ms");
+      item.classList.add("scroll-reveal-visible");
+      currentObserver.unobserve(item);
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -7% 0px" });
+
+  items.forEach((item) => observer.observe(item));
+})();
 
 /* Count up the homepage statistics once when they enter the viewport */
 (() => {
