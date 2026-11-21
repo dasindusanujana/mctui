@@ -161,6 +161,8 @@ onAuthStateChanged(auth, (user) => {
   userName.textContent = user.displayName || "MCT Member";
   userEmail.textContent = user.email || "";
   avatar.textContent = (user.displayName || user.email || "M").trim().charAt(0).toUpperCase();
+  // Only show Continue when the sign-in flow supplied a safe destination.
+  if (continueButton) continueButton.hidden = !getSafeNextPath();
   showFeedback("You are securely signed in.", true);
 });
 
