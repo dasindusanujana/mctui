@@ -2,13 +2,11 @@
 const yearElement = document.getElementById("current-year");
 if (yearElement) yearElement.textContent = String(new Date().getFullYear());
 
-/* Lightweight homepage entrance and scroll-reveal animations */
+/* GSAP ScrollTrigger homepage reveals — scroll-linked, reversible and responsive */
 (() => {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const heroItems = document.querySelectorAll(".hero-copy > *");
   heroItems.forEach((item) => item.classList.add("hero-reveal"));
-
-  if (reduceMotion) return;
 
   const revealSelectors = [
     ".home-stats-section .home-stat",
@@ -38,19 +36,55 @@ if (yearElement) yearElement.textContent = String(new Date().getFullYear());
     Array.from(document.querySelectorAll(selector))
   ))];
 
-  revealItems.forEach((item, index) => {
-    item.classList.add("reveal-item");
-    const siblings = item.parentElement ? [...item.parentElement.children].filter((el) => el.classList.contains("reveal-item")) : [];
-    item.style.setProperty("--reveal-delay", `${Math.min(siblings.indexOf(item), 5) * 90}ms`);
-  });
-
-  document.body.classList.add("motion-ready");
-
-  if (!("IntersectionObserver" in window)) {
+  if (reduceMotion) {
     revealItems.forEach((item) => item.classList.add("is-visible"));
     return;
   }
 
+  revealItems.forEach((item, index) => {
+    item.classList.add("reveal-item");
+    const siblings = item.parentElement
+      ? [...item.parentElement.children].filter((el) => el.classList.contains("reveal-item"))
+      : [];
+    item.style.setProperty("--reveal-delay", `${Math.min(siblings.indexOf(item), 5) * 75}ms`);
+  });
+
+  const useGSAP = window.gsap && window.ScrollTrigger;
+  if (useGSAP) {
+    gsap.registerPlugin(ScrollTrigger);
+    document.body.classList.add("motion-ready", "gsap-scroll-ready");
+
+    const mobile = window.matchMedia("(max-width: 760px)").matches;
+    revealItems.forEach((item) => {
+      gsap.fromTo(item,
+        { autoAlpha: 0, y: mobile ? 28 : 46, scale: 0.985 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          scale: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: item,
+            start: "top 91%",
+            end: "top 63%",
+            scrub: 0.65,
+            invalidateOnRefresh: true
+          }
+        }
+      );
+    });
+
+    // Stagger sibling cards slightly while keeping each reveal tied to scrolling.
+    ScrollTrigger.refresh();
+    return;
+  }
+
+  // Graceful fallback if the animation CDN is unavailable.
+  document.body.classList.add("motion-ready");
+  if (!("IntersectionObserver" in window)) {
+    revealItems.forEach((item) => item.classList.add("is-visible"));
+    return;
+  }
   const observer = new IntersectionObserver((entries, currentObserver) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
@@ -58,10 +92,8 @@ if (yearElement) yearElement.textContent = String(new Date().getFullYear());
       currentObserver.unobserve(entry.target);
     });
   }, { threshold: 0.12, rootMargin: "0px 0px -45px 0px" });
-
   revealItems.forEach((item) => observer.observe(item));
 })();
-
 
 /* Count up the homepage statistics once when they enter the viewport */
 (() => {
