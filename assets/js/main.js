@@ -175,28 +175,6 @@ if (yearElement) yearElement.textContent = String(new Date().getFullYear());
       return { x, y };
     });
 
-    for (let i = 0; i < positions.length; i++) {
-      const a = positions[i];
-      for (let k = i + 1; k < positions.length; k++) {
-        const b = positions[k];
-        const dx = a.x - b.x;
-        const dy = a.y - b.y;
-        const distance = Math.hypot(dx, dy);
-        if (distance > linkDistance) continue;
-        let alpha = (1 - distance / linkDistance) * .22;
-        if (pointer.active) {
-          const nearPointer = Math.hypot((a.x + b.x) / 2 - pointer.x, (a.y + b.y) / 2 - pointer.y);
-          if (nearPointer < pointerRadius * 1.25) alpha += (1 - nearPointer / (pointerRadius * 1.25)) * .28;
-        }
-        context.strokeStyle = "rgba(49,89,217," + alpha.toFixed(3) + ")";
-        context.lineWidth = 1;
-        context.beginPath();
-        context.moveTo(a.x, a.y);
-        context.lineTo(b.x, b.y);
-        context.stroke();
-      }
-    }
-
     positions.forEach((point, index) => {
       const near = pointer.active && Math.hypot(point.x - pointer.x, point.y - pointer.y) < pointerRadius;
       context.beginPath();
