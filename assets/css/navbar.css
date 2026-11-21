@@ -205,3 +205,18 @@ body.homepage .nav-links>a.nav-project-cta:hover{transform:translateY(-2px);box-
  .nav-links>a.is-active:not(.nav-project-cta)::after,
  .nav-links>a[aria-current="page"]:not(.nav-project-cta)::after{display:none}
 }
+
+
+/* Navigation, mobile menu and page changes use opacity fades only */
+::view-transition-old(root){animation: mct-view-fade-out .32s ease-in-out both!important}
+::view-transition-new(root){animation: mct-view-fade-in .55s ease-in-out both!important}
+@keyframes mct-view-fade-out{from{opacity:1}to{opacity:0}}
+@keyframes mct-view-fade-in{from{opacity:0}to{opacity:1}}
+.site-header{animation:mct-view-fade-in .7s ease-in-out both!important}
+@keyframes mct-nav-enter{from{opacity:0}to{opacity:1}}
+@keyframes mct-menu-in{from{opacity:0}to{opacity:1}}
+@keyframes mct-menu-item-in{from{opacity:0}to{opacity:1}}
+.nav-links.is-open{transform:none!important}
+.nav-links.is-open>a{transform:none!important}
+.nav-links>a:not(.nav-project-cta)::after{transform-origin:center}
+.nav-menu-toggle span{transition:opacity .35s ease-in-out!important}
