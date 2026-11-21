@@ -34,9 +34,9 @@ body.homepage .footer-column a:hover{transform:translateX(3px)}
 .footer-partner-copy>span svg{display:block;width:11px;height:11px;max-width:none;color:#65d6ad;flex:none}
 @media(max-width:760px){.footer-partner{margin-top:18px}}
 
-/* SLT-MOBITEL footer icon — prominent, balanced with the MCT footer branding */
-.footer-slt-icon-link{display:flex;align-items:center;justify-content:flex-start;width:190px;height:82px;margin-top:18px;padding:8px 12px;box-sizing:border-box;border:1px solid rgba(150,174,224,.18);border-radius:13px;background:rgba(255,255,255,.96);transition:transform .2s ease,box-shadow .2s ease}
+/* SLT-MOBITEL footer icon — prominent, with transparent surroundings */
+.footer-slt-icon-link{display:flex;align-items:center;justify-content:flex-start;width:190px;height:82px;margin-top:18px;padding:0;box-sizing:border-box;border:0;border-radius:0;background:transparent;transition:transform .2s ease}
 .footer-slt-icon-link img{display:block;width:100%;height:100%;object-fit:contain}
-.footer-slt-icon-link:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.footer-slt-icon-link:hover{transform:translateY(-3px)}
 @media(max-width:700px){.footer-slt-icon-link{width:180px;height:76px;margin-top:15px}}
 @media(prefers-reduced-motion:reduce){.footer-slt-icon-link{transition:none}}
