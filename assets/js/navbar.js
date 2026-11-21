@@ -52,6 +52,24 @@
     }
     mount.innerHTML = await response.text();
 
+    // Keep the shared account link in sync with the Firebase session.
+    const accountLink = mount.querySelector(".nav-signin-link");
+    if (accountLink) {
+      try {
+        const [{ auth }, { onAuthStateChanged }] = await Promise.all([
+          import("./firebase.js"),
+          import("https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js")
+        ]);
+        onAuthStateChanged(auth, (user) => {
+          accountLink.textContent = user ? "My Account" : "Sign in";
+          accountLink.href = "/auth/signin.html";
+          accountLink.setAttribute("aria-label", user ? "Open your MCT account" : "Sign in to your MCT account");
+        });
+      } catch (authError) {
+        console.error("MCT navbar account state:", authError);
+      }
+    }
+
     const normalizePath = (pathname) => {
       let path = decodeURI(pathname || "/");
       path = path.replace(/index\.html$/i, "").replace(/\.html$/i, "").replace(/\/$/, "");
