@@ -1,19 +1,107 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f8fa">
-  <title>Contact | MCT Corporation</title>
-  <link rel="stylesheet" href="assets/css/navbar.css">
+  <meta name="description" content="Contact MCT Corporation for website development, software solutions and digital technology enquiries.">
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+  <title>Contact MCT | MCT Corporation</title>
+  <link rel="stylesheet" href="/assets/css/navbar.css">
+  <link rel="stylesheet" href="/assets/css/contact.css">
 </head>
-<body>
+<body class="contact-page">
   <a class="nav-skip-link" href="#main-content">Skip to content</a>
   <div data-site-navbar></div>
-  <main id="main-content"></main>
+
+  <main id="main-content">
+    <section class="contact-hero">
+      <div class="contact-container contact-hero-inner">
+        <p class="contact-eyebrow"><span></span> WE'D LOVE TO HEAR FROM YOU</p>
+        <h1>Let’s start a <em>conversation.</em></h1>
+        <p class="contact-hero-copy">Have a question, an idea or a project in mind? Get in touch with MCT Corporation. We’ll help you find a clear way forward.</p>
+      </div>
+    </section>
+
+    <section class="contact-main">
+      <div class="contact-container contact-layout">
+        <div class="contact-intro">
+          <p class="contact-eyebrow"><span></span> GET IN TOUCH</p>
+          <h2>Good things begin with a simple message.</h2>
+          <p>Reach out using the contact details below, or send us a message. For a new project, you can also use our dedicated project enquiry page.</p>
+
+          <div class="contact-details">
+            <div class="contact-detail">
+              <span class="contact-detail-icon" aria-hidden="true">✉</span>
+              <div><small>Email</small><a href="mailto:mctofficialcs@hotmail.com">mctofficialcs@hotmail.com</a></div>
+            </div>
+            <div class="contact-detail">
+              <span class="contact-detail-icon" aria-hidden="true">☎</span>
+              <div><small>Call us</small><a href="tel:+94775082302">+94 77 508 2302</a></div>
+            </div>
+            <div class="contact-detail">
+              <span class="contact-detail-icon" aria-hidden="true">◷</span>
+              <div><small>Enquiries</small><strong>We’ll respond as soon as we can.</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <p class="contact-eyebrow">SEND A MESSAGE</p>
+          <h2>Tell us what’s on your mind.</h2>
+          <p>Complete the details below. Your email app will open with the message ready to send.</p>
+          <form class="contact-form" id="contactForm">
+            <div class="contact-field">
+              <label for="contactName">Your name</label>
+              <input id="contactName" name="name" type="text" autocomplete="name" placeholder="Enter your name" required>
+            </div>
+            <div class="contact-field">
+              <label for="contactEmail">Email address</label>
+              <input id="contactEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+            </div>
+            <div class="contact-field contact-field-full">
+              <label for="contactSubject">Subject</label>
+              <input id="contactSubject" name="subject" type="text" placeholder="How can we help?" required>
+            </div>
+            <div class="contact-field contact-field-full">
+              <label for="contactMessage">Your message</label>
+              <textarea id="contactMessage" name="message" placeholder="Write your message here..." required></textarea>
+            </div>
+            <button class="contact-submit" type="submit">Prepare email <span aria-hidden="true">↗</span></button>
+            <p class="contact-form-note">This form uses your device’s default email application. No message is stored on this website.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-bottom">
+      <div class="contact-container contact-bottom-inner">
+        <div>
+          <h2>Planning a website or digital project?</h2>
+          <p>Share your requirements through the MCT Project Unit.</p>
+        </div>
+        <a class="contact-project-link" href="/project-unit/">Start a project <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
   <div data-site-footer></div>
-  <script src="assets/js/navbar.js" defer></script>
-  <script src="assets/js/footer.js" defer></script>
+  <script src="/assets/js/navbar.js" defer></script>
+  <script src="/assets/js/footer.js" defer></script>
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (!this.reportValidity()) return;
+
+      const data = new FormData(this);
+      const subject = encodeURIComponent(data.get("subject"));
+      const body = encodeURIComponent(
+        "Name: " + data.get("name") + "\n" +
+        "Email: " + data.get("email") + "\n\n" +
+        data.get("message")
+      );
+      window.location.href = "mailto:mctofficialcs@hotmail.com?subject=" + subject + "&body=" + body;
+    });
+  </script>
 </body>
 </html>
