@@ -160,10 +160,13 @@ if (yearElement) yearElement.textContent = String(new Date().getFullYear());
     context.clearRect(0, 0, width, height);
 
     for (const point of points) {
-      // Each dot continuously circles its own anchor, even when the pointer is still.
-      const angle = time * point.orbitSpeed + point.phase;
-      let x = point.x + Math.cos(angle) * point.orbitRadius;
-      let y = point.y + Math.sin(angle) * point.orbitRadius;
+      // A calm travelling wave moves the dot field like a gently rolling ocean.
+      const waveTime = time * 0.00072;
+      const primaryWave = Math.sin(point.x * 0.009 + waveTime + point.phase * 0.22);
+      const secondaryWave = Math.sin(point.x * 0.015 - waveTime * 0.72 + point.y * 0.006);
+      const sideDrift = Math.cos(point.y * 0.01 + waveTime * 0.65 + point.phase) * 2.2;
+      let x = point.x + sideDrift;
+      let y = point.y + primaryWave * 9 + secondaryWave * 3.5;
       let proximity = 0;
 
       if (pointer.active) {
