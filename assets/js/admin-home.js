@@ -10,7 +10,7 @@ onAuthStateChanged(auth, async user => {
   status.hidden = false;
 
   if (!user) {
-    window.location.replace("/admin/projects.html");
+    window.location.replace("/auth/signin.html?next=%2Fadmin%2Findex.html");
     return;
   }
 
