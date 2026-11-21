@@ -784,3 +784,16 @@ body.homepage.gsap-scroll-ready .reveal-item.is-visible{will-change:auto}
     backface-visibility:visible;will-change:auto;
   }
 }
+
+
+/* Keep homepage cards stationary on pointer hover */
+body.homepage .service-card:hover,
+body.homepage .value-card:hover,
+body.homepage .deliverable-card:hover,
+body.homepage .audience-card:hover,
+body.homepage .home-solutions-card:hover,
+body.homepage .home-stat:hover,
+body.homepage .portfolio-empty:hover,
+body.homepage .home-track-card:hover{
+  transform:none!important;
+}
