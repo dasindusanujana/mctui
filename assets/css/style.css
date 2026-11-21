@@ -1006,10 +1006,9 @@ body.homepage .mct-update-notice[open]{
   animation:notice-pop-in .38s cubic-bezier(.22,.61,.36,1) both;
 }
 body.homepage .mct-update-notice-card{padding:32px}
-body.homepage .mct-update-notice-icon{
-  display:grid;place-items:center;width:48px;height:48px;margin-bottom:20px;
-  border-radius:15px;background:linear-gradient(145deg,#e9efff,#f2edff);
-  color:#3159d9;font-size:24px;
+body.homepage .mct-update-notice-logo{
+  display:block;width:min(100%,280px);height:auto;max-height:76px;
+  object-fit:contain;object-position:left center;margin:0 0 22px;
 }
 body.homepage .mct-update-notice-eyebrow{
   margin:0 0 9px;color:#5873a6;font-size:9px;font-weight:700;letter-spacing:.16em;
