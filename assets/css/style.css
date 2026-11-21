@@ -951,3 +951,36 @@ body.homepage .hero-section .hero-grid{z-index:2!important}
   body.homepage .hero-morph-blob-violet{opacity:.42}
   body.homepage .hero-morph-blob-cyan{opacity:.38}
 }
+
+
+/* Sequential scroll reveal — homepage only, one-time entrance */
+body.homepage .scroll-reveal-item{
+  opacity:0;
+  visibility:hidden;
+  transform:translate3d(0,26px,0);
+  filter:blur(4px);
+  transition:
+    opacity .78s cubic-bezier(.22,.61,.36,1),
+    transform .88s cubic-bezier(.22,.61,.36,1),
+    filter .88s cubic-bezier(.22,.61,.36,1),
+    visibility 0s linear .88s;
+  transition-delay:var(--reveal-delay,0ms);
+  will-change:opacity,transform,filter;
+}
+body.homepage .scroll-reveal-item.scroll-reveal-visible{
+  opacity:1;
+  visibility:visible;
+  transform:translate3d(0,0,0);
+  filter:blur(0);
+  transition-delay:var(--reveal-delay,0ms);
+}
+@media(prefers-reduced-motion:reduce){
+  body.homepage .scroll-reveal-item,
+  body.homepage .scroll-reveal-item.scroll-reveal-visible{
+    opacity:1!important;
+    visibility:visible!important;
+    transform:none!important;
+    filter:none!important;
+    transition:none!important;
+  }
+}
