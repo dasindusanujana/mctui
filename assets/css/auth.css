@@ -67,3 +67,8 @@
 .auth-verify-close:hover{background:#1949cc}
 @keyframes authVerifyEnter{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:520px){.auth-verify-modal-card{padding:28px 21px 22px}.auth-verify-modal h2{font-size:21px}}
+
+
+/* Authentication dialogs fade smoothly without scaling or sliding */
+.auth-verify-modal[open]{animation:auth-verify-fade .45s ease-in-out both!important}
+@keyframes auth-verify-fade{from{opacity:0}to{opacity:1}}
