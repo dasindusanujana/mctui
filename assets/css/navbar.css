@@ -192,3 +192,16 @@ body.homepage .nav-links>a.nav-project-cta:hover{transform:translateY(-2px);box-
 
 /* Rounded corners for the shared navbar PNG brand logo */
 .nav-brand-logo{border-radius:12px;overflow:hidden}
+
+
+/* Consistent active navigation state across every page and route format */
+.nav-links>a.is-active:not(.nav-project-cta),
+.nav-links>a[aria-current="page"]:not(.nav-project-cta){color:#1d5dff;font-weight:700}
+.nav-links>a.is-active:not(.nav-project-cta)::after,
+.nav-links>a[aria-current="page"]:not(.nav-project-cta)::after{transform:scaleX(1);box-shadow:0 0 8px rgba(29,93,255,.22)}
+@media(max-width:900px){
+ .nav-links>a.is-active:not(.nav-project-cta),
+ .nav-links>a[aria-current="page"]:not(.nav-project-cta){padding-left:12px;border-left:2px solid #1d5dff;background:linear-gradient(90deg,rgba(29,93,255,.07),transparent 72%)}
+ .nav-links>a.is-active:not(.nav-project-cta)::after,
+ .nav-links>a[aria-current="page"]:not(.nav-project-cta)::after{display:none}
+}
