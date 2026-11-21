@@ -2,7 +2,7 @@
 const yearElement = document.getElementById("current-year");
 if (yearElement) yearElement.textContent = String(new Date().getFullYear());
 
-/* GSAP ScrollTrigger homepage reveals — scroll-linked, reversible and responsive */
+/* Smooth, reversible fade-only homepage reveals */
 (() => {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const heroItems = document.querySelectorAll(".hero-copy > *");
@@ -41,38 +41,28 @@ if (yearElement) yearElement.textContent = String(new Date().getFullYear());
     return;
   }
 
-  revealItems.forEach((item, index) => {
+  revealItems.forEach((item) => {
     item.classList.add("reveal-item");
     const siblings = item.parentElement
       ? [...item.parentElement.children].filter((el) => el.classList.contains("reveal-item"))
       : [];
-    item.style.setProperty("--reveal-delay", `${Math.min(siblings.indexOf(item), 5) * 75}ms`);
+    item.style.setProperty("--reveal-delay", `${Math.min(Math.max(siblings.indexOf(item), 0), 5) * 85}ms`);
   });
 
-  const useGSAP = window.gsap && window.ScrollTrigger;
-  if (useGSAP) {
+  if (window.gsap && window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
     document.body.classList.add("motion-ready", "gsap-scroll-ready");
-
-    const mobile = window.matchMedia("(max-width: 760px)").matches;
     revealItems.forEach((item) => {
       const siblings = [...item.parentElement.children].filter((el) => el.classList.contains("reveal-item"));
-      const stagger = Math.max(0, siblings.indexOf(item)) * (mobile ? 0.085 : 0.12);
+      const stagger = Math.max(0, siblings.indexOf(item)) * 0.1;
       gsap.fromTo(item,
-        {
-          autoAlpha: 0,
-          y: mobile ? 30 : 42,
-          scale: mobile ? 0.94 : 0.92,
-          transformOrigin: "50% 80%"
-        },
+        { autoAlpha: 0 },
         {
           autoAlpha: 1,
-          y: 0,
-          scale: 1,
-          duration: mobile ? 0.9 : 1.08,
+          duration: 1.05,
           delay: stagger,
-          ease: "back.out(1.18)",
-          clearProps: "transform",
+          ease: "power2.inOut",
+          clearProps: "opacity,visibility",
           scrollTrigger: {
             trigger: item,
             start: "top 88%",
@@ -82,71 +72,20 @@ if (yearElement) yearElement.textContent = String(new Date().getFullYear());
         }
       );
     });
-
-    // A slim page progress indicator follows the reader's scroll position.
-    const progress = document.createElement("div");
-    progress.className = "mct-scroll-progress";
-    progress.setAttribute("aria-hidden", "true");
-    progress.innerHTML = '<span></span>';
-    document.body.appendChild(progress);
-    gsap.to(progress.firstElementChild, {
-      scaleX: 1,
-      ease: "none",
-      scrollTrigger: { trigger: document.documentElement, start: "top top", end: "bottom bottom", scrub: 0.25 }
-    });
-
-    // Gentle image parallax adds depth without moving the surrounding layout.
-    gsap.utils.toArray(".about-photo-band > img, .deliverable-art-photo").forEach((image) => {
-      gsap.fromTo(image, { yPercent: -7, scale: 1.08 }, {
-        yPercent: 7, scale: 1.08, ease: "none",
-        scrollTrigger: { trigger: image, start: "top bottom", end: "bottom top", scrub: 0.7 }
-      });
-    });
-
-    // Process timeline draws forward as the visitor scrolls through the steps.
-    const processList = document.querySelector(".process-list");
-    if (processList) {
-      const line = document.createElement("span");
-      line.className = "process-scroll-line";
-      line.setAttribute("aria-hidden", "true");
-      processList.prepend(line);
-      gsap.fromTo(line, { scaleY: 0 }, {
-        scaleY: 1, ease: "none",
-        scrollTrigger: { trigger: processList, start: "top 72%", end: "bottom 58%", scrub: 0.5 }
-      });
-      gsap.utils.toArray(".process-list li").forEach((step, index) => {
-        gsap.fromTo(step, { x: index % 2 ? 22 : -22, opacity: 0.55 }, {
-          x: 0, opacity: 1, ease: "none",
-          scrollTrigger: { trigger: step, start: "top 88%", end: "top 62%", scrub: 0.45 }
-        });
-      });
-    }
-
-    // Section backgrounds drift subtly at different scroll speeds.
-    gsap.utils.toArray(".intro-strip, .audience-section, .closing-section").forEach((section) => {
-      gsap.fromTo(section, { backgroundPosition: "50% 0%" }, {
-        backgroundPosition: "50% 18%", ease: "none",
-        scrollTrigger: { trigger: section, start: "top bottom", end: "bottom top", scrub: 1 }
-      });
-    });
-
     ScrollTrigger.refresh();
     return;
   }
 
-  // Graceful fallback if the animation CDN is unavailable.
   document.body.classList.add("motion-ready");
   if (!("IntersectionObserver" in window)) {
     revealItems.forEach((item) => item.classList.add("is-visible"));
     return;
   }
-  const observer = new IntersectionObserver((entries, currentObserver) => {
+  const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add("is-visible");
-      currentObserver.unobserve(entry.target);
+      entry.target.classList.toggle("is-visible", entry.isIntersecting);
     });
-  }, { threshold: 0.12, rootMargin: "0px 0px -45px 0px" });
+  }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
   revealItems.forEach((item) => observer.observe(item));
 })();
 
