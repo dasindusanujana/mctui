@@ -13,7 +13,7 @@
 @media(max-width:900px){.mct-error-page .nav-links{background:rgba(247,248,250,.97);border-bottom:1px solid #e4e7ec}.mct-error-page .nav-links>a{border-bottom-color:#e4e7ec}}
 .error-main{min-height:clamp(560px,calc(100vh - 250px),820px);display:grid;place-items:center;padding:90px 24px;background:#f7f8fa}
 .error-content{width:min(100%,760px);text-align:center}
-.error-code{margin:0;color:#f7f8fa;font-size:clamp(150px,27vw,280px);font-weight:700;line-height:.82;letter-spacing:-.105em;-webkit-text-stroke:1px #cbd3e1;user-select:none}
+.error-code{margin:0;color:#3159d9;font-size:clamp(150px,27vw,280px);font-weight:700;line-height:.82;letter-spacing:-.105em;-webkit-text-stroke:0;user-select:none}
 .error-eyebrow{display:flex;align-items:center;justify-content:center;gap:12px;margin:40px 0 16px;color:#3159d9;font-size:10px;font-weight:700;letter-spacing:.2em}
 .error-eyebrow span{width:22px;height:1px;background:#9aa9d8}
 .error-content h1{margin:0;color:#171b26;font-size:clamp(32px,5vw,54px);font-weight:600;letter-spacing:-.055em;line-height:1.12}
