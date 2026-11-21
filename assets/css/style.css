@@ -984,3 +984,59 @@ body.homepage .scroll-reveal-item.scroll-reveal-visible{
     transition:none!important;
   }
 }
+
+
+/* Homepage UI/UX update notice — shown on every homepage visit */
+body.homepage .mct-update-notice{
+  width:min(92vw,490px);
+  max-width:calc(100vw - 28px);
+  padding:0;
+  border:1px solid rgba(38,83,160,.15);
+  border-radius:24px;
+  color:#142747;
+  background:#fff;
+  box-shadow:0 28px 100px rgba(7,24,58,.3);
+  overflow:hidden;
+}
+body.homepage .mct-update-notice::backdrop{
+  background:rgba(5,17,40,.62);
+  backdrop-filter:blur(7px);
+}
+body.homepage .mct-update-notice[open]{
+  animation:notice-pop-in .38s cubic-bezier(.22,.61,.36,1) both;
+}
+body.homepage .mct-update-notice-card{padding:32px}
+body.homepage .mct-update-notice-icon{
+  display:grid;place-items:center;width:48px;height:48px;margin-bottom:20px;
+  border-radius:15px;background:linear-gradient(145deg,#e9efff,#f2edff);
+  color:#3159d9;font-size:24px;
+}
+body.homepage .mct-update-notice-eyebrow{
+  margin:0 0 9px;color:#5873a6;font-size:9px;font-weight:700;letter-spacing:.16em;
+}
+body.homepage .mct-update-notice h2{
+  margin:0;color:#142747;font-size:clamp(21px,4vw,26px);line-height:1.25;
+}
+body.homepage .mct-update-notice p:not(.mct-update-notice-eyebrow){
+  margin:13px 0 0;color:#5a6880;font-size:14px;line-height:1.75;
+}
+body.homepage .mct-update-notice-close{
+  display:block;min-width:116px;min-height:44px;margin:25px 0 0 auto;padding:0 24px;
+  border:0;border-radius:999px;background:#2458d8;color:#fff;font:inherit;
+  font-size:13px;font-weight:700;cursor:pointer;
+  transition:background .2s ease,box-shadow .2s ease;
+}
+body.homepage .mct-update-notice-close:hover{
+  background:#1748bd;box-shadow:0 8px 20px rgba(36,88,216,.2);
+}
+@keyframes notice-pop-in{
+  from{opacity:0;transform:translateY(10px) scale(.985)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@media(max-width:480px){
+  body.homepage .mct-update-notice-card{padding:25px 22px}
+  body.homepage .mct-update-notice-close{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  body.homepage .mct-update-notice[open]{animation:none}
+}
