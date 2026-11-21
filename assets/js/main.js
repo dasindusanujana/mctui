@@ -161,12 +161,12 @@ if (yearElement) yearElement.textContent = String(new Date().getFullYear());
 
     for (const point of points) {
       // A calm travelling wave moves the dot field like a gently rolling ocean.
-      const waveTime = time * 0.00072;
-      const primaryWave = Math.sin(point.x * 0.009 + waveTime + point.phase * 0.22);
-      const secondaryWave = Math.sin(point.x * 0.015 - waveTime * 0.72 + point.y * 0.006);
-      const sideDrift = Math.cos(point.y * 0.01 + waveTime * 0.65 + point.phase) * 2.2;
+      const waveTime = time * 0.00105;
+      const primaryWave = Math.sin(point.x * 0.0105 + waveTime + point.phase * 0.22);
+      const secondaryWave = Math.sin(point.x * 0.017 - waveTime * 0.78 + point.y * 0.006);
+      const sideDrift = Math.cos(point.y * 0.01 + waveTime * 0.72 + point.phase) * 3.4;
       let x = point.x + sideDrift;
-      let y = point.y + primaryWave * 9 + secondaryWave * 3.5;
+      let y = point.y + primaryWave * 15 + secondaryWave * 6;
       let proximity = 0;
 
       if (pointer.active) {
