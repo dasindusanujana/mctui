@@ -1,0 +1,36 @@
+/* MCT Aether 2.0 — shared website assistant launcher and coming-soon chat panel */
+.mct-aether{position:fixed;right:24px;bottom:24px;z-index:1200;font-family:"HONOR Sans",Arial,sans-serif;color:#17213a}
+.mct-aether-launcher{display:flex;align-items:center;gap:10px;min-height:58px;padding:7px 17px 7px 8px;border:1px solid rgba(255,255,255,.42);border-radius:999px;background:linear-gradient(135deg,#123b91,#2869e8);color:#fff;box-shadow:0 12px 34px rgba(22,65,151,.28);cursor:pointer;transition:transform .22s ease,box-shadow .22s ease,filter .22s ease}
+.mct-aether-launcher:hover{transform:translateY(-3px);box-shadow:0 17px 40px rgba(22,65,151,.34);filter:brightness(1.06)}
+.mct-aether-launcher-mark,.mct-aether-avatar,.mct-aether-message-avatar{display:grid;place-items:center;flex:0 0 auto;border-radius:50%;font-weight:700}
+.mct-aether-launcher-mark{width:40px;height:40px;background:linear-gradient(145deg,#b9eaff,#fff);color:#17459d;font-size:20px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.75)}
+.mct-aether-launcher-label{font-size:12px;font-weight:600;letter-spacing:.01em}
+.mct-aether-panel{position:absolute;right:0;bottom:72px;display:flex;flex-direction:column;width:min(380px,calc(100vw - 32px));height:min(540px,calc(100dvh - 120px));min-height:390px;overflow:hidden;border:1px solid #dce5f4;border-radius:20px;background:#fff;box-shadow:0 24px 75px rgba(10,28,65,.24);animation:mctAetherOpen .22s ease both}
+.mct-aether-panel[hidden]{display:none}
+@keyframes mctAetherOpen{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.mct-aether-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 18px;background:linear-gradient(115deg,#0b2455,#17499f 72%,#2869e8);color:#fff}
+.mct-aether-identity{display:flex;align-items:center;gap:11px;min-width:0}
+.mct-aether-avatar{width:42px;height:42px;border:1px solid rgba(255,255,255,.45);background:linear-gradient(145deg,#c9edff,#fff);color:#17459d;font-size:20px}
+.mct-aether-heading{display:grid;gap:3px}
+.mct-aether-heading strong{font-size:15px;line-height:1.2}
+.mct-aether-heading small{color:#c8dcff;font-size:8px;letter-spacing:.12em}
+.mct-aether-close{width:34px;height:34px;border:1px solid rgba(255,255,255,.28);border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-size:23px;line-height:1;cursor:pointer}
+.mct-aether-close:hover{background:rgba(255,255,255,.2)}
+.mct-aether-conversation{flex:1;overflow:auto;padding:20px 17px;background:linear-gradient(180deg,#f7f9fe,#fff 70%)}
+.mct-aether-date{margin-bottom:18px;color:#8490a5;text-align:center;font-size:8px;font-weight:700;letter-spacing:.14em}
+.mct-aether-message{display:flex;align-items:flex-start;gap:9px}
+.mct-aether-message-avatar{width:29px;height:29px;background:#e7efff;color:#2455bb;font-size:13px}
+.mct-aether-message-content{max-width:calc(100% - 38px);padding:11px 13px;border:1px solid #e6ebf4;border-radius:4px 13px 13px 13px;background:#fff;box-shadow:0 4px 13px rgba(24,48,92,.04)}
+.mct-aether-message-content strong{color:#234b9d;font-size:10px}
+.mct-aether-message-content p{margin:5px 0 0;color:#566174;font-size:11px;line-height:1.75}
+.mct-aether-coming-soon{display:grid;justify-items:center;gap:8px;margin:28px 0 4px;padding:23px 16px;border:1px solid #dce7ff;border-radius:15px;background:linear-gradient(145deg,#f2f6ff,#fff);text-align:center}
+.mct-aether-coming-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:#e3ecff;color:#3159d9;font-size:19px}
+.mct-aether-coming-soon strong{color:#1b3672;font-size:13px}
+.mct-aether-coming-soon p{max-width:250px;margin:0;color:#768196;font-size:10px;line-height:1.7}
+.mct-aether-composer{display:flex;gap:8px;padding:13px 14px;border-top:1px solid #edf0f5;background:#fff}
+.mct-aether-composer input{width:100%;min-width:0;height:42px;padding:0 13px;border:1px solid #e1e6ef;border-radius:10px;background:#f5f7fa;color:#8993a3;font:11px inherit;outline:none}
+.mct-aether-composer input::placeholder{color:#9aa3b2}
+.mct-aether-composer button{width:42px;flex:0 0 42px;border:0;border-radius:10px;background:#dce5f6;color:#8292b1;font-size:20px}
+.mct-aether-footer{margin:0;padding:0 14px 12px;background:#fff;color:#a0a9b8;text-align:center;font-size:7px;letter-spacing:.15em}
+@media(max-width:600px){.mct-aether{right:15px;bottom:15px}.mct-aether-panel{bottom:68px;width:min(370px,calc(100vw - 30px));height:min(520px,calc(100dvh - 100px));min-height:360px}.mct-aether-launcher{min-height:54px}.mct-aether-launcher-mark{width:38px;height:38px}}
+@media(prefers-reduced-motion:reduce){.mct-aether-launcher,.mct-aether-panel{animation:none!important;transition:none!important}.mct-aether-launcher:hover{transform:none}}
