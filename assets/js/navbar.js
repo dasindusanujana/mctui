@@ -201,14 +201,3 @@
     observer.observe(document.body, { childList: true, subtree: true });
   }
 })();
-
-
-/* Load the shared language layer after the common navigation component. */
-(() => {
-  if (document.querySelector('script[data-mct-language-script]')) return;
-  const script = document.createElement("script");
-  script.src = "/assets/js/language.js";
-  script.defer = true;
-  script.dataset.mctLanguageScript = "true";
-  document.body.appendChild(script);
-})();
