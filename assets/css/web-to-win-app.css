@@ -26,3 +26,6 @@
 
 /* Let the MCT favicon fill the icon tile */
 .web-to-win-icon img{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain}
+
+/* Rounded favicon tile */
+.web-to-win-icon{border-radius:50%;}
