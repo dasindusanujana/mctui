@@ -45,6 +45,9 @@
       "Create a new account":"புதிய கணக்கை உருவாக்கு","Forgot password?":"கடவுச்சொல்லை மறந்துவிட்டீர்களா?","Continue":"தொடரவும்","Sign out":"வெளியேறு","You're signed in":"நீங்கள் உள்நுழைந்துள்ளீர்கள்","Verify your email address":"உங்கள் மின்னஞ்சல் முகவரியைச் சரிபார்க்கவும்","Got it":"சரி"
     }
   };
+  const style = document.createElement("style");
+  style.textContent = "\n/* MCT language selector */\n.mct-language-switch{display:inline-flex;align-items:center;margin-inline-start:10px;padding:0 8px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(255,255,255,.08)}\n.mct-language-switch select{appearance:none;border:0;outline:0;background:transparent;color:inherit;font:inherit;font-size:12px;font-weight:700;padding:8px 2px;cursor:pointer}\n.mct-language-switch option{color:#10213c;background:#fff}\nhtml[data-mct-language=\"si\"] body,html[data-mct-language=\"ta\"] body{font-family:\"HONOR Sans\",\"Noto Sans Sinhala\",\"Noto Sans Tamil\",\"Iskoola Pota\",\"Nirmala UI\",sans-serif}\n@media(max-width:900px){.mct-language-switch{margin:10px 0 0 12px;align-self:flex-start}}\n";
+  document.head.appendChild(style);
   const key = "mct-site-language";
   const original = new WeakMap();
   let current = "en";
