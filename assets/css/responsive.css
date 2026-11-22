@@ -356,3 +356,11 @@ body.homepage.homepage :is(article,.card,[class*="card"],[class*="tile"],[class*
   rotate:none!important;
   scale:none!important;
 }
+
+/* Allow the homepage service-card interaction while keeping all other cards stationary */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  body.homepage .services-section .services-grid>.service-card:hover,
+  body.homepage .services-section .services-grid>.service-card.is-tilting{
+    transform:perspective(950px) rotateX(var(--service-tilt-y,0deg)) rotateY(var(--service-tilt-x,0deg)) translateY(-5px)!important;
+  }
+}
