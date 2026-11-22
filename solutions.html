@@ -36,6 +36,15 @@
     </div></section>
     <section class="solutions-section" id="explore-solutions"><div class="solutions-container">
       <div class="solutions-heading"><p class="solutions-eyebrow"><span></span> 01 — WHAT WE CAN BUILD</p><h2>One goal. <em>The right technology.</em></h2><p>Choose an approach that fits your workflow, users and technical requirements. Each solution can be shaped around the needs of your project.</p></div>
+      <div class="solutions-explorer" aria-label="Explore solution types">
+        <div class="solutions-explorer-copy"><strong>Find the right approach</strong><span>Choose a solution type to explore.</span></div>
+        <div class="solutions-filter-bar" role="group" aria-label="Filter solutions">
+          <button type="button" class="solutions-filter is-active" data-solution-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="solutions-filter" data-solution-filter="web" aria-pressed="false">Web</button>
+          <button type="button" class="solutions-filter" data-solution-filter="desktop" aria-pressed="false">Windows</button>
+          <button type="button" class="solutions-filter" data-solution-filter="conversion" aria-pressed="false">Conversion</button>
+        </div>
+      </div>
       <div class="solutions-grid">
         <article class="solution-card"><span class="solution-index">01</span><span class="solution-icon" aria-hidden="true"><i data-lucide="globe"></i></span><h3>Business Web Solutions</h3><p>Professional websites that help businesses establish an online presence, share information and connect with customers.</p><span class="solution-type">WEB PRESENCE</span></article>
         <article class="solution-card"><span class="solution-index">02</span><span class="solution-icon" aria-hidden="true"><i data-lucide="workflow"></i></span><h3>Web Application Solutions</h3><p>Browser-based systems, portals and dashboards designed to organise information and simplify everyday workflows.</p><span class="solution-type">ONLINE SYSTEMS</span></article>
@@ -60,4 +69,22 @@
   <script src="/assets/js/mct-dialogs.js" defer></script>
   <script src="/assets/js/navbar.js" defer></script><script src="/assets/js/footer.js" defer></script>
   <script>(()=>{const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;const items=document.querySelectorAll('.solutions-heading,.solution-card,.solutions-windows-copy > *, .solutions-desktop-visual,.solutions-steps li,.solutions-cta-inner > *');if(reduce||!('IntersectionObserver'in window))return;items.forEach((el,i)=>{el.classList.add('solutions-reveal');el.style.setProperty('--solutions-delay',(i%6)*65+'ms')});document.body.classList.add('solutions-motion-ready');let observer;try{observer=new IntersectionObserver((entries,obs)=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');obs.unobserve(entry.target)}}),{threshold:.08,rootMargin:'0px 0px 12% 0px'});items.forEach(el=>observer.observe(el));window.setTimeout(()=>{items.forEach(el=>el.classList.add('is-visible'));observer.disconnect()},6000)}catch(error){items.forEach(el=>el.classList.add('is-visible'));document.body.classList.remove('solutions-motion-ready')}})();</script>
+<script>
+(() => {
+ const buttons=[...document.querySelectorAll("[data-solution-filter]")];
+ const cards=[...document.querySelectorAll(".solutions-grid .solution-card")];
+ if(!buttons.length||!cards.length)return;
+ const types=["web","web","desktop","conversion"];
+ cards.forEach((card,index)=>card.dataset.solutionType=types[index]||"other");
+ buttons.forEach(button=>button.addEventListener("click",()=>{
+  const selected=button.dataset.solutionFilter;
+  buttons.forEach(item=>{const active=item===button;item.classList.toggle("is-active",active);item.setAttribute("aria-pressed",String(active))});
+  cards.forEach((card,index)=>{
+   const visible=selected==="all"||card.dataset.solutionType===selected;
+   card.hidden=!visible;
+   if(visible){card.style.setProperty("--solution-delay",(index%4)*55+"ms");card.classList.remove("solution-filter-in");void card.offsetWidth;card.classList.add("solution-filter-in")}
+  });
+ }));
+})();
+</script>
 </body></html>
