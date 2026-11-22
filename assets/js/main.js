@@ -284,3 +284,68 @@ if (yearElement) yearElement.textContent = String(new Date().getFullYear());
     card.addEventListener("pointercancel", reset, { passive: true });
   });
 })();
+
+
+/* Homepage testimonials carousel — advances every five seconds */
+(() => {
+  const section = document.querySelector("#client-testimonials");
+  const cards = section ? Array.from(section.querySelectorAll(".testimonial-card")) : [];
+  if (cards.length < 2) return;
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const grid = section.querySelector(".testimonials-grid");
+  if (!grid) return;
+
+  grid.setAttribute("role", "region");
+  grid.setAttribute("aria-label", "Client testimonial samples");
+  grid.setAttribute("aria-roledescription", "carousel");
+
+  let activeIndex = 0;
+  let timer = null;
+  let isVisible = false;
+  let isPaused = false;
+
+  const showCard = (index) => {
+    activeIndex = (index + cards.length) % cards.length;
+    cards.forEach((card, cardIndex) => {
+      const active = cardIndex === activeIndex;
+      card.classList.toggle("is-testimonial-active", active);
+      card.setAttribute("aria-hidden", active ? "false" : "true");
+    });
+  };
+
+  const stop = () => {
+    if (timer !== null) window.clearInterval(timer);
+    timer = null;
+  };
+
+  const start = () => {
+    stop();
+    if (reducedMotion || !isVisible || isPaused) return;
+    timer = window.setInterval(() => showCard(activeIndex + 1), 5000);
+  };
+
+  showCard(0);
+
+  section.addEventListener("mouseenter", () => { isPaused = true; stop(); });
+  section.addEventListener("mouseleave", () => { isPaused = false; start(); });
+  section.addEventListener("focusin", () => { isPaused = true; stop(); });
+  section.addEventListener("focusout", (event) => {
+    if (!section.contains(event.relatedTarget)) {
+      isPaused = false;
+      start();
+    }
+  });
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      isVisible = entries[0].isIntersecting;
+      if (isVisible) start();
+      else stop();
+    }, { threshold: 0.15 });
+    observer.observe(section);
+  } else {
+    isVisible = true;
+    start();
+  }
+})();
