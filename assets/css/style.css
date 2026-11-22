@@ -1168,3 +1168,7 @@ body.homepage .services-section .service-card>.service-icon{
     right:20px;
   }
 }
+
+
+/* Remove the three decorative morphing glow blobs from the homepage hero */
+body.homepage .hero-morph-blobs{display:none!important}
