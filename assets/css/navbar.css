@@ -268,30 +268,3 @@ body{
 @media (prefers-reduced-motion: reduce) {
   .service-icon,.service-symbol,.solution-icon,.home-solutions-card-icon,.audience-symbol { transition: none !important; }
 }
-
-
-/* MCT full-page loading screen — stays until the page load event */
-html:not(.mct-page-loaded){background:#071a3d}
-body:not(.mct-page-loaded)::before{
-  content:"";
-  position:fixed;
-  inset:0;
-  z-index:2147483000;
-  display:block;
-  visibility:visible;
-  background:radial-gradient(ellipse at 50% 42%,#102d60 0%,#071a3d 58%,#04112b 100%);
-}
-body:not(.mct-page-loaded)::after{
-  content:"MCT CORPORATION  ·  LOADING";
-  position:fixed;
-  z-index:2147483001;
-  top:50%;
-  left:50%;
-  transform:translate(-50%,-50%);
-  color:#fff;
-  font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;
-  letter-spacing:.24em;
-  white-space:nowrap;
-  text-align:center;
-  text-shadow:0 0 24px rgba(55,125,255,.45);
-}
