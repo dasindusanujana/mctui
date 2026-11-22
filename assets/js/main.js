@@ -128,6 +128,8 @@ if (yearElement) yearElement.textContent = String(new Date().getFullYear());
   let active = false;
   const pointer = { x: -1000, y: -1000, active: false };
   const spacing = window.matchMedia("(max-width: 700px)").matches ? 21 : 26;
+  const targetFrameInterval = 1000 / 30;
+  let lastDrawTime = 0;
   const pointerRadius = 185;
 
   const resize = () => {
@@ -160,6 +162,11 @@ if (yearElement) yearElement.textContent = String(new Date().getFullYear());
 
   const draw = (time) => {
     if (!active) return;
+    if (time - lastDrawTime < targetFrameInterval) {
+      frame = window.requestAnimationFrame(draw);
+      return;
+    }
+    lastDrawTime = time;
     context.clearRect(0, 0, width, height);
 
     for (const point of points) {
