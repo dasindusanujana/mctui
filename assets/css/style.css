@@ -1150,7 +1150,7 @@ body.homepage .home-track-card .home-track-button{
 /* Homepage service card icons: align to the upper-right corner */
 body.homepage .services-section .service-card>.service-icon{
   position:absolute;
-  top:60px;
+  top:43px;
   right:26px;
   left:auto;
   z-index:2;
@@ -1158,7 +1158,7 @@ body.homepage .services-section .service-card>.service-icon{
 }
 @media(max-width:600px){
   body.homepage .services-section .service-card>.service-icon{
-    top:54px;
+    top:38px;
     right:20px;
   }
 }
