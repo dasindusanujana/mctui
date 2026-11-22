@@ -28,7 +28,7 @@ if (yearElement) yearElement.textContent = String(new Date().getFullYear());
   const items = [...targets];
   const reveal = (item, index = 0) => {
     if (!item || item.classList.contains("scroll-reveal-visible")) return;
-    item.style.setProperty("--reveal-delay", Math.min(Math.max(index, 0) * 70, 350) + "ms");
+    item.style.setProperty("--reveal-delay", Math.min(Math.max(index, 0) * 95, 570) + "ms");
     item.classList.add("scroll-reveal-visible");
   };
 
