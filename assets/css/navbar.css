@@ -268,3 +268,20 @@ body{
 @media (prefers-reduced-motion: reduce) {
   .service-icon,.service-symbol,.solution-icon,.home-solutions-card-icon,.audience-symbol { transition: none !important; }
 }
+
+
+/* Enable cross-document View Transitions where supported */
+@supports (view-transition-name: root) {
+  @view-transition { navigation: auto !important; }
+  ::view-transition-old(root) {
+    animation: mct-crossfade-out .18s ease both !important;
+  }
+  ::view-transition-new(root) {
+    animation: mct-crossfade-in .32s ease both !important;
+  }
+  @keyframes mct-crossfade-out { to { opacity: 0; } }
+  @keyframes mct-crossfade-in { from { opacity: 0; } to { opacity: 1; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
+}
