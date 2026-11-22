@@ -220,3 +220,44 @@ if (yearElement) yearElement.textContent = String(new Date().getFullYear());
     start();
   }
 })();
+
+/* Homepage service cards only: pointer-following, restrained 3D tilt */
+(() => {
+  const cards = document.querySelectorAll("body.homepage .services-section .services-grid > .service-card");
+  if (!cards.length) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+  const maxTilt = 4;
+  cards.forEach((card) => {
+    let bounds;
+
+    card.addEventListener("pointerenter", () => {
+      bounds = card.getBoundingClientRect();
+      card.classList.add("is-tilting");
+    }, { passive: true });
+
+    card.addEventListener("pointermove", (event) => {
+      bounds = card.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width;
+      const y = (event.clientY - bounds.top) / bounds.height;
+      const tiltX = (x - 0.5) * maxTilt * 2;
+      const tiltY = (0.5 - y) * maxTilt * 2;
+
+      card.style.setProperty("--service-tilt-x", tiltX.toFixed(2) + "deg");
+      card.style.setProperty("--service-tilt-y", tiltY.toFixed(2) + "deg");
+      card.style.setProperty("--service-pointer-x", (x * 100).toFixed(1) + "%");
+      card.style.setProperty("--service-pointer-y", (y * 100).toFixed(1) + "%");
+    }, { passive: true });
+
+    const reset = () => {
+      card.classList.remove("is-tilting");
+      card.style.setProperty("--service-tilt-x", "0deg");
+      card.style.setProperty("--service-tilt-y", "0deg");
+      card.style.setProperty("--service-pointer-x", "50%");
+      card.style.setProperty("--service-pointer-y", "50%");
+    };
+    card.addEventListener("pointerleave", reset, { passive: true });
+    card.addEventListener("pointercancel", reset, { passive: true });
+  });
+})();
