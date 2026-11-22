@@ -1039,3 +1039,87 @@ body.homepage .mct-update-notice-close:hover{
 @media(prefers-reduced-motion:reduce){
   body.homepage .mct-update-notice[open]{animation:none}
 }
+
+/* Homepage service cards only — premium glow, icon motion and restrained 3D tilt */
+@media (hover:hover) and (pointer:fine){
+  body.homepage .services-section .services-grid>.service-card{
+    --service-tilt-x:0deg;
+    --service-tilt-y:0deg;
+    --service-pointer-x:50%;
+    --service-pointer-y:50%;
+    position:relative;
+    isolation:isolate;
+    transform:perspective(950px) rotateX(var(--service-tilt-y)) rotateY(var(--service-tilt-x)) translateY(0);
+    transform-style:preserve-3d;
+    transition:
+      transform .42s cubic-bezier(.2,.7,.2,1),
+      border-color .35s ease,
+      box-shadow .35s ease;
+    will-change:transform;
+  }
+  body.homepage .services-section .services-grid>.service-card::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:0;
+    border-radius:inherit;
+    pointer-events:none;
+    opacity:0;
+    background:radial-gradient(
+      260px circle at var(--service-pointer-x) var(--service-pointer-y),
+      rgba(49,89,217,.13),
+      rgba(49,89,217,.045) 42%,
+      transparent 76%
+    );
+    transition:opacity .3s ease;
+  }
+  body.homepage .services-section .services-grid>.service-card>*{
+    position:relative;
+    z-index:1;
+  }
+  body.homepage .services-section .services-grid>.service-card:hover,
+  body.homepage .services-section .services-grid>.service-card.is-tilting{
+    transform:perspective(950px) rotateX(var(--service-tilt-y)) rotateY(var(--service-tilt-x)) translateY(-5px);
+    border-color:rgba(49,89,217,.62);
+    box-shadow:
+      0 18px 42px rgba(25,66,150,.13),
+      0 0 0 1px rgba(49,89,217,.16),
+      0 0 24px rgba(49,89,217,.12);
+  }
+  body.homepage .services-section .services-grid>.service-card:hover::after,
+  body.homepage .services-section .services-grid>.service-card.is-tilting::after{
+    opacity:1;
+  }
+  body.homepage .services-section .services-grid>.service-card .service-icon{
+    transition:transform .42s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease,background-color .35s ease;
+    transform:translateZ(18px);
+  }
+  body.homepage .services-section .services-grid>.service-card:hover .service-icon{
+    transform:translate3d(0,-4px,24px) rotate(-7deg) scale(1.07);
+    background:#e1eaff;
+    box-shadow:0 7px 18px rgba(49,89,217,.16);
+  }
+  body.homepage .services-section .services-grid>.service-card .card-link b{
+    transition:transform .35s cubic-bezier(.2,.7,.2,1);
+  }
+  body.homepage .services-section .services-grid>.service-card:hover .card-link b{
+    transform:translateX(5px);
+  }
+}
+@media (hover:none), (pointer:coarse){
+  body.homepage .services-section .services-grid>.service-card{
+    transform:none!important;
+    box-shadow:0 8px 28px rgba(17,31,61,.055);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  body.homepage .services-section .services-grid>.service-card,
+  body.homepage .services-section .services-grid>.service-card::after,
+  body.homepage .services-section .services-grid>.service-card .service-icon,
+  body.homepage .services-section .services-grid>.service-card .card-link b{
+    transition:none!important;
+    transform:none!important;
+    animation:none!important;
+  }
+  body.homepage .services-section .services-grid>.service-card::after{display:none}
+}
