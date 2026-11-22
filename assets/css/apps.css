@@ -20,3 +20,7 @@
 .public-app-open:hover{border-color:#3159d9;background:#3159d9;color:#fff}
 @media(max-width:640px){.apps-showcase-intro{min-height:0;margin-top:20px;padding:25px 22px}.apps-showcase-orbit{flex-basis:94px;width:94px;height:94px}.apps-orbit-core{width:54px;height:54px;border-radius:17px;font-size:16px}.apps-orbit-ring{inset:5px}.apps-showcase-orbit i{top:8px;right:9px}.apps-showcase-orbit b{bottom:8px;left:8px}}
 @media(prefers-reduced-motion:reduce){.public-app-card:before,.public-app-open{transition:none}}
+
+/* MCT App Center badge image */
+.apps-showcase-orbit img{display:block;width:100%;height:100%;object-fit:contain;border-radius:24px;filter:drop-shadow(0 12px 22px #3159d926)}
+@media(max-width:640px){.apps-showcase-orbit img{border-radius:17px}}
