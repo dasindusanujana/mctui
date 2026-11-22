@@ -108,27 +108,20 @@ if (yearElement) yearElement.textContent = String(new Date().getFullYear());
   let points = [];
   let frame = 0;
   let active = false;
-  let sectionInView = false;
-  let lastFrameTime = 0;
-  let canvasBounds = null;
-  const frameInterval = 1000 / 40;
   const pointer = { x: -1000, y: -1000, active: false };
-  const spacing = window.matchMedia("(max-width: 700px)").matches ? 27 : 34;
+  const spacing = window.matchMedia("(max-width: 700px)").matches ? 21 : 26;
   const pointerRadius = 185;
 
   const resize = () => {
     const bounds = section.getBoundingClientRect();
     width = Math.max(1, bounds.width);
     height = Math.max(1, bounds.height);
-    // A modest backing-store scale keeps the animation crisp without
-    // allocating an unnecessarily large high-DPI canvas.
-    ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+    ratio = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
     canvas.style.width = width + "px";
     canvas.style.height = height + "px";
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    canvasBounds = canvas.getBoundingClientRect();
 
     points = [];
     const columns = Math.ceil(width / spacing) + 1;
@@ -139,6 +132,8 @@ if (yearElement) yearElement.textContent = String(new Date().getFullYear());
           x: column * spacing + (Math.random() - .5) * 10,
           y: row * spacing + (Math.random() - .5) * 10,
           phase: Math.random() * Math.PI * 2,
+          orbitRadius: 2.5 + Math.random() * 4.5,
+          orbitSpeed: .00028 + Math.random() * .00042,
           size: .85 + Math.random() * .55
         });
       }
@@ -147,11 +142,6 @@ if (yearElement) yearElement.textContent = String(new Date().getFullYear());
 
   const draw = (time) => {
     if (!active) return;
-    if (time - lastFrameTime < frameInterval) {
-      frame = window.requestAnimationFrame(draw);
-      return;
-    }
-    lastFrameTime = time;
     context.clearRect(0, 0, width, height);
 
     for (const point of points) {
@@ -190,9 +180,8 @@ if (yearElement) yearElement.textContent = String(new Date().getFullYear());
   };
 
   const start = () => {
-    if (active || document.hidden) return;
+    if (active) return;
     active = true;
-    lastFrameTime = 0;
     frame = window.requestAnimationFrame(draw);
   };
 
@@ -203,7 +192,7 @@ if (yearElement) yearElement.textContent = String(new Date().getFullYear());
   };
 
   section.addEventListener("pointermove", (event) => {
-    const bounds = canvasBounds || canvas.getBoundingClientRect();
+    const bounds = canvas.getBoundingClientRect();
     pointer.x = event.clientX - bounds.left;
     pointer.y = event.clientY - bounds.top;
     pointer.active = true;
@@ -223,19 +212,11 @@ if (yearElement) yearElement.textContent = String(new Date().getFullYear());
 
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver((entries) => {
-      sectionInView = entries[0].isIntersecting;
-      if (sectionInView) start();
+      if (entries[0].isIntersecting) start();
       else stop();
     }, { threshold: 0.02 });
     observer.observe(section);
   } else {
-    sectionInView = true;
     start();
   }
-
-  // Stop drawing when the tab is in the background, then resume on return.
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) stop();
-    else if (sectionInView) start();
-  });
 })();
