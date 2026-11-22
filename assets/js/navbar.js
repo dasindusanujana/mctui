@@ -1,4 +1,22 @@
 "use strict";
+
+/* Reveal every shared page only after its load event has completed. */
+(() => {
+  let revealed = false;
+  const revealPage = () => {
+    if (revealed) return;
+    revealed = true;
+    document.documentElement.classList.add("mct-page-loaded");
+  };
+  if (document.readyState === "complete") {
+    revealPage();
+  } else {
+    window.addEventListener("load", revealPage, { once: true });
+    // Safety fallback: never leave a visitor on a permanent loading screen.
+    window.setTimeout(revealPage, 20000);
+  }
+})();
+
 (async function loadSharedNavbar() {
   const mount = document.querySelector("[data-site-navbar]");
   if (!mount) return;
