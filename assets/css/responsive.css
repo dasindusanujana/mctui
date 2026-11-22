@@ -364,3 +364,12 @@ body.homepage.homepage :is(article,.card,[class*="card"],[class*="tile"],[class*
     transform:perspective(950px) rotateX(var(--service-tilt-y,0deg)) rotateY(var(--service-tilt-x,0deg)) translateY(-5px)!important;
   }
 }
+
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  body.homepage .services-section .services-grid>.service-card:hover .service-icon{
+    transform:translate3d(0,-4px,24px) rotate(-7deg) scale(1.07)!important;
+  }
+  body.homepage .services-section .services-grid>.service-card:hover .card-link b{
+    transform:translateX(5px)!important;
+  }
+}
