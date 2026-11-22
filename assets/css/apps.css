@@ -24,3 +24,8 @@
 /* MCT App Center badge image */
 .apps-showcase-orbit img{display:block;width:100%;height:100%;object-fit:contain;border-radius:24px;filter:drop-shadow(0 12px 22px #3159d926)}
 @media(max-width:640px){.apps-showcase-orbit img{border-radius:17px}}
+
+/* Precisely fit the App Center badge inside a rounded square */
+.apps-showcase-orbit{flex:0 0 160px;width:160px;height:160px;aspect-ratio:1;overflow:hidden;border-radius:28px;isolation:isolate;box-shadow:0 16px 34px #173eae26}
+.apps-showcase-orbit img{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:center;border-radius:inherit;filter:none}
+@media(max-width:640px){.apps-showcase-orbit{flex:0 0 112px;width:112px;height:112px;border-radius:22px}.apps-showcase-orbit img{border-radius:inherit}}
