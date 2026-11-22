@@ -127,7 +127,8 @@ if (yearElement) yearElement.textContent = String(new Date().getFullYear());
   let frame = 0;
   let active = false;
   const pointer = { x: -1000, y: -1000, active: false };
-  const spacing = window.matchMedia("(max-width: 700px)").matches ? 21 : 26;
+  // Use a lighter dot density on all screens to reduce per-frame canvas work.
+  const spacing = window.matchMedia("(max-width: 700px)").matches ? 34 : 42;
   const targetFrameInterval = 1000 / 30;
   let lastDrawTime = 0;
   const pointerRadius = 185;
