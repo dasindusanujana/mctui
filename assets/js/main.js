@@ -285,3 +285,66 @@ if (yearElement) yearElement.textContent = String(new Date().getFullYear());
   });
 })();
 
+
+
+/* Scroll-linked progress and active states for the six development steps */
+(() => {
+  const section = document.querySelector("body.homepage .process-section");
+  const list = section?.querySelector(".process-list");
+  if (!section || !list) return;
+
+  const steps = [...list.querySelectorAll(":scope > li")];
+  if (!steps.length) return;
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduceMotion) return;
+
+  const line = document.createElement("span");
+  line.className = "process-scroll-line";
+  line.setAttribute("aria-hidden", "true");
+  list.prepend(line);
+
+  let activeIndex = -1;
+  const setActive = (index) => {
+    if (index === activeIndex) return;
+    activeIndex = index;
+    steps.forEach((step, i) => {
+      step.classList.toggle("process-step-active", i <= index);
+    });
+  };
+
+  if ("IntersectionObserver" in window) {
+    const stepObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const index = steps.indexOf(entry.target);
+        setActive(index);
+      });
+    }, { rootMargin: "-38% 0px -48% 0px", threshold: 0 });
+    steps.forEach((step) => stepObserver.observe(step));
+  }
+
+  let frame = 0;
+  const updateProgress = () => {
+    frame = 0;
+    const rect = list.getBoundingClientRect();
+    const viewportLine = window.innerHeight * 0.58;
+    const progress = Math.max(0, Math.min(1, (viewportLine - rect.top) / rect.height));
+    line.style.transform = "scaleY(" + progress.toFixed(3) + ")";
+  };
+  const requestUpdate = () => {
+    if (!frame) frame = window.requestAnimationFrame(updateProgress);
+  };
+
+  window.addEventListener("scroll", requestUpdate, { passive: true });
+  window.addEventListener("resize", requestUpdate, { passive: true });
+  updateProgress();
+
+  if (!("IntersectionObserver" in window)) {
+    steps.forEach((step, index) => {
+      step.classList.add("scroll-reveal-visible");
+      step.style.setProperty("--reveal-delay", (index * 100) + "ms");
+    });
+    setActive(0);
+  }
+})();
