@@ -953,21 +953,20 @@ body.homepage .hero-section .hero-grid{z-index:2!important}
 }
 
 
-/* Sequential scroll reveal — homepage only, one-time entrance */
-body.homepage .scroll-reveal-item{
+/* Sequential scroll reveal — homepage only; hide only after observer setup succeeds */
+body.homepage.scroll-reveal-ready .scroll-reveal-item{
   opacity:0;
   visibility:hidden;
-  transform:translate3d(0,26px,0);
-  filter:blur(4px);
+  transform:translate3d(0,22px,0);
+  filter:blur(3px);
   transition:
-    opacity .78s cubic-bezier(.22,.61,.36,1),
-    transform .88s cubic-bezier(.22,.61,.36,1),
-    filter .88s cubic-bezier(.22,.61,.36,1),
-    visibility 0s linear .88s;
+    opacity .72s cubic-bezier(.22,.61,.36,1),
+    transform .78s cubic-bezier(.22,.61,.36,1),
+    filter .78s cubic-bezier(.22,.61,.36,1),
+    visibility 0s linear .78s;
   transition-delay:var(--reveal-delay,0ms);
-  will-change:opacity,transform,filter;
 }
-body.homepage .scroll-reveal-item.scroll-reveal-visible{
+body.homepage.scroll-reveal-ready .scroll-reveal-item.scroll-reveal-visible{
   opacity:1;
   visibility:visible;
   transform:translate3d(0,0,0);
@@ -975,8 +974,8 @@ body.homepage .scroll-reveal-item.scroll-reveal-visible{
   transition-delay:var(--reveal-delay,0ms);
 }
 @media(prefers-reduced-motion:reduce){
-  body.homepage .scroll-reveal-item,
-  body.homepage .scroll-reveal-item.scroll-reveal-visible{
+  body.homepage.scroll-reveal-ready .scroll-reveal-item,
+  body.homepage.scroll-reveal-ready .scroll-reveal-item.scroll-reveal-visible{
     opacity:1!important;
     visibility:visible!important;
     transform:none!important;
