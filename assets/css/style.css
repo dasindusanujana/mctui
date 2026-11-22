@@ -157,7 +157,7 @@ img{max-width:100%;display:block}
 
 
 /* MCT premium interaction polish — preserves existing layout and colours */
-.service-card,.value-card,.portfolio-empty,.faq-list details,.process-list li{will-change:transform}
+/* Avoid forcing a separate GPU layer for every card; transitions promote only during interaction. */
 .service-card .service-icon{transition:transform .3s cubic-bezier(.2,.7,.2,1),background-color .3s ease,color .3s ease}
 .service-card:hover .service-icon{transform:translateY(-3px) rotate(5deg);background:#dce5ff}
 .service-card .card-link b,.process-arrow{display:inline-block;transition:transform .25s ease}
@@ -892,7 +892,7 @@ body.homepage .hero-morph-blob{
   filter:blur(62px);
   opacity:.28;
   mix-blend-mode:screen;
-  will-change:border-radius,transform;
+  will-change:transform;
   animation:hero-blob-morph 24s ease-in-out infinite alternate;
 }
 body.homepage .hero-morph-blob-blue{
