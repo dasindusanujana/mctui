@@ -286,3 +286,29 @@ body::after{
 @media(prefers-reduced-motion:reduce){
   body::before,body::after{animation:none!important}
 }
+
+
+/* MCT shared Lucide card icon styling */
+.service-icon svg.lucide,
+.service-symbol svg.lucide,
+.solution-icon svg.lucide,
+.home-solutions-card-icon svg.lucide,
+.audience-symbol svg.lucide,
+.home-track-mark svg.lucide,
+.admin-module-icon svg.lucide,
+.pu-note-icon svg.lucide,
+.pu-type-icon svg.lucide,
+.contact-detail-icon svg.lucide {
+  display: block;
+  width: 1em;
+  height: 1em;
+  flex: 0 0 auto;
+  stroke-width: 1.8;
+}
+.service-icon svg.lucide,.service-symbol svg.lucide,.solution-icon svg.lucide { width: 25px; height: 25px; }
+.home-solutions-card-icon svg.lucide,.audience-symbol svg.lucide,.home-track-mark svg.lucide { width: 23px; height: 23px; }
+.admin-module-icon svg.lucide { width: 23px; height: 23px; }
+.pu-note-icon svg.lucide,.pu-type-icon svg.lucide,.contact-detail-icon svg.lucide { width: 18px; height: 18px; }
+@media (prefers-reduced-motion: reduce) {
+  .service-icon,.service-symbol,.solution-icon,.home-solutions-card-icon,.audience-symbol { transition: none !important; }
+}
