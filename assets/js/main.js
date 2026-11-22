@@ -16,6 +16,7 @@ if (yearElement) yearElement.textContent = String(new Date().getFullYear());
     ".home-stats-grid > *",
     ".values-grid > *",
     ".services-grid > *",
+    ".tech-stack-grid > *",
     ".deliverables-grid > *",
     ".audience-grid > *",
     ".process-list > li",
