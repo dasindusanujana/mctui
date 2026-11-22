@@ -1,7 +1,20 @@
 /* MCT Website to Windows App page — shared navigation and footer only */
 .web-to-win-app-page{min-height:100vh;display:flex;flex-direction:column;margin:0;background:#f7f8fa;color:#171b26;font-family:"HONOR Sans",Arial,sans-serif}
 .web-to-win-app-page [data-site-navbar],.web-to-win-app-page [data-site-footer]{flex:0 0 auto}
-.web-to-win-app-spacer{flex:1 0 min(42vh,420px);min-height:260px}
+.web-to-win-app-main{flex:1;display:grid;place-items:center;padding:76px 22px 90px}
+.web-to-win-coming-soon{position:relative;width:min(100%,690px);padding:54px 48px;text-align:center;overflow:hidden;border:1px solid #dce5f6;border-radius:24px;background:radial-gradient(ellipse at 50% 0%,#e8efff 0,transparent 58%),linear-gradient(145deg,#fff,#f8faff);box-shadow:0 24px 70px rgba(25,55,115,.09)}
+.web-to-win-coming-soon:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#3159d9,#75c9ff)}
+.web-to-win-status{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid #dbe5fa;border-radius:999px;background:#fff;color:#4966a5;font-size:9px;font-weight:700;letter-spacing:.14em}
+.web-to-win-status span{width:7px;height:7px;border-radius:50%;background:#f0a43b;box-shadow:0 0 0 4px #f0a43b20}
+.web-to-win-icon{display:flex;align-items:center;justify-content:center;gap:8px;width:72px;height:72px;margin:27px auto 20px;border:1px solid #d9e4ff;border-radius:21px;background:linear-gradient(145deg,#fff,#eaf0ff);color:#3159d9;font-size:20px;font-weight:800;box-shadow:0 12px 28px #3159d91a}
+.web-to-win-icon span{font-size:15px;color:#80a4ff}
+.web-to-win-eyebrow{margin:0 0 9px;color:#5472bd;font-size:9px;font-weight:700;letter-spacing:.2em}
+.web-to-win-coming-soon h1{margin:0;color:#18243b;font-size:clamp(27px,5vw,39px);font-weight:650;letter-spacing:-.055em}
+.web-to-win-coming-soon h2{margin:17px 0 8px;color:#3159d9;font-size:clamp(17px,3vw,21px);font-weight:600;letter-spacing:-.025em}
+.web-to-win-coming-soon>p:not(.web-to-win-eyebrow){max-width:440px;margin:0 auto;color:#74819a;font-size:13px;line-height:1.8}
+.web-to-win-home{display:inline-flex;align-items:center;gap:12px;margin-top:27px;padding:12px 18px;border-radius:9px;background:#3159d9;color:#fff;text-decoration:none;font-size:11px;font-weight:650;box-shadow:0 9px 20px #3159d933;transition:transform .2s,background .2s,box-shadow .2s}
+.web-to-win-home:hover{transform:translateY(-2px);background:#244ac4;box-shadow:0 13px 24px #3159d944}
+.web-to-win-home:focus-visible{outline:3px solid #9ab4ff;outline-offset:4px}
 .web-to-win-skip{position:absolute;top:-60px;left:16px;z-index:1500;padding:10px 16px;border-radius:6px;background:#111a2c;color:#fff;text-decoration:none;font-size:12px}
 .web-to-win-skip:focus{top:12px}
 @media(max-width:640px){.web-to-win-app-spacer{min-height:220px}}
