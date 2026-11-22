@@ -1441,3 +1441,24 @@ body.homepage .testimonial-card-featured .testimonial-tag{color:#aab9e5}
   body.homepage .testimonial-card{transition:none}
   body.homepage .testimonial-card:hover{transform:none}
 }
+
+
+/* Single-card testimonial carousel presentation */
+body.homepage .testimonials-grid{grid-template-columns:minmax(0,1fr);max-width:760px;margin-inline:auto}
+body.homepage .testimonials-grid .testimonial-card{display:none;min-height:280px}
+body.homepage .testimonials-grid .testimonial-card.is-testimonial-active{display:flex;animation:testimonial-card-enter .55s cubic-bezier(.2,.75,.25,1) both}
+@keyframes testimonial-card-enter{
+  from{opacity:0;transform:translateX(24px) scale(.985)}
+  to{opacity:1;transform:translateX(0) scale(1)}
+}
+@media(max-width:900px){
+  body.homepage .testimonials-grid{grid-template-columns:minmax(0,1fr)}
+  body.homepage .testimonials-grid .testimonial-card:last-child{grid-column:auto;min-height:280px}
+}
+@media(max-width:560px){
+  body.homepage .testimonials-grid .testimonial-card,
+  body.homepage .testimonials-grid .testimonial-card:last-child{min-height:260px}
+}
+@media(prefers-reduced-motion:reduce){
+  body.homepage .testimonials-grid .testimonial-card.is-testimonial-active{animation:none}
+}
