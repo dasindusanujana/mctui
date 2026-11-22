@@ -119,7 +119,7 @@ img{max-width:100%;display:block}
 :focus-visible{outline:3px solid #7894ff;outline-offset:3px}
 
 /* MCT homepage hero background image */
-.hero-section{position:relative;isolation:isolate;overflow:hidden;min-height:620px;display:flex;align-items:center;background:#030b1c url("/assets/images/Neon%20Blue%20Cyber%20Grid%20Horizon.webp") center 58%/cover no-repeat}
+.hero-section{position:relative;isolation:isolate;overflow:hidden;min-height:620px;display:flex;align-items:center;background:#030b1c url("/assets/images/hero.png") center 58%/cover no-repeat}
 .hero-section::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(2,8,22,.91) 0%,rgba(2,9,26,.76) 48%,rgba(2,9,26,.25) 100%),linear-gradient(0deg,rgba(2,8,22,.28),rgba(2,8,22,.12))}
 .hero-section .hero-grid{position:relative;z-index:1;width:min(100% - 48px,var(--container));grid-template-columns:minmax(0,760px);padding-top:30px;padding-bottom:30px}
 .hero-section .eyebrow{color:#65dfff}
@@ -319,7 +319,7 @@ body.homepage .hero-section{
   overflow:hidden;
   isolation:isolate;
   background-color:#030b1c;
-  background-image:url("/assets/images/Neon%20Blue%20Cyber%20Grid%20Horizon.webp");
+  background-image:url("/assets/images/hero.png");
   background-position:center 58%;
   background-size:cover;
   background-repeat:no-repeat;
@@ -606,7 +606,7 @@ body.homepage .hero-section{
   background-image:
     linear-gradient(90deg,rgba(3,9,25,.96) 0%,rgba(3,9,25,.88) 36%,rgba(3,9,25,.52) 61%,rgba(3,9,25,.18) 100%),
     linear-gradient(0deg,rgba(3,9,25,.38),transparent 48%),
-    url("/assets/images/Neon%20Blue%20Cyber%20Grid%20Horizon.webp");
+    url("/assets/images/hero.png");
   background-position:center,center,center right;
   background-size:cover;
   background-repeat:no-repeat;
@@ -690,7 +690,7 @@ body.homepage .closing-section{
     background-image:
       linear-gradient(90deg,rgba(3,9,25,.93),rgba(3,9,25,.74)),
       linear-gradient(0deg,rgba(3,9,25,.34),transparent 55%),
-      url("/assets/images/Neon%20Blue%20Cyber%20Grid%20Horizon.webp");
+      url("/assets/images/hero.png");
     background-position:center,center,58% center;
   }
   body.homepage .hero-section .hero-grid{width:calc(100% - 36px)}
