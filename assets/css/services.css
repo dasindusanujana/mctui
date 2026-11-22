@@ -73,7 +73,7 @@
 .services-hero .services-hero-meta{animation:servicesHeroRise .8s .24s ease both}
 .services-motion-ready .services-reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1);transition-delay:var(--reveal-delay,0ms)}
 .services-motion-ready .services-reveal.is-visible{opacity:1;transform:translateY(0)}
-.service-card{will-change:transform}
+/* Keep service cards composited only while their hover transition is active. */
 .service-card .service-symbol{transition:transform .3s ease,color .3s ease}
 .service-card:hover .service-symbol{transform:translateY(-4px) rotate(7deg);color:var(--services-blue)}
 .services-steps li{transition:background .25s ease}
