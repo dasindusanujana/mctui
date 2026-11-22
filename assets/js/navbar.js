@@ -1,25 +1,6 @@
 "use strict";
 
-/* Reveal the page after all load-event resources are ready; keep a short minimum display. */
-(() => {
-  const startedAt = Date.now();
-  let revealed = false;
-  const revealPage = () => {
-    if (revealed) return;
-    revealed = true;
-    const remaining = Math.max(0, 550 - (Date.now() - startedAt));
-    window.setTimeout(() => {
-      document.documentElement.classList.add("mct-page-loaded");
-    }, remaining);
-  };
-  if (document.readyState === "complete") {
-    revealPage();
-  } else {
-    window.addEventListener("load", revealPage, { once: true });
-    // Safety fallback for a resource that never finishes loading.
-    window.setTimeout(revealPage, 20000);
-  }
-})();
+
 
 (async function loadSharedNavbar() {
   const mount = document.querySelector("[data-site-navbar]");
