@@ -42,6 +42,13 @@
           <h2>Technology that moves <em>your ideas forward.</em></h2>
           <p>Explore the services MCT offers to help individuals, businesses and organisations build and improve their digital presence.</p>
         </div>
+        <div class="services-filter-bar" role="group" aria-label="Filter services">
+          <button type="button" class="services-filter is-active" data-service-filter="all" aria-pressed="true">All services</button>
+          <button type="button" class="services-filter" data-service-filter="web" aria-pressed="false">Web</button>
+          <button type="button" class="services-filter" data-service-filter="software" aria-pressed="false">Software</button>
+          <button type="button" class="services-filter" data-service-filter="design" aria-pressed="false">Design</button>
+          <button type="button" class="services-filter" data-service-filter="support" aria-pressed="false">Support</button>
+        </div>
         <div class="services-grid">
           <article class="service-card"><span class="service-number">01</span><span class="service-symbol" aria-hidden="true"><i data-lucide="code-2"></i></span><h3>Web Development</h3><p>Modern, responsive and professional websites designed to establish your online presence and support your business goals.</p><span class="service-tag">WEBSITES</span></article>
           <article class="service-card"><span class="service-number">02</span><span class="service-symbol" aria-hidden="true"><i data-lucide="app-window"></i></span><h3>Web Application Development</h3><p>Custom web-based applications built to simplify workflows, improve productivity and address specific business needs.</p><span class="service-tag">WEB APPLICATIONS</span></article>
@@ -136,6 +143,24 @@
         revealItems.forEach(item => item.classList.add('is-visible'));
         document.body.classList.remove('services-motion-ready');
       }
+    })();
+  </script>
+  <script>
+    (() => {
+      const filters=[...document.querySelectorAll("[data-service-filter]")];
+      const cards=[...document.querySelectorAll(".services-grid .service-card")];
+      if(!filters.length||!cards.length)return;
+      const categories=["web","software","software","design","support","support"];
+      cards.forEach((card,index)=>card.dataset.serviceCategory=categories[index]||"other");
+      filters.forEach(button=>button.addEventListener("click",()=>{
+        const selected=button.dataset.serviceFilter;
+        filters.forEach(item=>{const active=item===button;item.classList.toggle("is-active",active);item.setAttribute("aria-pressed",String(active))});
+        cards.forEach((card,index)=>{
+          const visible=selected==="all"||card.dataset.serviceCategory===selected;
+          card.hidden=!visible;
+          if(visible){card.style.setProperty("--card-stagger",(index%3)*55+"ms");card.classList.remove("service-filter-in");void card.offsetWidth;card.classList.add("service-filter-in")}
+        });
+      }));
     })();
   </script>
 </body>
