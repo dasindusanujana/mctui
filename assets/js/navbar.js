@@ -156,3 +156,30 @@
     console.error("MCT navigation:", error);
   }
 })();
+
+/* MCT shared Lucide icon system — supports static and dynamically-rendered cards. */
+(() => {
+  const source = "https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js";
+  const render = () => {
+    if (window.lucide && typeof window.lucide.createIcons === "function") {
+      window.lucide.createIcons({ attrs: { "stroke-width": 1.8 } });
+    }
+  };
+  const existing = document.querySelector('script[data-mct-lucide]');
+  if (existing) {
+    if (window.lucide) render();
+    else existing.addEventListener("load", render, { once: true });
+    return;
+  }
+  const script = document.createElement("script");
+  script.src = source;
+  script.async = true;
+  script.dataset.mctLucide = "true";
+  script.onload = render;
+  script.onerror = () => console.warn("MCT icons could not be loaded.");
+  document.head.appendChild(script);
+  if ("MutationObserver" in window) {
+    const observer = new MutationObserver(() => render());
+    observer.observe(document.documentElement, { childList: true, subtree: true });
+  }
+})();
