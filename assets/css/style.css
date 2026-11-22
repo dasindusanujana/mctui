@@ -1619,3 +1619,16 @@ body.homepage .faq-answer .text-link{display:inline-flex;margin-top:8px;color:#2
   body.homepage .faq-answer{transition:none!important}
   body.homepage .faq-list .faq-item:hover{transform:none}
 }
+
+
+/* FAQ fix: prevent the legacy global summary-span rotation from tilting question text */
+body.homepage .faq-list .faq-item summary .faq-question > span:not(.faq-number){
+  display:block;
+  flex:1 1 auto;
+  min-width:0;
+  color:inherit;
+  font-size:inherit;
+  line-height:inherit;
+  transform:none!important;
+  transition:none;
+}
