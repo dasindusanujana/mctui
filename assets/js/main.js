@@ -348,3 +348,19 @@ if (yearElement) yearElement.textContent = String(new Date().getFullYear());
     setActive(0);
   }
 })();
+
+
+/* Homepage FAQ accordion — keep one answer open at a time */
+(() => {
+  const accordion = document.querySelector("body.homepage [data-faq-accordion]");
+  if (!accordion) return;
+  const items = [...accordion.querySelectorAll("[data-faq-item]")];
+  items.forEach((item) => {
+    item.addEventListener("toggle", () => {
+      if (!item.open) return;
+      items.forEach((other) => {
+        if (other !== item && other.open) other.open = false;
+      });
+    });
+  });
+})();
