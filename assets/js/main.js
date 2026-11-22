@@ -263,7 +263,7 @@ if (yearElement) yearElement.textContent = String(new Date().getFullYear());
     }, { passive: true });
 
     card.addEventListener("pointermove", (event) => {
-      bounds = card.getBoundingClientRect();
+      // Use the bounds captured on pointerenter; avoid forcing layout on every move.
       const x = (event.clientX - bounds.left) / bounds.width;
       const y = (event.clientY - bounds.top) / bounds.height;
       const tiltX = (x - 0.5) * maxTilt * 2;
