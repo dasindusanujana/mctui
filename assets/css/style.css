@@ -1364,3 +1364,15 @@ body.homepage .tech-stack-footnote{
   body.homepage .tech-stack-card::before,
   body.homepage .tech-stack-card::after{transition:none!important}
 }
+
+/* Additional programming-language accents */
+body.homepage .tech-python{--tech-accent:#3572a5;--tech-glow:rgba(53,114,165,.18)}
+body.homepage .tech-typescript{--tech-accent:#3178c6;--tech-glow:rgba(49,120,198,.18)}
+body.homepage .tech-java{--tech-accent:#df5b32;--tech-glow:rgba(223,91,50,.17)}
+body.homepage .tech-csharp{--tech-accent:#7b3fb5;--tech-glow:rgba(123,63,181,.18)}
+body.homepage .tech-cpp{--tech-accent:#1769aa;--tech-glow:rgba(23,105,170,.18)}
+body.homepage .tech-sql{--tech-accent:#2875a8;--tech-glow:rgba(40,117,168,.18)}
+body.homepage .tech-ruby{--tech-accent:#c83232;--tech-glow:rgba(200,50,50,.17)}
+body.homepage .tech-go{--tech-accent:#00a6c8;--tech-glow:rgba(0,166,200,.18)}
+body.homepage .tech-kotlin{--tech-accent:#7653d6;--tech-glow:rgba(118,83,214,.18)}
+body.homepage .tech-swift{--tech-accent:#e96b36;--tech-glow:rgba(233,107,54,.18)}
