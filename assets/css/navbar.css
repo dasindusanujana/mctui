@@ -253,8 +253,8 @@ body::after{
   aspect-ratio:1;
   pointer-events:none;
   border-radius:62% 38% 58% 42% / 42% 56% 44% 58%;
-  filter:blur(72px);
-  will-change:transform,border-radius;
+  filter:blur(52px);
+  will-change:transform;
   animation:mct-site-blob-morph 30s ease-in-out infinite alternate;
 }
 body::before{
@@ -279,7 +279,7 @@ body::after{
   100%{border-radius:55% 45% 64% 36% / 39% 61% 42% 58%;transform:translate3d(-18px,18px,0) rotate(-8deg) scale(.97)}
 }
 @media(max-width:760px){
-  body::before,body::after{filter:blur(54px);width:clamp(250px,75vw,420px)}
+  body::before,body::after{filter:blur(40px);width:clamp(250px,75vw,420px)}
   body::before{right:-30vw;top:-8vh;opacity:.30}
   body::after{left:-34vw;bottom:-12vh;opacity:.27}
 }
