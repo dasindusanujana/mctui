@@ -179,7 +179,22 @@
   script.onerror = () => console.warn("MCT icons could not be loaded.");
   document.head.appendChild(script);
   if ("MutationObserver" in window) {
-    const observer = new MutationObserver(() => render());
-    observer.observe(document.documentElement, { childList: true, subtree: true });
+    let renderScheduled = false;
+    const hasLucideIcon = (node) => {
+      if (!node || node.nodeType !== 1) return false;
+      return node.matches("[data-lucide]") || Boolean(node.querySelector("[data-lucide]"));
+    };
+    const observer = new MutationObserver((mutations) => {
+      const addedIcons = mutations.some((mutation) =>
+        Array.from(mutation.addedNodes).some(hasLucideIcon)
+      );
+      if (!addedIcons || renderScheduled) return;
+      renderScheduled = true;
+      window.requestAnimationFrame(() => {
+        renderScheduled = false;
+        render();
+      });
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
   }
 })();
