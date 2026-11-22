@@ -157,7 +157,6 @@ img{max-width:100%;display:block}
 
 
 /* MCT premium interaction polish — preserves existing layout and colours */
-.service-card,.value-card,.portfolio-empty,.faq-list details,.process-list li{will-change:transform}
 .service-card .service-icon{transition:transform .3s cubic-bezier(.2,.7,.2,1),background-color .3s ease,color .3s ease}
 .service-card:hover .service-icon{transform:translateY(-3px) rotate(5deg);background:#dce5ff}
 .service-card .card-link b,.process-arrow{display:inline-block;transition:transform .25s ease}
@@ -749,8 +748,6 @@ body.homepage.gsap-scroll-ready .reveal-item{
   background:linear-gradient(90deg,#2877f5 0%,#58c8ff 55%,#8eabff 100%);
   box-shadow:0 0 12px rgba(54,132,255,.42);
 }
-body.homepage .about-photo-band>img,
-body.homepage .deliverable-art-photo{will-change:transform}
 body.homepage .process-list{position:relative}
 body.homepage .process-scroll-line{
   position:absolute;top:0;bottom:0;left:19px;width:2px;z-index:0;
