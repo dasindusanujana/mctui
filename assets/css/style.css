@@ -1376,3 +1376,22 @@ body.homepage .tech-ruby{--tech-accent:#c83232;--tech-glow:rgba(200,50,50,.17)}
 body.homepage .tech-go{--tech-accent:#00a6c8;--tech-glow:rgba(0,166,200,.18)}
 body.homepage .tech-kotlin{--tech-accent:#7653d6;--tech-glow:rgba(118,83,214,.18)}
 body.homepage .tech-swift{--tech-accent:#e96b36;--tech-glow:rgba(233,107,54,.18)}
+
+
+/* Official technology brand marks from Simple Icons */
+body.homepage .tech-stack-icon .tech-logo{
+  display:block;
+  width:34px;
+  height:34px;
+  object-fit:contain;
+  flex:0 0 auto;
+  transition:transform .4s cubic-bezier(.2,.8,.2,1),filter .35s ease;
+}
+body.homepage .tech-stack-card:hover .tech-stack-icon .tech-logo{
+  transform:scale(1.16) rotate(-5deg);
+  filter:drop-shadow(0 5px 8px var(--tech-glow));
+}
+body.homepage .tech-php .tech-stack-icon .tech-logo{width:42px}
+body.homepage .tech-cloudflare .tech-stack-icon .tech-logo{width:39px}
+body.homepage .tech-github .tech-stack-icon .tech-logo{width:36px}
+body.homepage .tech-stack-card .tech-stack-icon .tech-logo{max-width:100%;max-height:100%}
