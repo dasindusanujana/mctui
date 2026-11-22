@@ -939,12 +939,17 @@ body.homepage .hero-section{isolation:isolate}
 body.homepage .hero-section::before{z-index:0!important}
 body.homepage .hero-morph-blobs{z-index:1!important}
 body.homepage .hero-morph-blob{
-  opacity:.48;
+  opacity:.30;
   filter:blur(46px);
+  mix-blend-mode:normal;
 }
-body.homepage .hero-morph-blob-blue{opacity:.52}
-body.homepage .hero-morph-blob-violet{opacity:.46}
-body.homepage .hero-morph-blob-cyan{opacity:.42}
+body.homepage .hero-morph-blob-blue{opacity:.34}
+body.homepage .hero-morph-blob-violet{opacity:.28}
+body.homepage .hero-morph-blob-cyan{
+  opacity:.12;
+  right:-12%;
+  bottom:-52%;
+}
 body.homepage .hero-section .hero-grid{z-index:2!important}
 @media(max-width:760px){
   body.homepage .hero-morph-blob{filter:blur(38px)}
