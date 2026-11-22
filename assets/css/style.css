@@ -749,8 +749,9 @@ body.homepage.gsap-scroll-ready .reveal-item{
   background:linear-gradient(90deg,#2877f5 0%,#58c8ff 55%,#8eabff 100%);
   box-shadow:0 0 12px rgba(54,132,255,.42);
 }
+/* Avoid reserving GPU layers for static images. */
 body.homepage .about-photo-band>img,
-body.homepage .deliverable-art-photo{will-change:transform}
+body.homepage .deliverable-art-photo{will-change:auto}
 body.homepage .process-list{position:relative}
 body.homepage .process-scroll-line{
   position:absolute;top:0;bottom:0;left:19px;width:2px;z-index:0;
@@ -1054,6 +1055,10 @@ body.homepage .mct-update-notice-close:hover{
       transform .42s cubic-bezier(.2,.7,.2,1),
       border-color .35s ease,
       box-shadow .35s ease;
+    will-change:auto;
+  }
+  body.homepage .services-section .services-grid>.service-card:hover,
+  body.homepage .services-section .services-grid>.service-card.is-tilting{
     will-change:transform;
   }
   body.homepage .services-section .services-grid>.service-card::after{
