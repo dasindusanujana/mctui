@@ -1145,3 +1145,20 @@ body.homepage .home-track-card .home-track-button{
   body.homepage .home-track-card .home-track-copy{order:1}
   body.homepage .home-track-card .home-track-button{order:2}
 }
+
+
+/* Homepage service card icons: align to the upper-right corner */
+body.homepage .services-section .service-card>.service-icon{
+  position:absolute;
+  top:60px;
+  right:26px;
+  left:auto;
+  z-index:2;
+  flex:0 0 auto;
+}
+@media(max-width:600px){
+  body.homepage .services-section .service-card>.service-icon{
+    top:54px;
+    right:20px;
+  }
+}
