@@ -53,12 +53,8 @@ if (yearElement) yearElement.textContent = String(new Date().getFullYear());
     items.forEach((item) => observer.observe(item));
     body.classList.add("scroll-reveal-ready");
 
-    // If an observer callback is missed or interrupted, never leave page content hidden.
-    window.setTimeout(() => {
-      items.forEach((item) => reveal(item));
-      observer.disconnect();
-      body.classList.remove("scroll-reveal-ready");
-    }, 6000);
+    // Keep unreached sections hidden until the visitor scrolls them into view.
+    // Each item is revealed by IntersectionObserver when it enters the viewport.
   } catch (error) {
     items.forEach((item) => reveal(item));
     body.classList.remove("scroll-reveal-ready");
