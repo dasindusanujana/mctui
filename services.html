@@ -150,7 +150,7 @@
       const filters=[...document.querySelectorAll("[data-service-filter]")];
       const cards=[...document.querySelectorAll(".services-grid .service-card")];
       if(!filters.length||!cards.length)return;
-      const categories=["web","software","software","design","support","support"];
+      const categories=["web","web","software","design","support","support"];
       cards.forEach((card,index)=>card.dataset.serviceCategory=categories[index]||"other");
       filters.forEach(button=>button.addEventListener("click",()=>{
         const selected=button.dataset.serviceFilter;
