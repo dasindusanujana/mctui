@@ -7,5 +7,5 @@
   </defs>
   <circle cx="32" cy="32" r="30" fill="#0b1d43"/>
   <circle cx="32" cy="32" r="28.5" fill="none" stroke="url(#edge)" stroke-width="2"/>
-  <path d="M13 19h7v26h-7zm10 0h6l7 12 7-12h6v26h-7V31l-6 10-6-10v14h-7z" fill="#fff"/>
+  <text x="32" y="40" fill="#fff" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="-1.1" text-anchor="middle">MCT</text>
 </svg>
