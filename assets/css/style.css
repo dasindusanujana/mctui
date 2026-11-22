@@ -1632,3 +1632,25 @@ body.homepage .faq-list .faq-item summary .faq-question > span:not(.faq-number){
   transform:none!important;
   transition:none;
 }
+
+
+/* Definitive FAQ fix: legacy open-state rule rotated every summary span, including the whole question row */
+body.homepage .faq-list .faq-item[open] summary .faq-question,
+body.homepage .faq-list .faq-item[open] summary .faq-question > span:not(.faq-number){
+  transform:none!important;
+}
+body.homepage .faq-list .faq-item summary .faq-question{
+  display:flex;
+  align-items:center;
+  flex:1 1 auto;
+  min-width:0;
+  transform:none!important;
+}
+body.homepage .faq-list .faq-item summary .faq-question > span:not(.faq-number){
+  display:block;
+  flex:1 1 auto;
+  min-width:0;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  transform:none!important;
+}
