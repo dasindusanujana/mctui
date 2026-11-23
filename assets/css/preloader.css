@@ -1,0 +1,20 @@
+/* MCT Corporation full-page loading screen */
+.mct-page-preloader{
+  position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;
+  padding:24px;background:#f7f8fa;color:#171b26;
+  opacity:1;visibility:visible;transition:opacity .42s ease,visibility .42s ease;
+}
+.mct-page-preloader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.mct-preloader-content{width:min(300px,82vw);display:flex;flex-direction:column;align-items:center;gap:19px;text-align:center}
+.mct-preloader-logo{display:block;width:min(235px,76vw);max-height:76px;height:auto;object-fit:contain;object-position:center}
+.mct-preloader-spinner{width:43px;height:43px;border:3px solid #dce4f5;border-top-color:#3159d9;border-right-color:#ff6b38;border-radius:50%;animation:mct-preloader-spin .8s linear infinite}
+.mct-preloader-message{margin:0;color:#596477;font-family:"HONOR Sans",Arial,sans-serif;font-size:13px;letter-spacing:.025em}
+.mct-preloader-track{display:block;width:150px;height:3px;overflow:hidden;border-radius:99px;background:#e2e7f0}
+.mct-preloader-track>span{display:block;width:42%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#3159d9,#7894ff,#ff6b38);animation:mct-preloader-progress 1.25s ease-in-out infinite}
+@keyframes mct-preloader-spin{to{transform:rotate(360deg)}}
+@keyframes mct-preloader-progress{0%{transform:translateX(-115%)}100%{transform:translateX(360%)}}
+@media(prefers-reduced-motion:reduce){
+ .mct-page-preloader,.mct-preloader-spinner,.mct-preloader-track>span{transition:none;animation:none!important}
+ .mct-preloader-spinner{border-top-color:#3159d9}
+ .mct-preloader-track>span{width:100%;transform:none}
+}
