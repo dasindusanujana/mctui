@@ -18,8 +18,40 @@
   overlay.setAttribute("aria-label", "Loading MCT Corporation website");
   overlay.innerHTML = `
     <div class="mct-preloader-content">
-      <img class="mct-preloader-logo" src="/assets/icons/navlog.png" alt="MCT Corporation" fetchpriority="high">
-      <span class="mct-preloader-spinner" aria-hidden="true"></span>
+      <div class="mct-particle-stage" aria-hidden="true">
+        <div class="mct-particle-field"><span class="mct-particle is-orange" style="--dx:42px;--dy:0px;--delay:0.00s"></span>
+      <span class="mct-particle is-blue" style="--dx:-44px;--dy:23px;--delay:-0.13s"></span>
+      <span class="mct-particle is-blue" style="--dx:7px;--dy:-44px;--delay:-0.26s"></span>
+      <span class="mct-particle is-blue" style="--dx:57px;--dy:43px;--delay:-0.39s"></span>
+      <span class="mct-particle is-orange" style="--dx:-108px;--dy:-11px;--delay:-0.52s"></span>
+      <span class="mct-particle is-blue" style="--dx:107px;--dy:-40px;--delay:-0.65s"></span>
+      <span class="mct-particle is-blue" style="--dx:-11px;--dy:24px;--delay:-0.78s"></span>
+      <span class="mct-particle is-blue" style="--dx:-27px;--dy:-30px;--delay:-0.91s"></span>
+      <span class="mct-particle is-orange" style="--dx:71px;--dy:15px;--delay:-1.04s"></span>
+      <span class="mct-particle is-blue" style="--dx:-86px;--dy:21px;--delay:-1.17s"></span>
+      <span class="mct-particle is-blue" style="--dx:47px;--dy:-58px;--delay:0.00s"></span>
+      <span class="mct-particle is-blue" style="--dx:38px;--dy:70px;--delay:-0.13s"></span>
+      <span class="mct-particle is-orange" style="--dx:-36px;--dy:-12px;--delay:-0.26s"></span>
+      <span class="mct-particle is-blue" style="--dx:58px;--dy:-7px;--delay:-0.39s"></span>
+      <span class="mct-particle is-blue" style="--dx:-44px;--dy:36px;--delay:-0.52s"></span>
+      <span class="mct-particle is-blue" style="--dx:-12px;--dy:-53px;--delay:-0.65s"></span>
+      <span class="mct-particle is-orange" style="--dx:84px;--dy:41px;--delay:-0.78s"></span>
+      <span class="mct-particle is-blue" style="--dx:-127px;--dy:3px;--delay:-0.91s"></span>
+      <span class="mct-particle is-blue" style="--dx:30px;--dy:-17px;--delay:-1.04s"></span>
+      <span class="mct-particle is-blue" style="--dx:-3px;--dy:34px;--delay:-1.17s"></span>
+      <span class="mct-particle is-orange" style="--dx:-49px;--dy:-34px;--delay:0.00s"></span>
+      <span class="mct-particle is-blue" style="--dx:92px;--dy:7px;--delay:-0.13s"></span>
+      <span class="mct-particle is-blue" style="--dx:-90px;--dy:36px;--delay:-0.26s"></span>
+      <span class="mct-particle is-blue" style="--dx:28px;--dy:-72px;--delay:-0.39s"></span>
+      <span class="mct-particle is-orange" style="--dx:21px;--dy:21px;--delay:-0.52s"></span>
+      <span class="mct-particle is-blue" style="--dx:-56px;--dy:-10px;--delay:-0.65s"></span>
+      <span class="mct-particle is-blue" style="--dx:69px;--dy:-18px;--delay:-0.78s"></span>
+      <span class="mct-particle is-blue" style="--dx:-36px;--dy:50px;--delay:-0.91s"></span>
+      <span class="mct-particle is-orange" style="--dx:-37px;--dy:-60px;--delay:-1.04s"></span>
+      <span class="mct-particle is-blue" style="--dx:112px;--dy:34px;--delay:-1.17s"></span></div>
+        <span class="mct-particle-halo"></span>
+        <img class="mct-preloader-logo" src="/assets/icons/navlog.png" alt="MCT Corporation" fetchpriority="high">
+      </div>
       <p class="mct-preloader-message">Loading your experience...</p>
       <span class="mct-preloader-track" aria-hidden="true"><span></span></span>
     </div>
