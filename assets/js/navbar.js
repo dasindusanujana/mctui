@@ -2,7 +2,9 @@
 
 /* MCT full-page preloader — shared across pages using the site navbar. */
 (() => {
-  if (document.getElementById("mct-page-preloader")) return;
+  const currentPath = window.location.pathname.replace(/\\/+$/, "") || "/";
+  const isHomePage = currentPath === "/" || currentPath === "/index.html";
+  if (!isHomePage || document.getElementById("mct-page-preloader")) return;
 
   const stylesheet = document.createElement("link");
   stylesheet.rel = "stylesheet";
