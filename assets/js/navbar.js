@@ -34,6 +34,7 @@
   const ctx = canvas && canvas.getContext("2d");
   const logoSource = new Image();
   let formationCompleteAt = 0;
+  let formationPending = true;
   let animationFrame = 0;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const drawStaticLogo = (points) => {
@@ -45,6 +46,7 @@
   const startParticleFormation = () => {
     if (!ctx || !logoSource.naturalWidth || stage.dataset.started === "true") return;
     stage.dataset.started = "true";
+    formationPending = false;
     try {
       const sample = document.createElement("canvas");
       sample.width = 520; sample.height = 130;
@@ -114,7 +116,7 @@
   logoSource.src="/assets/icons/navlog.png";
   if (logoSource.complete && logoSource.naturalWidth) startParticleFormation();
   else logoSource.addEventListener("load",startParticleFormation,{once:true});
-  logoSource.addEventListener("error",()=>{ if(stage) stage.classList.add("is-formed"); },{once:true});
+  logoSource.addEventListener("error",()=>{ formationPending = false; formationCompleteAt = Date.now(); if(stage) stage.classList.add("is-formed"); },{once:true});
   const preloaderStartedAt = Date.now();
   const minimumDisplayMs = 2500;
 
@@ -126,7 +128,12 @@
   };
 
   const dismissAfterMinimumTime = () => {
-    const remaining = Math.max(0, minimumDisplayMs - (Date.now() - preloaderStartedAt));
+    if (formationPending) {
+      logoSource.addEventListener("load", dismissAfterMinimumTime, { once: true });
+      logoSource.addEventListener("error", dismissAfterMinimumTime, { once: true });
+      return;
+    }
+    const remaining = Math.max(0, minimumDisplayMs - (Date.now() - preloaderStartedAt), formationCompleteAt - Date.now());
     window.setTimeout(dismiss, remaining);
   };
 
