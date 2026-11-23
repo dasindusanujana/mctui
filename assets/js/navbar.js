@@ -27,7 +27,7 @@
   document.body.appendChild(overlay);
 
   const preloaderStartedAt = Date.now();
-  const minimumDisplayMs = 4000;
+  const minimumDisplayMs = 2500;
 
   const dismiss = () => {
     if (overlay.dataset.dismissed === "true") return;
