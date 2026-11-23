@@ -1,6 +1,6 @@
 "use strict";
 
-/* MCT Corporation — cinematic 5-second logo particle formation (homepage only). */
+/* MCT Corporation — cinematic logo particle formation (homepage only). */
 (() => {
   const path = window.location.pathname.replace(/\/+$/, "") || "/";
   if (path !== "/" && path !== "/index.html") return;
@@ -21,7 +21,10 @@
         <span class="mct-preloader-ring mct-preloader-ring-one"></span>
         <span class="mct-preloader-ring mct-preloader-ring-two"></span>
       </div>
-      <p class="mct-preloader-message">MICRO CENTRAL TECHNOLOGY</p>
+      <div class="mct-preloader-brand" aria-label="MCT Corporation">
+        <span class="mct-preloader-brand-name">MCT CORPORATION</span>
+        <span class="mct-preloader-brand-subtitle">MICRO CENTRAL TECHNOLOGY</span>
+      </div>
       <span class="mct-preloader-track" aria-hidden="true"><span></span></span>
     </div>`;
   document.body.appendChild(overlay);
@@ -34,7 +37,7 @@
   const canvas = overlay.querySelector(".mct-logo-canvas");
   const ctx = canvas && canvas.getContext("2d", { alpha: true });
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const duration = 5000;
+  const duration = 7800;
   const startedAt = performance.now();
   let animationStartedAt = 0;
   let animationCompletedAt = 0;
@@ -231,7 +234,7 @@
     : new Promise(resolve => window.addEventListener("load", resolve, { once: true }));
 
   Promise.all([pageReady, animationDone]).then(() => {
-    const minimumEnd = Math.max(startedAt + duration, animationCompletedAt);
+    const minimumEnd = Math.max(animationCompletedAt + 1900, startedAt + duration + 1900);
     window.setTimeout(() => {
       overlay.classList.add("is-hidden");
       window.setTimeout(() => overlay.remove(), 550);
