@@ -19,9 +19,8 @@
   overlay.innerHTML = `
     <div class="mct-preloader-content">
       <div class="mct-particle-stage" aria-hidden="true">
-        <div class="mct-particle-field"></div>
+        <canvas class="mct-logo-canvas" width="720" height="180"></canvas>
         <span class="mct-particle-halo"></span>
-        <img class="mct-preloader-logo" src="/assets/icons/navlog.png" alt="" fetchpriority="high">
       </div>
       <p class="mct-preloader-message">Loading your experience...</p>
       <span class="mct-preloader-track" aria-hidden="true"><span></span></span>
@@ -29,59 +28,93 @@
   `;
   document.body.appendChild(overlay);
 
-  // Sample the real logo image and animate particles into its pixel silhouette.
+  // Draw the MCT mark as individual particles; never reveal the source image.
   const stage = overlay.querySelector(".mct-particle-stage");
-  const particleField = overlay.querySelector(".mct-particle-field");
-  const logo = overlay.querySelector(".mct-preloader-logo");
-  const formLogoFromParticles = () => {
-    if (!stage || !particleField || !logo || particleField.dataset.built === "true") return;
-    particleField.dataset.built = "true";
-    try {
-      const width = 220, height = 100;
-      const canvas = document.createElement("canvas");
-      canvas.width = width; canvas.height = height;
-      const context = canvas.getContext("2d", { willReadFrequently: true });
-      const scale = Math.min(width / logo.naturalWidth, height / logo.naturalHeight);
-      const drawWidth = logo.naturalWidth * scale, drawHeight = logo.naturalHeight * scale;
-      const offsetX = (width - drawWidth) / 2, offsetY = (height - drawHeight) / 2;
-      context.drawImage(logo, offsetX, offsetY, drawWidth, drawHeight);
-      const pixels = context.getImageData(0, 0, width, height).data;
-      const corners = [[0,0],[width-1,0],[0,height-1],[width-1,height-1]];
-      const background = [0,0,0];
-      corners.forEach(([x,y]) => { const i=(y*width+x)*4; background[0]+=pixels[i]; background[1]+=pixels[i+1]; background[2]+=pixels[i+2]; });
-      background.forEach((value,index) => background[index] = value / corners.length);
-      const candidates = [];
-      for (let y=0; y<height; y+=2) for (let x=0; x<width; x+=2) {
-        const i=(y*width+x)*4, alpha=pixels[i+3]/255;
-        if (alpha < 0.35) continue;
-        const red=pixels[i], green=pixels[i+1], blue=pixels[i+2];
-        if (Math.hypot(red-background[0],green-background[1],blue-background[2]) < 48) continue;
-        candidates.push({x,y,color:"rgb("+red+","+green+","+blue+")"});
-      }
-      const stride=Math.max(1,Math.ceil(candidates.length/520));
-      const selected=candidates.filter((_,index)=>index%stride===0).slice(0,520);
-      if (!selected.length) throw new Error("No visible logo pixels found.");
-      selected.forEach((pixel,index) => {
-        const particle=document.createElement("span");
-        const angle=Math.random()*Math.PI*2, distance=100+Math.random()*145;
-        particle.className="mct-logo-particle";
-        particle.style.setProperty("--tx",(pixel.x-width/2)+"px");
-        particle.style.setProperty("--ty",(pixel.y-height/2)+"px");
-        particle.style.setProperty("--sx",(Math.cos(angle)*distance)+"px");
-        particle.style.setProperty("--sy",(Math.sin(angle)*distance)+"px");
-        particle.style.setProperty("--particle-color",pixel.color);
-        particle.style.setProperty("--particle-delay",((index%34)*0.012)+"s");
-        particleField.appendChild(particle);
-      });
-      stage.classList.add("is-forming");
-      window.setTimeout(() => stage.classList.add("is-formed"), 2050);
-    } catch (error) { console.warn("MCT particle logo formation:",error); stage.classList.add("is-formed"); }
+  const canvas = overlay.querySelector(".mct-logo-canvas");
+  const ctx = canvas && canvas.getContext("2d");
+  const logoSource = new Image();
+  let formationCompleteAt = 0;
+  let animationFrame = 0;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const drawStaticLogo = (points) => {
+    if (!ctx) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    points.forEach((point) => { ctx.fillStyle = point.color; ctx.globalAlpha = 0.96; ctx.beginPath(); ctx.arc(point.x, point.y, point.size, 0, Math.PI * 2); ctx.fill(); });
+    ctx.globalAlpha = 1;
   };
-  if (logo.complete && logo.naturalWidth) formLogoFromParticles();
-  else logo.addEventListener("load",formLogoFromParticles,{once:true});
-  logo.addEventListener("error",() => stage.classList.add("is-formed"),{once:true});
-
-
+  const startParticleFormation = () => {
+    if (!ctx || !logoSource.naturalWidth || stage.dataset.started === "true") return;
+    stage.dataset.started = "true";
+    try {
+      const sample = document.createElement("canvas");
+      sample.width = 520; sample.height = 130;
+      const sampleCtx = sample.getContext("2d", { willReadFrequently: true });
+      const ratio = Math.min(sample.width / logoSource.naturalWidth, sample.height / logoSource.naturalHeight);
+      const drawW = logoSource.naturalWidth * ratio, drawH = logoSource.naturalHeight * ratio;
+      sampleCtx.fillStyle = "#fff"; sampleCtx.fillRect(0, 0, sample.width, sample.height);
+      sampleCtx.drawImage(logoSource, (sample.width-drawW)/2, (sample.height-drawH)/2, drawW, drawH);
+      const pixels = sampleCtx.getImageData(0, 0, sample.width, sample.height).data;
+      const candidates = [];
+      for (let y=1; y<sample.height; y+=2) {
+        for (let x=1; x<sample.width; x+=2) {
+          const i=(y*sample.width+x)*4;
+          const luminance=0.2126*pixels[i]+0.7152*pixels[i+1]+0.0722*pixels[i+2];
+          if (luminance > 172) continue;
+          const blueTone = x < sample.width*0.72;
+          const color = blueTone
+            ? (Math.random() > 0.28 ? "#65a7ff" : "#c5e2ff")
+            : (Math.random() > 0.35 ? "#ff8759" : "#ffc09b");
+          candidates.push({x:(x-sample.width/2)*(canvas.width/sample.width),y:(y-sample.height/2)*(canvas.height/sample.height),color});
+        }
+      }
+      const stride=Math.max(1,Math.ceil(candidates.length/1450));
+      const targets=candidates.filter((_,index)=>index%stride===0).slice(0,1450);
+      if (!targets.length) throw new Error("The MCT logo silhouette could not be sampled.");
+      const particles=targets.map((target,index)=>{
+        const angle=Math.random()*Math.PI*2;
+        const radius=145+Math.random()*205;
+        return {
+          ...target,
+          sx:Math.cos(angle)*radius, sy:Math.sin(angle)*radius*0.62,
+          delay:(index/targets.length)*0.92+Math.random()*0.18,
+          size:0.75+Math.random()*0.65,
+          phase:Math.random()*Math.PI*2,
+          drift:2+Math.random()*5
+        };
+      });
+      const duration=1.58;
+      const total=duration+1.12;
+      formationCompleteAt=Date.now()+total*1000;
+      if (reducedMotion) { drawStaticLogo(particles); stage.classList.add("is-formed"); return; }
+      const started=performance.now();
+      const frame=(now)=>{
+        const elapsed=(now-started)/1000;
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        for (const p of particles) {
+          const raw=Math.max(0,Math.min(1,(elapsed-p.delay)/duration));
+          if (raw<=0) continue;
+          const eased=1-Math.pow(1-raw,3);
+          const swirl=(1-raw)*Math.sin(raw*Math.PI*2+p.phase)*p.drift*5;
+          const x=p.sx+(p.x-p.sx)*eased+Math.cos(p.phase+raw*5)*swirl;
+          const y=p.sy+(p.y-p.sy)*eased+Math.sin(p.phase+raw*5)*swirl;
+          const alpha=Math.min(1,raw*7)*(0.82+0.18*Math.sin(now*0.004+p.phase));
+          const radius=p.size*(0.45+0.55*eased);
+          ctx.globalAlpha=alpha;
+          ctx.fillStyle=p.color;
+          ctx.beginPath(); ctx.arc(x,y,radius,0,Math.PI*2); ctx.fill();
+        }
+        ctx.globalAlpha=1;
+        if (elapsed<total) animationFrame=window.requestAnimationFrame(frame);
+        else { drawStaticLogo(particles); stage.classList.add("is-formed"); }
+      };
+      animationFrame=window.requestAnimationFrame(frame);
+    } catch (error) { console.warn("MCT particle logo:",error); stage.classList.add("is-formed"); }
+  };
+  logoSource.decoding="async";
+  logoSource.src="/assets/icons/navlog.png";
+  if (logoSource.complete && logoSource.naturalWidth) startParticleFormation();
+  else logoSource.addEventListener("load",startParticleFormation,{once:true});
+  logoSource.addEventListener("error",()=>{ if(stage) stage.classList.add("is-formed"); },{once:true});
   const preloaderStartedAt = Date.now();
   const minimumDisplayMs = 2500;
 
