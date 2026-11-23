@@ -1,5 +1,47 @@
 "use strict";
 
+/* MCT full-page preloader — shared across pages using the site navbar. */
+(() => {
+  if (document.getElementById("mct-page-preloader")) return;
+
+  const stylesheet = document.createElement("link");
+  stylesheet.rel = "stylesheet";
+  stylesheet.href = "/assets/css/preloader.css";
+  stylesheet.dataset.mctPreloaderStyles = "true";
+  document.head.appendChild(stylesheet);
+
+  const overlay = document.createElement("div");
+  overlay.id = "mct-page-preloader";
+  overlay.className = "mct-page-preloader";
+  overlay.setAttribute("role", "status");
+  overlay.setAttribute("aria-live", "polite");
+  overlay.setAttribute("aria-label", "Loading MCT Corporation website");
+  overlay.innerHTML = `
+    <div class="mct-preloader-content">
+      <img class="mct-preloader-logo" src="/assets/icons/navlog.png" alt="MCT Corporation" fetchpriority="high">
+      <span class="mct-preloader-spinner" aria-hidden="true"></span>
+      <p class="mct-preloader-message">Loading your experience...</p>
+      <span class="mct-preloader-track" aria-hidden="true"><span></span></span>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+
+  const dismiss = () => {
+    if (overlay.dataset.dismissed === "true") return;
+    overlay.dataset.dismissed = "true";
+    overlay.classList.add("is-hidden");
+    window.setTimeout(() => overlay.remove(), 500);
+  };
+
+  if (document.readyState === "complete") {
+    window.setTimeout(dismiss, 180);
+  } else {
+    window.addEventListener("load", () => window.setTimeout(dismiss, 180), { once: true });
+  }
+})();
+
+
+
 
 
 (async function loadSharedNavbar() {
