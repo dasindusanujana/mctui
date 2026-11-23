@@ -11,7 +11,7 @@
   overlay.className = "mct-page-preloader";
   overlay.setAttribute("role", "status");
   overlay.setAttribute("aria-live", "polite");
-  overlay.setAttribute("aria-label", "MCT Corporation intro");
+  overlay.setAttribute("aria-label", "MCT logo intro");
   overlay.innerHTML = `
     <div class="mct-preloader-stars" aria-hidden="true"></div>
     <div class="mct-preloader-content">
@@ -21,11 +21,6 @@
         <span class="mct-preloader-ring mct-preloader-ring-one"></span>
         <span class="mct-preloader-ring mct-preloader-ring-two"></span>
       </div>
-      <div class="mct-preloader-brand" aria-label="MCT Corporation">
-        <span class="mct-preloader-brand-name">MCT CORPORATION</span>
-        <span class="mct-preloader-brand-subtitle">MICRO CENTRAL TECHNOLOGY</span>
-      </div>
-
     </div>`;
   document.body.appendChild(overlay);
 
