@@ -1,167 +1,241 @@
 "use strict";
 
-/* MCT Corporation — 5-second live logo formation (homepage only). */
+/* MCT Corporation — cinematic 5-second logo particle formation (homepage only). */
 (() => {
-  const path = window.location.pathname.replace(/\\/+$/, "") || "/";
+  const path = window.location.pathname.replace(/\/+$/, "") || "/";
   if (path !== "/" && path !== "/index.html") return;
   if (!document.body || document.getElementById("mct-page-preloader")) return;
-
-  const css = document.createElement("link");
-  css.rel = "stylesheet";
-  css.href = "/assets/css/preloader.css?v=20261123-logo5";
-  document.head.appendChild(css);
 
   const overlay = document.createElement("div");
   overlay.id = "mct-page-preloader";
   overlay.className = "mct-page-preloader";
   overlay.setAttribute("role", "status");
   overlay.setAttribute("aria-live", "polite");
-  overlay.setAttribute("aria-label", "MCT Corporation logo animation");
+  overlay.setAttribute("aria-label", "MCT Corporation intro");
   overlay.innerHTML = `
+    <div class="mct-preloader-stars" aria-hidden="true"></div>
     <div class="mct-preloader-content">
       <div class="mct-particle-stage" aria-hidden="true">
-        <canvas class="mct-logo-canvas" width="900" height="270"></canvas>
+        <canvas class="mct-logo-canvas" width="1200" height="360"></canvas>
         <span class="mct-particle-halo"></span>
+        <span class="mct-preloader-ring mct-preloader-ring-one"></span>
+        <span class="mct-preloader-ring mct-preloader-ring-two"></span>
       </div>
-      <p class="mct-preloader-message">MCT CORPORATION</p>
+      <p class="mct-preloader-message">MICRO CENTRAL TECHNOLOGY</p>
       <span class="mct-preloader-track" aria-hidden="true"><span></span></span>
     </div>`;
   document.body.appendChild(overlay);
 
+  const css = document.createElement("link");
+  css.rel = "stylesheet";
+  css.href = "/assets/css/preloader.css?v=20261123-full6";
+  document.head.appendChild(css);
+
   const canvas = overlay.querySelector(".mct-logo-canvas");
-  const ctx = canvas.getContext("2d", { alpha: true });
+  const ctx = canvas && canvas.getContext("2d", { alpha: true });
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const duration = 5000;
   const startedAt = performance.now();
   let animationStartedAt = 0;
   let animationCompletedAt = 0;
   let animationFinished = false;
-  let finishAnimation;
-  const animationDone = new Promise(resolve => { finishAnimation = resolve; });
+  let resolveAnimation;
+  const animationDone = new Promise(resolve => { resolveAnimation = resolve; });
 
   const finish = () => {
     if (animationFinished) return;
     animationFinished = true;
     animationCompletedAt = performance.now();
     overlay.classList.add("is-formed");
-    finishAnimation();
+    resolveAnimation();
   };
 
-  const makeTargetsFromLogo = (img) => {
-    const sample = document.createElement("canvas");
-    sample.width = 900;
-    sample.height = 270;
-    const sampleCtx = sample.getContext("2d", { willReadFrequently: true });
-    sampleCtx.clearRect(0, 0, sample.width, sample.height);
-    const scale = Math.min(850 / img.naturalWidth, 230 / img.naturalHeight);
-    const w = img.naturalWidth * scale;
-    const h = img.naturalHeight * scale;
-    sampleCtx.drawImage(img, (sample.width - w) / 2, (sample.height - h) / 2, w, h);
+  const sampleLogo = (img) => {
+    const work = document.createElement("canvas");
+    work.width = canvas.width;
+    work.height = canvas.height;
+    const workCtx = work.getContext("2d", { willReadFrequently: true });
+    const scale = Math.min((work.width * 0.86) / img.naturalWidth, (work.height * 0.76) / img.naturalHeight);
+    const width = img.naturalWidth * scale;
+    const height = img.naturalHeight * scale;
+    const left = (work.width - width) / 2;
+    const top = (work.height - height) / 2;
+    workCtx.clearRect(0, 0, work.width, work.height);
+    workCtx.drawImage(img, left, top, width, height);
 
-    const pixels = sampleCtx.getImageData(0, 0, sample.width, sample.height).data;
-    const targets = [];
-    // navlog.png is a light-background wordmark; sample only the dark logo pixels,
-    // excluding the near-white photographic/JPEG background.
-    for (let y = 8; y < sample.height - 8; y += 2) {
-      for (let x = 8; x < sample.width - 8; x += 2) {
-        const i = (y * sample.width + x) * 4;
-        const r = pixels[i], g = pixels[i + 1], b = pixels[i + 2], a = pixels[i + 3];
-        const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-        const saturation = Math.max(r, g, b) - Math.min(r, g, b);
-        if (a < 100 || luminance > 205 || (luminance > 178 && saturation < 18)) continue;
+    const image = workCtx.getImageData(0, 0, work.width, work.height);
+    const data = image.data;
+    const corners = [
+      [0, 0], [work.width - 1, 0],
+      [0, work.height - 1], [work.width - 1, work.height - 1]
+    ];
+    const background = [0, 0, 0];
+    for (const [x, y] of corners) {
+      const i = (y * work.width + x) * 4;
+      background[0] += data[i] / 4;
+      background[1] += data[i + 1] / 4;
+      background[2] += data[i + 2] / 4;
+    }
+    const brightness = (r, g, b) => (r * 0.2126) + (g * 0.7152) + (b * 0.0722);
+    const bgLight = brightness(...background);
+    const points = [];
+    const step = 2;
 
-        const progressAcross = x / sample.width;
-        const color = progressAcross < 0.34
-          ? (Math.random() < 0.18 ? "#d8e8ff" : "#4d8dff")
-          : progressAcross < 0.55
-            ? (Math.random() < 0.2 ? "#ffd0b8" : "#ff8557")
-            : (Math.random() < 0.22 ? "#ffffff" : "#c8dcff");
+    for (let y = 4; y < work.height - 4; y += step) {
+      for (let x = 4; x < work.width - 4; x += step) {
+        const i = (y * work.width + x) * 4;
+        const r = data[i], g = data[i + 1], b = data[i + 2], a = data[i + 3];
+        if (a < 80) continue;
+        const luma = brightness(r, g, b);
+        const distance = Math.hypot(r - background[0], g - background[1], b - background[2]);
+        // Ignore the JPEG paper/background while keeping the actual logo's own colour.
+        const isLightBackground = bgLight > 185;
+        if (isLightBackground ? (luma > 205 || distance < 34) : (distance < 38 || luma < 24)) continue;
+        if (isLightBackground && luma > 185 && distance < 72) continue;
 
-        targets.push({
-          tx: x, ty: y, color,
-          sx: Math.random() * sample.width,
-          sy: Math.random() * sample.height,
-          delay: Math.random() * 0.18,
-          size: 1.05 + Math.random() * 0.65,
+        const alpha = Math.max(0.35, Math.min(1, (distance - 18) / 115));
+        const hueColor = `rgba(${r},${g},${b},${alpha})`;
+        const angle = Math.random() * Math.PI * 2;
+        const radius = 220 + Math.random() * 520;
+        points.push({
+          x, y, color: hueColor, core: `rgb(${r},${g},${b})`,
+          sx: work.width / 2 + Math.cos(angle) * radius,
+          sy: work.height / 2 + Math.sin(angle) * radius * 0.62,
+          delay: Math.random() * 0.22,
+          size: 1.1 + Math.random() * 1.35,
           phase: Math.random() * Math.PI * 2,
-          drift: 8 + Math.random() * 22
+          spin: (Math.random() - 0.5) * 2.8,
+          trail: 0.25 + Math.random() * 0.7
         });
       }
     }
-    if (targets.length < 80) throw new Error("Logo pixel sampling returned too few points.");
-    // Keep the particle count bounded for mobile devices while retaining the wordmark shape.
-    const stride = Math.max(1, Math.ceil(targets.length / 4200));
-    return targets.filter((_, index) => index % stride === 0);
+    if (points.length < 100) throw new Error("The logo did not yield enough visible pixels.");
+    const maxParticles = window.innerWidth < 600 ? 2200 : 4200;
+    const stride = Math.max(1, Math.ceil(points.length / maxParticles));
+    return points.filter((_, index) => index % stride === 0);
   };
 
-  const drawFrame = (particles, progress, now) => {
+  const draw = (particles, progress, time) => {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const gather = Math.min(1, Math.max(0, (progress - 0.08) / 0.78));
+    const eased = 1 - Math.pow(1 - gather, 3);
+    const reveal = Math.min(1, Math.max(0, (progress - 0.72) / 0.2));
+    const pulse = progress > 0.78 ? 1 + Math.sin((progress - 0.78) * 18) * 0.035 : 1;
+
+    // Fine ambient glints around the forming wordmark.
+    for (let i = 0; i < 46; i++) {
+      const phase = i * 2.399 + time * 0.00022;
+      const radius = 115 + (i % 9) * 24;
+      const x = canvas.width / 2 + Math.cos(phase) * radius * 1.9;
+      const y = canvas.height / 2 + Math.sin(phase * 1.13) * radius * 0.52;
+      const alpha = (1 - gather) * (0.15 + (i % 4) * 0.07);
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = i % 3 === 0 ? "#ff956b" : "#83b4ff";
+      ctx.beginPath();
+      ctx.arc(x, y, 1 + (i % 3) * 0.45, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // A travelling light sweep runs across the logo as its final pixels lock in.
+    if (reveal > 0 && reveal < 1) {
+      const sweepX = -100 + reveal * (canvas.width + 200);
+      const gradient = ctx.createLinearGradient(sweepX - 110, 0, sweepX + 110, 0);
+      gradient.addColorStop(0, "rgba(80,150,255,0)");
+      gradient.addColorStop(0.5, "rgba(190,220,255,.23)");
+      gradient.addColorStop(1, "rgba(255,130,85,0)");
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+
     for (const p of particles) {
-      const t = Math.max(0, Math.min(1, (progress - p.delay) / (1 - p.delay)));
-      if (t <= 0) continue;
-      const eased = 1 - Math.pow(1 - t, 3);
-      const scatter = (1 - eased) * p.drift;
-      const angle = p.phase + t * Math.PI * 3;
-      const x = p.sx + (p.tx - p.sx) * eased + Math.cos(angle) * scatter;
-      const y = p.sy + (p.ty - p.sy) * eased + Math.sin(angle) * scatter;
-      const alpha = Math.min(1, t * 5) * (0.92 + 0.08 * Math.sin(now * 0.004 + p.phase));
+      const local = Math.max(0, Math.min(1, (gather - p.delay) / (1 - p.delay)));
+      if (local <= 0) continue;
+      const e = 1 - Math.pow(1 - local, 3);
+      const swirl = (1 - e) * (38 + p.trail * 50);
+      const angle = p.phase + e * p.spin * Math.PI * 2;
+      const x = (p.sx + (p.x - p.sx) * e + Math.cos(angle) * swirl) * pulse;
+      const y = (p.sy + (p.y - p.sy) * e + Math.sin(angle) * swirl * 0.48) * pulse;
+      const alpha = Math.min(1, local * 4.5) * (0.82 + 0.18 * Math.sin(time * 0.003 + p.phase));
+      const size = p.size * (0.65 + e * 0.35) * (1 + reveal * 0.1);
+
+      if (local < 0.92) {
+        ctx.globalAlpha = alpha * 0.3;
+        ctx.strokeStyle = p.color;
+        ctx.lineWidth = Math.max(0.6, size * 0.65);
+        ctx.beginPath();
+        ctx.moveTo(x - Math.cos(angle) * 7, y - Math.sin(angle) * 4);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+      }
       ctx.globalAlpha = alpha;
       ctx.fillStyle = p.color;
       ctx.beginPath();
-      ctx.arc(x, y, p.size * (0.7 + eased * 0.3), 0, Math.PI * 2);
+      ctx.arc(x, y, size, 0, Math.PI * 2);
       ctx.fill();
+
+      if (e > 0.96) {
+        ctx.globalAlpha = alpha * 0.16;
+        ctx.fillStyle = p.core;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, size * 2.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
     ctx.globalAlpha = 1;
   };
 
-  const startAnimation = (particles) => {
+  const run = (particles) => {
     animationStartedAt = performance.now();
     if (reducedMotion) {
-      drawFrame(particles, 1, performance.now());
+      draw(particles, 1, performance.now());
       finish();
       return;
     }
-    const frame = (now) => {
-      const progress = Math.min(1, (now - animationStartedAt) / duration);
-      drawFrame(particles, progress, now);
+    const frame = (timestamp) => {
+      const progress = Math.min(1, (timestamp - animationStartedAt) / duration);
+      draw(particles, progress, timestamp);
       if (progress < 1) window.requestAnimationFrame(frame);
       else {
-        drawFrame(particles, 1, now);
+        draw(particles, 1, timestamp);
         finish();
       }
     };
     window.requestAnimationFrame(frame);
   };
 
-  const logo = new Image();
-  logo.decoding = "async";
-  logo.onload = () => {
-    try {
-      startAnimation(makeTargetsFromLogo(logo));
-    } catch (error) {
-      console.error("MCT logo particle sampling failed:", error);
-      overlay.classList.add("is-fallback");
-      finish();
-    }
-  };
-  logo.onerror = () => {
-    console.error("MCT logo asset could not be loaded: /assets/icons/navlog.png");
+  if (!ctx) {
     overlay.classList.add("is-fallback");
     finish();
-  };
-  logo.src = "/assets/icons/navlog.png?v=20261123-logo5";
+  } else {
+    const logo = new Image();
+    logo.decoding = "async";
+    logo.onload = () => {
+      try { run(sampleLogo(logo)); }
+      catch (error) {
+        console.error("MCT intro logo formation:", error);
+        overlay.classList.add("is-fallback");
+        finish();
+      }
+    };
+    logo.onerror = () => {
+      console.error("MCT intro could not load /assets/icons/navlog.png");
+      overlay.classList.add("is-fallback");
+      finish();
+    };
+    logo.src = "/assets/icons/navlog.png?v=20261123-full6";
+  }
 
-  const pageLoaded = document.readyState === "complete"
+  const pageReady = document.readyState === "complete"
     ? Promise.resolve()
     : new Promise(resolve => window.addEventListener("load", resolve, { once: true }));
 
-  Promise.all([pageLoaded, animationDone]).then(() => {
-    const earliestDismissAt = Math.max(startedAt + duration, animationCompletedAt);
-    const remaining = Math.max(0, earliestDismissAt - performance.now());
+  Promise.all([pageReady, animationDone]).then(() => {
+    const minimumEnd = Math.max(startedAt + duration, animationCompletedAt);
     window.setTimeout(() => {
       overlay.classList.add("is-hidden");
-      window.setTimeout(() => overlay.remove(), 500);
-    }, remaining);
+      window.setTimeout(() => overlay.remove(), 550);
+    }, Math.max(0, minimumEnd - performance.now()));
   });
 })();
 
