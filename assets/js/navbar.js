@@ -33,6 +33,8 @@
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const duration = 5000;
   const startedAt = performance.now();
+  let animationStartedAt = 0;
+  let animationCompletedAt = 0;
   let animationFinished = false;
   let finishAnimation;
   const animationDone = new Promise(resolve => { finishAnimation = resolve; });
@@ -40,6 +42,7 @@
   const finish = () => {
     if (animationFinished) return;
     animationFinished = true;
+    animationCompletedAt = performance.now();
     overlay.classList.add("is-formed");
     finishAnimation();
   };
@@ -112,13 +115,14 @@
   };
 
   const startAnimation = (particles) => {
+    animationStartedAt = performance.now();
     if (reducedMotion) {
       drawFrame(particles, 1, performance.now());
       finish();
       return;
     }
     const frame = (now) => {
-      const progress = Math.min(1, (now - startedAt) / duration);
+      const progress = Math.min(1, (now - animationStartedAt) / duration);
       drawFrame(particles, progress, now);
       if (progress < 1) window.requestAnimationFrame(frame);
       else {
@@ -152,8 +156,8 @@
     : new Promise(resolve => window.addEventListener("load", resolve, { once: true }));
 
   Promise.all([pageLoaded, animationDone]).then(() => {
-    const elapsed = performance.now() - startedAt;
-    const remaining = Math.max(0, duration - elapsed);
+    const earliestDismissAt = Math.max(startedAt + duration, animationCompletedAt);
+    const remaining = Math.max(0, earliestDismissAt - performance.now());
     window.setTimeout(() => {
       overlay.classList.add("is-hidden");
       window.setTimeout(() => overlay.remove(), 500);
