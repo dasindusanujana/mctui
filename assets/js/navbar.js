@@ -19,44 +19,68 @@
   overlay.innerHTML = `
     <div class="mct-preloader-content">
       <div class="mct-particle-stage" aria-hidden="true">
-        <div class="mct-particle-field"><span class="mct-particle is-orange" style="--dx:42px;--dy:0px;--delay:0.00s"></span>
-      <span class="mct-particle is-blue" style="--dx:-44px;--dy:23px;--delay:-0.13s"></span>
-      <span class="mct-particle is-blue" style="--dx:7px;--dy:-44px;--delay:-0.26s"></span>
-      <span class="mct-particle is-blue" style="--dx:57px;--dy:43px;--delay:-0.39s"></span>
-      <span class="mct-particle is-orange" style="--dx:-108px;--dy:-11px;--delay:-0.52s"></span>
-      <span class="mct-particle is-blue" style="--dx:107px;--dy:-40px;--delay:-0.65s"></span>
-      <span class="mct-particle is-blue" style="--dx:-11px;--dy:24px;--delay:-0.78s"></span>
-      <span class="mct-particle is-blue" style="--dx:-27px;--dy:-30px;--delay:-0.91s"></span>
-      <span class="mct-particle is-orange" style="--dx:71px;--dy:15px;--delay:-1.04s"></span>
-      <span class="mct-particle is-blue" style="--dx:-86px;--dy:21px;--delay:-1.17s"></span>
-      <span class="mct-particle is-blue" style="--dx:47px;--dy:-58px;--delay:0.00s"></span>
-      <span class="mct-particle is-blue" style="--dx:38px;--dy:70px;--delay:-0.13s"></span>
-      <span class="mct-particle is-orange" style="--dx:-36px;--dy:-12px;--delay:-0.26s"></span>
-      <span class="mct-particle is-blue" style="--dx:58px;--dy:-7px;--delay:-0.39s"></span>
-      <span class="mct-particle is-blue" style="--dx:-44px;--dy:36px;--delay:-0.52s"></span>
-      <span class="mct-particle is-blue" style="--dx:-12px;--dy:-53px;--delay:-0.65s"></span>
-      <span class="mct-particle is-orange" style="--dx:84px;--dy:41px;--delay:-0.78s"></span>
-      <span class="mct-particle is-blue" style="--dx:-127px;--dy:3px;--delay:-0.91s"></span>
-      <span class="mct-particle is-blue" style="--dx:30px;--dy:-17px;--delay:-1.04s"></span>
-      <span class="mct-particle is-blue" style="--dx:-3px;--dy:34px;--delay:-1.17s"></span>
-      <span class="mct-particle is-orange" style="--dx:-49px;--dy:-34px;--delay:0.00s"></span>
-      <span class="mct-particle is-blue" style="--dx:92px;--dy:7px;--delay:-0.13s"></span>
-      <span class="mct-particle is-blue" style="--dx:-90px;--dy:36px;--delay:-0.26s"></span>
-      <span class="mct-particle is-blue" style="--dx:28px;--dy:-72px;--delay:-0.39s"></span>
-      <span class="mct-particle is-orange" style="--dx:21px;--dy:21px;--delay:-0.52s"></span>
-      <span class="mct-particle is-blue" style="--dx:-56px;--dy:-10px;--delay:-0.65s"></span>
-      <span class="mct-particle is-blue" style="--dx:69px;--dy:-18px;--delay:-0.78s"></span>
-      <span class="mct-particle is-blue" style="--dx:-36px;--dy:50px;--delay:-0.91s"></span>
-      <span class="mct-particle is-orange" style="--dx:-37px;--dy:-60px;--delay:-1.04s"></span>
-      <span class="mct-particle is-blue" style="--dx:112px;--dy:34px;--delay:-1.17s"></span></div>
+        <div class="mct-particle-field"></div>
         <span class="mct-particle-halo"></span>
-        <img class="mct-preloader-logo" src="/assets/icons/navlog.png" alt="MCT Corporation" fetchpriority="high">
+        <img class="mct-preloader-logo" src="/assets/icons/navlog.png" alt="" fetchpriority="high">
       </div>
       <p class="mct-preloader-message">Loading your experience...</p>
       <span class="mct-preloader-track" aria-hidden="true"><span></span></span>
     </div>
   `;
   document.body.appendChild(overlay);
+
+  // Sample the real logo image and animate particles into its pixel silhouette.
+  const stage = overlay.querySelector(".mct-particle-stage");
+  const particleField = overlay.querySelector(".mct-particle-field");
+  const logo = overlay.querySelector(".mct-preloader-logo");
+  const formLogoFromParticles = () => {
+    if (!stage || !particleField || !logo || particleField.dataset.built === "true") return;
+    particleField.dataset.built = "true";
+    try {
+      const width = 220, height = 100;
+      const canvas = document.createElement("canvas");
+      canvas.width = width; canvas.height = height;
+      const context = canvas.getContext("2d", { willReadFrequently: true });
+      const scale = Math.min(width / logo.naturalWidth, height / logo.naturalHeight);
+      const drawWidth = logo.naturalWidth * scale, drawHeight = logo.naturalHeight * scale;
+      const offsetX = (width - drawWidth) / 2, offsetY = (height - drawHeight) / 2;
+      context.drawImage(logo, offsetX, offsetY, drawWidth, drawHeight);
+      const pixels = context.getImageData(0, 0, width, height).data;
+      const corners = [[0,0],[width-1,0],[0,height-1],[width-1,height-1]];
+      const background = [0,0,0];
+      corners.forEach(([x,y]) => { const i=(y*width+x)*4; background[0]+=pixels[i]; background[1]+=pixels[i+1]; background[2]+=pixels[i+2]; });
+      background.forEach((value,index) => background[index] = value / corners.length);
+      const candidates = [];
+      for (let y=0; y<height; y+=2) for (let x=0; x<width; x+=2) {
+        const i=(y*width+x)*4, alpha=pixels[i+3]/255;
+        if (alpha < 0.35) continue;
+        const red=pixels[i], green=pixels[i+1], blue=pixels[i+2];
+        if (Math.hypot(red-background[0],green-background[1],blue-background[2]) < 48) continue;
+        candidates.push({x,y,color:"rgb("+red+","+green+","+blue+")"});
+      }
+      const stride=Math.max(1,Math.ceil(candidates.length/520));
+      const selected=candidates.filter((_,index)=>index%stride===0).slice(0,520);
+      if (!selected.length) throw new Error("No visible logo pixels found.");
+      selected.forEach((pixel,index) => {
+        const particle=document.createElement("span");
+        const angle=Math.random()*Math.PI*2, distance=100+Math.random()*145;
+        particle.className="mct-logo-particle";
+        particle.style.setProperty("--tx",(pixel.x-width/2)+"px");
+        particle.style.setProperty("--ty",(pixel.y-height/2)+"px");
+        particle.style.setProperty("--sx",(Math.cos(angle)*distance)+"px");
+        particle.style.setProperty("--sy",(Math.sin(angle)*distance)+"px");
+        particle.style.setProperty("--particle-color",pixel.color);
+        particle.style.setProperty("--particle-delay",((index%34)*0.012)+"s");
+        particleField.appendChild(particle);
+      });
+      stage.classList.add("is-forming");
+      window.setTimeout(() => stage.classList.add("is-formed"), 2050);
+    } catch (error) { console.warn("MCT particle logo formation:",error); stage.classList.add("is-formed"); }
+  };
+  if (logo.complete && logo.naturalWidth) formLogoFromParticles();
+  else logo.addEventListener("load",formLogoFromParticles,{once:true});
+  logo.addEventListener("error",() => stage.classList.add("is-formed"),{once:true});
+
 
   const preloaderStartedAt = Date.now();
   const minimumDisplayMs = 2500;
