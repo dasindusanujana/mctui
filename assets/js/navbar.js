@@ -30,97 +30,96 @@
   `;
   document.body.appendChild(overlay);
 
-  // Draw the MCT mark as individual particles; never reveal the source image.
+  // Create the MCT CORPORATION wordmark directly as a 5-second particle animation.
   const stage = overlay.querySelector(".mct-particle-stage");
   const canvas = overlay.querySelector(".mct-logo-canvas");
   const ctx = canvas && canvas.getContext("2d");
-  const logoSource = new Image();
-  let formationCompleteAt = 0;
-  let formationPending = true;
-  let animationFrame = 0;
+  let formationCompleteAt = Date.now() + 5000;
+  let formationPending = false;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const drawStaticLogo = (points) => {
-    if (!ctx) return;
+  const drawParticles = (particles, progress) => {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    points.forEach((point) => { ctx.fillStyle = point.color; ctx.globalAlpha = 0.96; ctx.beginPath(); ctx.arc(point.x, point.y, point.size, 0, Math.PI * 2); ctx.fill(); });
+    for (const p of particles) {
+      const raw = Math.max(0, Math.min(1, (progress - p.delay) / p.duration));
+      if (raw <= 0) continue;
+      const eased = 1 - Math.pow(1 - raw, 3);
+      const swirl = (1 - raw) * Math.sin(raw * Math.PI * 3 + p.phase) * p.drift;
+      const x = p.sx + (p.x - p.sx) * eased + Math.cos(p.phase + raw * 5) * swirl;
+      const y = p.sy + (p.y - p.sy) * eased + Math.sin(p.phase + raw * 5) * swirl;
+      ctx.globalAlpha = Math.min(1, raw * 5) * (0.86 + 0.14 * Math.sin(performance.now() * 0.004 + p.phase));
+      ctx.fillStyle = p.color;
+      ctx.beginPath(); ctx.arc(x, y, p.size * (0.65 + eased * 0.35), 0, Math.PI * 2); ctx.fill();
+    }
     ctx.globalAlpha = 1;
   };
-  const startParticleFormation = () => {
-    if (!ctx || !logoSource.naturalWidth || stage.dataset.started === "true") return;
+  const buildMctWordmark = () => {
+    if (!ctx || !stage || stage.dataset.started === "true") return;
     stage.dataset.started = "true";
-    formationPending = false;
     try {
       const sample = document.createElement("canvas");
-      sample.width = 520; sample.height = 130;
-      const sampleCtx = sample.getContext("2d", { willReadFrequently: true });
-      const ratio = Math.min(sample.width / logoSource.naturalWidth, sample.height / logoSource.naturalHeight);
-      const drawW = logoSource.naturalWidth * ratio, drawH = logoSource.naturalHeight * ratio;
-      sampleCtx.fillStyle = "#fff"; sampleCtx.fillRect(0, 0, sample.width, sample.height);
-      sampleCtx.drawImage(logoSource, (sample.width-drawW)/2, (sample.height-drawH)/2, drawW, drawH);
-      const pixels = sampleCtx.getImageData(0, 0, sample.width, sample.height).data;
+      sample.width = 720; sample.height = 180;
+      const sctx = sample.getContext("2d", { willReadFrequently: true });
+      sctx.clearRect(0, 0, sample.width, sample.height);
+      sctx.textAlign = "center"; sctx.textBaseline = "middle";
+      sctx.font = "900 116px Arial, sans-serif";
+      sctx.fillStyle = "#ffffff"; sctx.fillText("MCT", 360, 72);
+      sctx.font = "700 31px Arial, sans-serif";
+      sctx.fillText("C O R P O R A T I O N", 360, 151);
+      const pixels = sctx.getImageData(0, 0, sample.width, sample.height).data;
       const candidates = [];
-      for (let y=1; y<sample.height; y+=2) {
-        for (let x=1; x<sample.width; x+=2) {
-          const i=(y*sample.width+x)*4;
-          const luminance=0.2126*pixels[i]+0.7152*pixels[i+1]+0.0722*pixels[i+2];
-          if (luminance > 172) continue;
-          const blueTone = x < sample.width*0.72;
-          const color = blueTone
-            ? (Math.random() > 0.28 ? "#65a7ff" : "#c5e2ff")
-            : (Math.random() > 0.35 ? "#ff8759" : "#ffc09b");
-          candidates.push({x:(x-sample.width/2)*(canvas.width/sample.width),y:(y-sample.height/2)*(canvas.height/sample.height),color});
+      for (let y = 12; y < sample.height - 8; y += 2) {
+        for (let x = 18; x < sample.width - 18; x += 2) {
+          const i = (y * sample.width + x) * 4;
+          if (pixels[i + 3] < 100) continue;
+          const isMain = y < 112;
+          const color = isMain
+            ? (x < 360 ? (Math.random() > 0.22 ? "#4388ff" : "#a9d0ff") : (Math.random() > 0.22 ? "#ff7547" : "#ffc09b"))
+            : "#d8e7ff";
+          candidates.push({
+            x: x - 360, y: y - 90, color,
+            sx: (Math.random() - 0.5) * 920,
+            sy: (Math.random() - 0.5) * 440,
+            delay: Math.random() * 0.82,
+            duration: 3.72,
+            size: 1.05 + Math.random() * 0.85,
+            phase: Math.random() * Math.PI * 2,
+            drift: 3 + Math.random() * 8
+          });
         }
       }
-      const stride=Math.max(1,Math.ceil(candidates.length/1450));
-      const targets=candidates.filter((_,index)=>index%stride===0).slice(0,1450);
-      if (!targets.length) throw new Error("The MCT logo silhouette could not be sampled.");
-      const particles=targets.map((target,index)=>{
-        const angle=Math.random()*Math.PI*2;
-        const radius=145+Math.random()*205;
-        return {
-          ...target,
-          sx:Math.cos(angle)*radius, sy:Math.sin(angle)*radius*0.62,
-          delay:(Math.hypot(target.x,target.y)/390)*0.78+Math.random()*0.25,
-          size:0.75+Math.random()*0.65,
-          phase:Math.random()*Math.PI*2,
-          drift:2+Math.random()*5
-        };
-      });
-      const duration=1.58;
-      const total=duration+1.12;
-      formationCompleteAt=Date.now()+total*1000;
-      if (reducedMotion) { formationCompleteAt=Date.now(); drawStaticLogo(particles); stage.classList.add("is-formed"); return; }
-      const started=performance.now();
-      const frame=(now)=>{
-        const elapsed=(now-started)/1000;
-        ctx.clearRect(0,0,canvas.width,canvas.height);
-        for (const p of particles) {
-          const raw=Math.max(0,Math.min(1,(elapsed-p.delay)/duration));
-          if (raw<=0) continue;
-          const eased=1-Math.pow(1-raw,3);
-          const swirl=(1-raw)*Math.sin(raw*Math.PI*2+p.phase)*p.drift*5;
-          const x=p.sx+(p.x-p.sx)*eased+Math.cos(p.phase+raw*5)*swirl;
-          const y=p.sy+(p.y-p.sy)*eased+Math.sin(p.phase+raw*5)*swirl;
-          const alpha=Math.min(1,raw*7)*(0.82+0.18*Math.sin(now*0.004+p.phase));
-          const radius=p.size*(0.45+0.55*eased);
-          ctx.globalAlpha=alpha;
-          ctx.fillStyle=p.color;
-          ctx.beginPath(); ctx.arc(x,y,radius,0,Math.PI*2); ctx.fill();
+      const stride = Math.max(1, Math.ceil(candidates.length / 1900));
+      const particles = candidates.filter((_, i) => i % stride === 0).slice(0, 1900);
+      if (!particles.length) throw new Error("MCT wordmark particle mask is empty.");
+      const totalSeconds = 5;
+      formationCompleteAt = Date.now() + totalSeconds * 1000;
+      if (reducedMotion) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const p of particles) { ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill(); }
+        stage.classList.add("is-formed");
+        formationCompleteAt = Date.now();
+        return;
+      }
+      const started = performance.now();
+      const animate = (now) => {
+        const elapsed = Math.min(totalSeconds, (now - started) / 1000);
+        drawParticles(particles, elapsed);
+        if (elapsed < totalSeconds) {
+          window.requestAnimationFrame(animate);
+        } else {
+          drawParticles(particles, totalSeconds);
+          stage.classList.add("is-formed");
         }
-        ctx.globalAlpha=1;
-        if (elapsed<total) animationFrame=window.requestAnimationFrame(frame);
-        else { drawStaticLogo(particles); stage.classList.add("is-formed"); }
       };
-      animationFrame=window.requestAnimationFrame(frame);
-    } catch (error) { console.warn("MCT particle logo:",error); stage.classList.add("is-formed"); }
+      window.requestAnimationFrame(animate);
+    } catch (error) {
+      console.error("MCT Corporation loader animation:", error);
+      stage.classList.add("is-formed");
+      formationCompleteAt = Date.now();
+    }
   };
-  logoSource.decoding="async";
-  logoSource.src="/assets/icons/navlog.png";
-  if (logoSource.complete && logoSource.naturalWidth) startParticleFormation();
-  else logoSource.addEventListener("load",startParticleFormation,{once:true});
-  logoSource.addEventListener("error",()=>{ formationPending = false; formationCompleteAt = Date.now(); if(stage) stage.classList.add("is-formed"); },{once:true});
+  buildMctWordmark();
   const preloaderStartedAt = Date.now();
-  const minimumDisplayMs = 2500;
+  const minimumDisplayMs = 5000;
 
   const dismiss = () => {
     if (overlay.dataset.dismissed === "true") return;
