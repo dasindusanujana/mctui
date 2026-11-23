@@ -1,18 +1,18 @@
-/* MCT Corporation — live particle-built logo loader */
-.mct-page-preloader{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:24px;overflow:hidden;background:radial-gradient(ellipse at 50% 43%,#10295a 0%,#081a3b 43%,#040b1b 100%);color:#fff;opacity:1;visibility:visible;transition:opacity .42s ease,visibility .42s ease}
-.mct-page-preloader::before,.mct-page-preloader::after{content:"";position:absolute;width:min(70vw,520px);aspect-ratio:1;border:1px solid rgba(91,139,255,.1);border-radius:50%;pointer-events:none;animation:mct-orbit-pulse 4.2s ease-in-out infinite}
-.mct-page-preloader::after{width:min(92vw,700px);animation-delay:-2.1s}
+/* MCT Corporation — true logo-pixel particle formation, homepage only. */
+.mct-page-preloader{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:24px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#10295a 0%,#081a3b 46%,#030916 100%);color:#fff;opacity:1;visibility:visible;transition:opacity .5s ease,visibility .5s ease}
+.mct-page-preloader::before,.mct-page-preloader::after{content:"";position:absolute;width:min(72vw,620px);aspect-ratio:1;border:1px solid rgba(91,139,255,.12);border-radius:50%;pointer-events:none;animation:mct-orbit-pulse 4s ease-in-out infinite}
+.mct-page-preloader::after{width:min(96vw,820px);animation-delay:-2s}
 .mct-page-preloader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
-.mct-preloader-content{position:relative;z-index:1;width:min(390px,90vw);display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
-.mct-particle-stage{position:relative;width:min(360px,88vw);height:132px;display:grid;place-items:center;isolation:isolate}
-.mct-logo-canvas{position:relative;z-index:2;display:block;width:100%;height:auto;max-height:112px;overflow:visible}
-.mct-particle-halo{position:absolute;z-index:1;width:72%;height:48%;border-radius:50%;background:radial-gradient(ellipse,rgba(41,113,255,.26),rgba(255,112,67,.08) 55%,transparent 76%);filter:blur(22px);animation:mct-logo-glow 3.4s ease-in-out infinite}
-.mct-particle-stage.is-formed .mct-particle-halo{opacity:.72}
-.mct-preloader-message{margin:0;color:#c3d4f4;font-family:"HONOR Sans",Arial,sans-serif;font-size:13px;letter-spacing:.055em}
-.mct-preloader-track{display:block;width:154px;height:3px;overflow:hidden;border-radius:99px;background:rgba(160,190,245,.17)}
-.mct-preloader-track>span{display:block;width:38%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#3979ff,#8cb7ff,#ff8a56);box-shadow:0 0 12px rgba(85,145,255,.65);animation:mct-preloader-progress 1.15s ease-in-out infinite}
-@keyframes mct-logo-glow{0%,100%{opacity:.42;transform:scale(.9)}50%{opacity:.95;transform:scale(1.12)}}
-@keyframes mct-orbit-pulse{0%,100%{transform:scale(.94);opacity:.3}50%{transform:scale(1.04);opacity:.8}}
-@keyframes mct-preloader-progress{0%{transform:translateX(-120%)}100%{transform:translateX(370%)}}
-@media(max-width:480px){.mct-particle-stage{height:112px}.mct-preloader-content{gap:17px}.mct-preloader-message{font-size:12px}}
+.mct-preloader-content{position:relative;z-index:1;width:min(820px,94vw);display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
+.mct-particle-stage{position:relative;width:100%;height:clamp(150px,25vw,270px);display:grid;place-items:center;isolation:isolate}
+.mct-logo-canvas{position:relative;z-index:2;display:block;width:100%;height:100%;object-fit:contain}
+.mct-particle-halo{position:absolute;z-index:1;width:72%;height:48%;border-radius:50%;background:radial-gradient(ellipse,rgba(41,113,255,.25),rgba(255,112,67,.12) 55%,transparent 76%);filter:blur(28px);opacity:.8;animation:mct-logo-glow 3.2s ease-in-out infinite}
+.mct-preloader-message{margin:0;color:#d7e4fb;font-family:"HONOR Sans",Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.34em;text-transform:uppercase}
+.mct-preloader-track{display:block;width:170px;height:3px;overflow:hidden;border-radius:99px;background:rgba(160,190,245,.17)}
+.mct-preloader-track>span{display:block;width:42%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#3979ff,#a8caff,#ff8557);box-shadow:0 0 14px rgba(85,145,255,.7);animation:mct-preloader-progress 1.15s ease-in-out infinite}
+.mct-page-preloader.is-fallback .mct-preloader-message{font-size:clamp(20px,5vw,34px);letter-spacing:.08em;color:#fff}
+@keyframes mct-logo-glow{0%,100%{transform:scale(.88);opacity:.45}50%{transform:scale(1.12);opacity:.95}}
+@keyframes mct-orbit-pulse{0%,100%{transform:scale(.94);opacity:.28}50%{transform:scale(1.04);opacity:.72}}
+@keyframes mct-preloader-progress{0%{transform:translateX(-120%)}100%{transform:translateX(360%)}}
+@media(max-width:560px){.mct-preloader-content{gap:18px}.mct-particle-stage{height:clamp(120px,34vw,190px)}.mct-preloader-message{font-size:10px;letter-spacing:.24em}}
 @media(prefers-reduced-motion:reduce){.mct-page-preloader,.mct-page-preloader::before,.mct-page-preloader::after,.mct-particle-halo,.mct-preloader-track>span{transition:none;animation:none!important}.mct-preloader-track>span{width:100%;transform:none}}
