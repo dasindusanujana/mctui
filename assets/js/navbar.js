@@ -78,7 +78,7 @@
         return {
           ...target,
           sx:Math.cos(angle)*radius, sy:Math.sin(angle)*radius*0.62,
-          delay:(index/targets.length)*0.92+Math.random()*0.18,
+          delay:(Math.hypot(target.x,target.y)/390)*0.78+Math.random()*0.25,
           size:0.75+Math.random()*0.65,
           phase:Math.random()*Math.PI*2,
           drift:2+Math.random()*5
@@ -87,7 +87,7 @@
       const duration=1.58;
       const total=duration+1.12;
       formationCompleteAt=Date.now()+total*1000;
-      if (reducedMotion) { drawStaticLogo(particles); stage.classList.add("is-formed"); return; }
+      if (reducedMotion) { formationCompleteAt=Date.now(); drawStaticLogo(particles); stage.classList.add("is-formed"); return; }
       const started=performance.now();
       const frame=(now)=>{
         const elapsed=(now-started)/1000;
