@@ -449,29 +449,6 @@
     </section>
   </main>
 
-
-  <dialog class="mct-update-notice" id="mctUpdateNotice" aria-labelledby="mctUpdateNoticeTitle" aria-describedby="mctUpdateNoticeText">
-    <div class="mct-update-notice-card">
-      <img class="mct-update-notice-logo" src="/assets/icons/navlog.png" alt="MCT Corporation">
-      <p class="mct-update-notice-eyebrow">MCT CORPORATION · WEBSITE UPDATE</p>
-      <h2 id="mctUpdateNoticeTitle">We’re refining your experience.</h2>
-      <p id="mctUpdateNoticeText">We’re currently completing a UI/UX update across the MCT website. While we make these improvements, some features may be temporarily unavailable or may not work as expected. Thank you for your patience.</p>
-      <button class="mct-update-notice-close" type="button" id="mctUpdateNoticeClose">Close</button>
-    </div>
-  </dialog>
-  <script>
-    (() => {
-      const notice = document.getElementById("mctUpdateNotice");
-      const close = document.getElementById("mctUpdateNoticeClose");
-      if (!notice || !close) return;
-      const showNotice = () => {
-        if (!notice.open) notice.showModal();
-      };
-      close.addEventListener("click", () => notice.close());
-      notice.addEventListener("cancel", event => event.preventDefault());
-      window.addEventListener("pageshow", showNotice);
-    })();
-  </script>
   <div data-site-footer></div>
   <script src="/assets/js/mct-dialogs.js" defer></script>
   <script src="assets/js/navbar.js" defer></script>
