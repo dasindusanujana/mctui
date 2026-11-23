@@ -26,6 +26,9 @@
   `;
   document.body.appendChild(overlay);
 
+  const preloaderStartedAt = Date.now();
+  const minimumDisplayMs = 4000;
+
   const dismiss = () => {
     if (overlay.dataset.dismissed === "true") return;
     overlay.dataset.dismissed = "true";
@@ -33,10 +36,15 @@
     window.setTimeout(() => overlay.remove(), 500);
   };
 
+  const dismissAfterMinimumTime = () => {
+    const remaining = Math.max(0, minimumDisplayMs - (Date.now() - preloaderStartedAt));
+    window.setTimeout(dismiss, remaining);
+  };
+
   if (document.readyState === "complete") {
-    window.setTimeout(dismiss, 180);
+    dismissAfterMinimumTime();
   } else {
-    window.addEventListener("load", () => window.setTimeout(dismiss, 180), { once: true });
+    window.addEventListener("load", dismissAfterMinimumTime, { once: true });
   }
 })();
 
