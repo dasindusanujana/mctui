@@ -1,152 +1,165 @@
 "use strict";
 
-/* MCT full-page preloader — shared across pages using the site navbar. */
+/* MCT Corporation — 5-second live logo formation (homepage only). */
 (() => {
-  const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
-  const isHomePage = currentPath === "/" || currentPath === "/index.html";
-  if (!isHomePage || document.getElementById("mct-page-preloader")) return;
+  const path = window.location.pathname.replace(/\\/+$/, "") || "/";
+  if (path !== "/" && path !== "/index.html") return;
+  if (!document.body || document.getElementById("mct-page-preloader")) return;
 
-  const stylesheet = document.createElement("link");
-  stylesheet.rel = "stylesheet";
-  stylesheet.href = "/assets/css/preloader.css";
-  stylesheet.dataset.mctPreloaderStyles = "true";
-  document.head.appendChild(stylesheet);
+  const css = document.createElement("link");
+  css.rel = "stylesheet";
+  css.href = "/assets/css/preloader.css?v=20261123-logo5";
+  document.head.appendChild(css);
 
   const overlay = document.createElement("div");
   overlay.id = "mct-page-preloader";
   overlay.className = "mct-page-preloader";
   overlay.setAttribute("role", "status");
   overlay.setAttribute("aria-live", "polite");
-  overlay.setAttribute("aria-label", "Loading MCT Corporation website");
+  overlay.setAttribute("aria-label", "MCT Corporation logo animation");
   overlay.innerHTML = `
     <div class="mct-preloader-content">
       <div class="mct-particle-stage" aria-hidden="true">
-        <canvas class="mct-logo-canvas" width="720" height="180"></canvas>
+        <canvas class="mct-logo-canvas" width="900" height="270"></canvas>
         <span class="mct-particle-halo"></span>
       </div>
-      <p class="mct-preloader-message">Loading your experience...</p>
+      <p class="mct-preloader-message">MCT CORPORATION</p>
       <span class="mct-preloader-track" aria-hidden="true"><span></span></span>
-    </div>
-  `;
+    </div>`;
   document.body.appendChild(overlay);
 
-  // Create the MCT CORPORATION wordmark directly as a 5-second particle animation.
-  const stage = overlay.querySelector(".mct-particle-stage");
   const canvas = overlay.querySelector(".mct-logo-canvas");
-  const ctx = canvas && canvas.getContext("2d");
-  let formationCompleteAt = Date.now() + 5000;
-  let formationPending = false;
+  const ctx = canvas.getContext("2d", { alpha: true });
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const drawParticles = (particles, progress) => {
+  const duration = 5000;
+  const startedAt = performance.now();
+  let animationFinished = false;
+  let finishAnimation;
+  const animationDone = new Promise(resolve => { finishAnimation = resolve; });
+
+  const finish = () => {
+    if (animationFinished) return;
+    animationFinished = true;
+    overlay.classList.add("is-formed");
+    finishAnimation();
+  };
+
+  const makeTargetsFromLogo = (img) => {
+    const sample = document.createElement("canvas");
+    sample.width = 900;
+    sample.height = 270;
+    const sampleCtx = sample.getContext("2d", { willReadFrequently: true });
+    sampleCtx.clearRect(0, 0, sample.width, sample.height);
+    const scale = Math.min(850 / img.naturalWidth, 230 / img.naturalHeight);
+    const w = img.naturalWidth * scale;
+    const h = img.naturalHeight * scale;
+    sampleCtx.drawImage(img, (sample.width - w) / 2, (sample.height - h) / 2, w, h);
+
+    const pixels = sampleCtx.getImageData(0, 0, sample.width, sample.height).data;
+    const targets = [];
+    // navlog.png is a light-background wordmark; sample only the dark logo pixels,
+    // excluding the near-white photographic/JPEG background.
+    for (let y = 8; y < sample.height - 8; y += 2) {
+      for (let x = 8; x < sample.width - 8; x += 2) {
+        const i = (y * sample.width + x) * 4;
+        const r = pixels[i], g = pixels[i + 1], b = pixels[i + 2], a = pixels[i + 3];
+        const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        const saturation = Math.max(r, g, b) - Math.min(r, g, b);
+        if (a < 100 || luminance > 205 || (luminance > 178 && saturation < 18)) continue;
+
+        const progressAcross = x / sample.width;
+        const color = progressAcross < 0.34
+          ? (Math.random() < 0.18 ? "#d8e8ff" : "#4d8dff")
+          : progressAcross < 0.55
+            ? (Math.random() < 0.2 ? "#ffd0b8" : "#ff8557")
+            : (Math.random() < 0.22 ? "#ffffff" : "#c8dcff");
+
+        targets.push({
+          tx: x, ty: y, color,
+          sx: Math.random() * sample.width,
+          sy: Math.random() * sample.height,
+          delay: Math.random() * 0.18,
+          size: 1.05 + Math.random() * 0.65,
+          phase: Math.random() * Math.PI * 2,
+          drift: 8 + Math.random() * 22
+        });
+      }
+    }
+    if (targets.length < 80) throw new Error("Logo pixel sampling returned too few points.");
+    // Keep the particle count bounded for mobile devices while retaining the wordmark shape.
+    const stride = Math.max(1, Math.ceil(targets.length / 4200));
+    return targets.filter((_, index) => index % stride === 0);
+  };
+
+  const drawFrame = (particles, progress, now) => {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     for (const p of particles) {
-      const raw = Math.max(0, Math.min(1, (progress - p.delay) / p.duration));
-      if (raw <= 0) continue;
-      const eased = 1 - Math.pow(1 - raw, 3);
-      const swirl = (1 - raw) * Math.sin(raw * Math.PI * 3 + p.phase) * p.drift;
-      const x = p.sx + (p.x - p.sx) * eased + Math.cos(p.phase + raw * 5) * swirl;
-      const y = p.sy + (p.y - p.sy) * eased + Math.sin(p.phase + raw * 5) * swirl;
-      ctx.globalAlpha = Math.min(1, raw * 5) * (0.86 + 0.14 * Math.sin(performance.now() * 0.004 + p.phase));
+      const t = Math.max(0, Math.min(1, (progress - p.delay) / (1 - p.delay)));
+      if (t <= 0) continue;
+      const eased = 1 - Math.pow(1 - t, 3);
+      const scatter = (1 - eased) * p.drift;
+      const angle = p.phase + t * Math.PI * 3;
+      const x = p.sx + (p.tx - p.sx) * eased + Math.cos(angle) * scatter;
+      const y = p.sy + (p.ty - p.sy) * eased + Math.sin(angle) * scatter;
+      const alpha = Math.min(1, t * 5) * (0.92 + 0.08 * Math.sin(now * 0.004 + p.phase));
+      ctx.globalAlpha = alpha;
       ctx.fillStyle = p.color;
-      ctx.beginPath(); ctx.arc(x, y, p.size * (0.65 + eased * 0.35), 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath();
+      ctx.arc(x, y, p.size * (0.7 + eased * 0.3), 0, Math.PI * 2);
+      ctx.fill();
     }
     ctx.globalAlpha = 1;
   };
-  const buildMctWordmark = () => {
-    if (!ctx || !stage || stage.dataset.started === "true") return;
-    stage.dataset.started = "true";
-    try {
-      const sample = document.createElement("canvas");
-      sample.width = 720; sample.height = 180;
-      const sctx = sample.getContext("2d", { willReadFrequently: true });
-      sctx.clearRect(0, 0, sample.width, sample.height);
-      sctx.textAlign = "center"; sctx.textBaseline = "middle";
-      sctx.font = "900 116px Arial, sans-serif";
-      sctx.fillStyle = "#ffffff"; sctx.fillText("MCT", 360, 72);
-      sctx.font = "700 31px Arial, sans-serif";
-      sctx.fillText("C O R P O R A T I O N", 360, 151);
-      const pixels = sctx.getImageData(0, 0, sample.width, sample.height).data;
-      const candidates = [];
-      for (let y = 12; y < sample.height - 8; y += 2) {
-        for (let x = 18; x < sample.width - 18; x += 2) {
-          const i = (y * sample.width + x) * 4;
-          if (pixels[i + 3] < 100) continue;
-          const isMain = y < 112;
-          const color = isMain
-            ? (x < 360 ? (Math.random() > 0.22 ? "#4388ff" : "#a9d0ff") : (Math.random() > 0.22 ? "#ff7547" : "#ffc09b"))
-            : "#d8e7ff";
-          candidates.push({
-            x: x - 360, y: y - 90, color,
-            sx: (Math.random() - 0.5) * 920,
-            sy: (Math.random() - 0.5) * 440,
-            delay: Math.random() * 0.82,
-            duration: 3.72,
-            size: 1.05 + Math.random() * 0.85,
-            phase: Math.random() * Math.PI * 2,
-            drift: 3 + Math.random() * 8
-          });
-        }
-      }
-      const stride = Math.max(1, Math.ceil(candidates.length / 1900));
-      const particles = candidates.filter((_, i) => i % stride === 0).slice(0, 1900);
-      if (!particles.length) throw new Error("MCT wordmark particle mask is empty.");
-      const totalSeconds = 5;
-      formationCompleteAt = Date.now() + totalSeconds * 1000;
-      if (reducedMotion) {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        for (const p of particles) { ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill(); }
-        stage.classList.add("is-formed");
-        formationCompleteAt = Date.now();
-        return;
-      }
-      const started = performance.now();
-      const animate = (now) => {
-        const elapsed = Math.min(totalSeconds, (now - started) / 1000);
-        drawParticles(particles, elapsed);
-        if (elapsed < totalSeconds) {
-          window.requestAnimationFrame(animate);
-        } else {
-          drawParticles(particles, totalSeconds);
-          stage.classList.add("is-formed");
-        }
-      };
-      window.requestAnimationFrame(animate);
-    } catch (error) {
-      console.error("MCT Corporation loader animation:", error);
-      stage.classList.add("is-formed");
-      formationCompleteAt = Date.now();
-    }
-  };
-  buildMctWordmark();
-  const preloaderStartedAt = Date.now();
-  const minimumDisplayMs = 5000;
 
-  const dismiss = () => {
-    if (overlay.dataset.dismissed === "true") return;
-    overlay.dataset.dismissed = "true";
-    overlay.classList.add("is-hidden");
-    window.setTimeout(() => overlay.remove(), 500);
-  };
-
-  const dismissAfterMinimumTime = () => {
-    if (formationPending) {
-      logoSource.addEventListener("load", dismissAfterMinimumTime, { once: true });
-      logoSource.addEventListener("error", dismissAfterMinimumTime, { once: true });
+  const startAnimation = (particles) => {
+    if (reducedMotion) {
+      drawFrame(particles, 1, performance.now());
+      finish();
       return;
     }
-    const remaining = Math.max(0, minimumDisplayMs - (Date.now() - preloaderStartedAt), formationCompleteAt - Date.now());
-    window.setTimeout(dismiss, remaining);
+    const frame = (now) => {
+      const progress = Math.min(1, (now - startedAt) / duration);
+      drawFrame(particles, progress, now);
+      if (progress < 1) window.requestAnimationFrame(frame);
+      else {
+        drawFrame(particles, 1, now);
+        finish();
+      }
+    };
+    window.requestAnimationFrame(frame);
   };
 
-  if (document.readyState === "complete") {
-    dismissAfterMinimumTime();
-  } else {
-    window.addEventListener("load", dismissAfterMinimumTime, { once: true });
-  }
+  const logo = new Image();
+  logo.decoding = "async";
+  logo.onload = () => {
+    try {
+      startAnimation(makeTargetsFromLogo(logo));
+    } catch (error) {
+      console.error("MCT logo particle sampling failed:", error);
+      overlay.classList.add("is-fallback");
+      finish();
+    }
+  };
+  logo.onerror = () => {
+    console.error("MCT logo asset could not be loaded: /assets/icons/navlog.png");
+    overlay.classList.add("is-fallback");
+    finish();
+  };
+  logo.src = "/assets/icons/navlog.png?v=20261123-logo5";
+
+  const pageLoaded = document.readyState === "complete"
+    ? Promise.resolve()
+    : new Promise(resolve => window.addEventListener("load", resolve, { once: true }));
+
+  Promise.all([pageLoaded, animationDone]).then(() => {
+    const elapsed = performance.now() - startedAt;
+    const remaining = Math.max(0, duration - elapsed);
+    window.setTimeout(() => {
+      overlay.classList.add("is-hidden");
+      window.setTimeout(() => overlay.remove(), 500);
+    }, remaining);
+  });
 })();
-
-
-
 
 
 (async function loadSharedNavbar() {
