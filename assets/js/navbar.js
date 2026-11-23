@@ -25,13 +25,13 @@
         <span class="mct-preloader-brand-name">MCT CORPORATION</span>
         <span class="mct-preloader-brand-subtitle">MICRO CENTRAL TECHNOLOGY</span>
       </div>
-      <span class="mct-preloader-track" aria-hidden="true"><span></span></span>
+
     </div>`;
   document.body.appendChild(overlay);
 
   const css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "/assets/css/preloader.css?v=20261123-full6";
+  css.href = "/assets/css/preloader.css?v=20261123-brand8";
   document.head.appendChild(css);
 
   const canvas = overlay.querySelector(".mct-logo-canvas");
@@ -125,6 +125,36 @@
     const reveal = Math.min(1, Math.max(0, (progress - 0.72) / 0.2));
     const pulse = progress > 0.78 ? 1 + Math.sin((progress - 0.78) * 18) * 0.035 : 1;
 
+    // Expanding energy rings mark the moment the logo locks into place.
+    const impact = Math.max(0, Math.min(1, (progress - 0.69) / 0.22));
+    if (impact > 0 && impact < 1) {
+      const wave = impact * impact;
+      for (let ring = 0; ring < 3; ring++) {
+        const radius = 34 + wave * (250 + ring * 46);
+        ctx.globalAlpha = (1 - impact) * (0.3 - ring * 0.065);
+        ctx.strokeStyle = ring === 1 ? "#ff956b" : "#78aaff";
+        ctx.lineWidth = 1.2 + (1 - impact) * 2;
+        ctx.beginPath();
+        ctx.ellipse(canvas.width / 2, canvas.height / 2, radius * 1.65, radius * 0.48, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    }
+    // Orbiting sparks create depth around the forming mark.
+    for (let i = 0; i < 30; i++) {
+      const angle = time * (0.00035 + (i % 5) * 0.000035) + i * 2.094;
+      const orbit = 190 + (i % 6) * 25;
+      const ox = canvas.width / 2 + Math.cos(angle) * orbit * 1.8;
+      const oy = canvas.height / 2 + Math.sin(angle * 1.12) * orbit * 0.55;
+      const sparkAlpha = 0.2 + 0.35 * (0.5 + 0.5 * Math.sin(time * 0.004 + i));
+      ctx.globalAlpha = sparkAlpha * (1 - gather * 0.42);
+      ctx.fillStyle = i % 4 === 0 ? "#ff9b70" : "#9bc4ff";
+      ctx.shadowBlur = 12;
+      ctx.shadowColor = ctx.fillStyle;
+      ctx.beginPath();
+      ctx.arc(ox, oy, i % 4 === 0 ? 2.2 : 1.35, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.shadowBlur = 0;
     // Fine ambient glints around the forming wordmark.
     for (let i = 0; i < 46; i++) {
       const phase = i * 2.399 + time * 0.00022;
@@ -184,6 +214,24 @@
         ctx.arc(p.x, p.y, size * 2.5, 0, Math.PI * 2);
         ctx.fill();
       }
+    }
+    // A final sparkle burst radiates outward as the logo completes.
+    if (progress > 0.88 && progress < 1) {
+      const burst = (progress - 0.88) / 0.12;
+      for (let i = 0; i < 54; i++) {
+        const angle = (i / 54) * Math.PI * 2;
+        const distance = burst * (105 + (i % 7) * 15);
+        const bx = canvas.width / 2 + Math.cos(angle) * distance * 1.6;
+        const by = canvas.height / 2 + Math.sin(angle) * distance * 0.52;
+        ctx.globalAlpha = (1 - burst) * 0.8;
+        ctx.fillStyle = i % 5 === 0 ? "#ff9b70" : "#c5ddff";
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = ctx.fillStyle;
+        ctx.beginPath();
+        ctx.arc(bx, by, 1 + (i % 3) * 0.6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.shadowBlur = 0;
     }
     ctx.globalAlpha = 1;
   };
