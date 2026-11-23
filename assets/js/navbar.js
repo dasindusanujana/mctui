@@ -2,7 +2,7 @@
 
 /* MCT full-page preloader — shared across pages using the site navbar. */
 (() => {
-  const currentPath = window.location.pathname.replace(/\\/+$/, "") || "/";
+  const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
   const isHomePage = currentPath === "/" || currentPath === "/index.html";
   if (!isHomePage || document.getElementById("mct-page-preloader")) return;
 
