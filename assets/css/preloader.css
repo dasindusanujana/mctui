@@ -11,11 +11,6 @@
 .mct-preloader-ring{position:absolute;z-index:0;left:50%;top:50%;width:62%;height:46%;border:1px solid rgba(101,155,255,.12);border-radius:50%;transform:translate(-50%,-50%) rotate(-13deg);pointer-events:none}
 .mct-preloader-ring-one{animation:mct-ring-turn 9s linear infinite}
 .mct-preloader-ring-two{width:75%;height:57%;border-color:rgba(255,139,95,.09);transform:translate(-50%,-50%) rotate(18deg);animation:mct-ring-turn-reverse 13s linear infinite}
-.mct-preloader-brand{display:flex;flex-direction:column;align-items:center;gap:8px;min-height:62px;opacity:0;transform:translateY(13px) scale(.97);filter:blur(7px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.8,.2,1),filter 1s ease}
-.mct-page-preloader.is-formed .mct-preloader-brand{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
-.mct-preloader-brand-name{display:block;color:#fff;font-family:"HONOR Sans",Arial,sans-serif;font-size:clamp(25px,5.1vw,49px);font-weight:800;letter-spacing:clamp(.12em,1.1vw,.28em);line-height:1.15;text-indent:.18em;text-shadow:0 0 12px rgba(96,158,255,.6),0 0 36px rgba(63,119,255,.35)}
-.mct-preloader-brand-subtitle{display:block;color:#a9c5f3;font-family:"HONOR Sans",Arial,sans-serif;font-size:clamp(9px,1.1vw,12px);font-weight:700;letter-spacing:.36em;text-indent:.36em}
-.mct-page-preloader.is-fallback .mct-preloader-brand{opacity:1;transform:none;filter:none}
 @keyframes mct-bg-rotate{to{transform:rotate(360deg)}}
 @keyframes mct-stars-drift{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(1.5%,-1%,0) scale(1.04)}}
 @keyframes mct-ring-breathe{0%,100%{transform:scale(.94);opacity:.28}50%{transform:scale(1.04);opacity:.72}}
