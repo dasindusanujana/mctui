@@ -208,3 +208,36 @@
 @media(prefers-reduced-motion:reduce){
   .portfolio-project-link{transition:none}
 }
+
+
+/* Align the featured project section with MCT's light page palette. */
+.portfolio-showcase{
+  color:#171b26;
+  background:
+    radial-gradient(ellipse at 88% 12%,rgba(49,89,217,.07),transparent 35%),
+    linear-gradient(180deg,#f2f5fc 0%,#fff 82%);
+}
+.portfolio-showcase::before{
+  background-image:linear-gradient(rgba(49,89,217,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(49,89,217,.035) 1px,transparent 1px);
+  opacity:.55;
+}
+.portfolio-showcase-heading .eyebrow{color:#3159d9}
+.portfolio-showcase-heading .eyebrow-line{background:#3159d9}
+.portfolio-showcase-heading h2{color:#171b26}
+.portfolio-showcase-heading h2 span{color:#3159d9}
+.portfolio-showcase-heading>p:last-child{color:#697180}
+.portfolio-project{
+  border-color:#e1e7f1;
+  background:#fff;
+  box-shadow:0 24px 65px rgba(27,54,105,.1);
+}
+.portfolio-project-kicker{color:#3159d9}
+.portfolio-project-kicker span{color:#8a93a3}
+.portfolio-project-copy h3{color:#171b26}
+.portfolio-project-copy h3 em{color:#3159d9}
+.portfolio-project-description{color:#626d7e}
+.portfolio-project-tags span{
+  border-color:#dce5f6;
+  color:#3b4d71;
+  background:#f3f6fc;
+}
