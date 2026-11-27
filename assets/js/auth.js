@@ -27,6 +27,7 @@ const resetPasswordButton = document.getElementById("authResetPassword");
 const verifyModal = document.getElementById("authVerifyModal");
 const verifyEmail = document.getElementById("authVerifyEmail");
 const verifyClose = document.getElementById("authVerifyClose");
+const termsAccepted = document.getElementById("authTermsAccepted");
 let isCreateMode = false;
 
 provider.setCustomParameters({ prompt: "select_account" });
@@ -48,6 +49,11 @@ function getSafeNextPath() {
 }
 
 signInButton?.addEventListener("click", async () => {
+  if (!termsAccepted?.checked) {
+    showFeedback("Please accept the Terms & Conditions and Privacy Policy before continuing with Google.");
+    termsAccepted?.focus();
+    return;
+  }
   signInButton.disabled = true;
   signInButton.querySelector("span").textContent = "Connecting to Google…";
   showFeedback("");
@@ -76,6 +82,11 @@ emailForm?.addEventListener("submit", async (event) => {
   const password = emailForm.elements.password.value;
   if (!email || password.length < 6) {
     showFeedback("Enter a valid email and a password with at least 6 characters.");
+    return;
+  }
+  if (isCreateMode && !termsAccepted?.checked) {
+    showFeedback("Please accept the Terms & Conditions and Privacy Policy before creating your account.");
+    termsAccepted?.focus();
     return;
   }
   emailSubmit.disabled = true;
@@ -128,6 +139,7 @@ modeToggle?.addEventListener("click", () => {
   emailForm.elements.password.autocomplete = isCreateMode ? "new-password" : "current-password";
   modeToggle.textContent = isCreateMode ? "Already have an account? Sign in" : "Create a new account";
   resetPasswordButton.hidden = isCreateMode;
+  if (termsAccepted) termsAccepted.checked = false;
   showFeedback("");
 });
 
