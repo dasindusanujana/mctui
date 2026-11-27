@@ -25,6 +25,8 @@ const signOutButton = document.getElementById("authSignOut");
 const provider = new GoogleAuthProvider();
 const emailForm = document.getElementById("emailAuthForm");
 const emailSubmit = document.getElementById("emailAuthSubmit");
+const passwordInput = document.getElementById("authPassword");
+const passwordToggle = document.getElementById("authPasswordToggle");
 const modeToggle = document.getElementById("authModeToggle");
 const authTitle = document.getElementById("authTitle");
 const resetPasswordButton = document.getElementById("authResetPassword");
@@ -54,6 +56,15 @@ function showFeedback(message, success = false) {
 
   if (text && success) feedback.textContent = text;
 }
+
+passwordToggle?.addEventListener("click", () => {
+  if (!passwordInput) return;
+  const show = passwordInput.type === "password";
+  passwordInput.type = show ? "text" : "password";
+  passwordToggle.setAttribute("aria-pressed", String(show));
+  passwordToggle.setAttribute("aria-label", show ? "Hide password" : "Show password");
+  passwordToggle.title = show ? "Hide password" : "Show password";
+});
 
 errorClose?.addEventListener("click", () => errorModal?.close());
 errorModal?.addEventListener("click", (event) => {
@@ -191,7 +202,6 @@ verifyClose?.addEventListener("click", () => {
   if (emailSubmit) emailSubmit.textContent = "Sign in with Email";
   if (emailForm?.elements.password) {
     emailForm.elements.password.autocomplete = "current-password";
-    emailForm.elements.password.value = "";
   }
   if (modeToggle) modeToggle.textContent = "Sign up";
   if (resetPasswordButton) resetPasswordButton.hidden = false;
