@@ -271,13 +271,19 @@ resetPasswordButton?.addEventListener("click", async () => {
 });
 
 onAuthStateChanged(auth, (user) => {
-  // Keep the sign-in page layout in place; confirm authentication with a short message.
-  signedOutPanel.hidden = false;
-  signedInPanel.hidden = true;
-
-  if (user) {
-    showFeedback("You are signed in successfully.", true);
+  if (!user) {
+    signedOutPanel.hidden = false;
+    signedInPanel.hidden = true;
+    return;
   }
+  signedOutPanel.hidden = true;
+  signedInPanel.hidden = false;
+  userName.textContent = user.displayName || "MCT Member";
+  userEmail.textContent = user.email || "";
+  avatar.textContent = (user.displayName || user.email || "M").trim().charAt(0).toUpperCase();
+  // Only show Continue when the sign-in flow supplied a safe destination.
+  if (continueButton) continueButton.hidden = !getSafeNextPath();
+  showFeedback("You are securely signed in.", true);
 });
 
 continueButton?.addEventListener("click", () => {
