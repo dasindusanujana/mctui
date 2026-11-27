@@ -14,6 +14,9 @@ const signInButton = document.getElementById("googleSignIn");
 const signedOutPanel = document.getElementById("authSignedOut");
 const signedInPanel = document.getElementById("authSignedIn");
 const feedback = document.getElementById("authFeedback");
+const errorModal = document.getElementById("authErrorModal");
+const errorMessage = document.getElementById("authErrorMessage");
+const errorClose = document.getElementById("authErrorClose");
 const userName = document.getElementById("authUserName");
 const userEmail = document.getElementById("authUserEmail");
 const avatar = document.getElementById("authAvatar");
@@ -39,9 +42,23 @@ let isCreateMode = false;
 provider.setCustomParameters({ prompt: "select_account" });
 
 function showFeedback(message, success = false) {
-  feedback.textContent = message;
+  const text = String(message || "");
+  feedback.textContent = "";
   feedback.classList.toggle("is-success", success);
+
+  if (text && !success) {
+    if (errorMessage) errorMessage.textContent = text;
+    if (errorModal && !errorModal.open) errorModal.showModal();
+    return;
+  }
+
+  if (text && success) feedback.textContent = text;
 }
+
+errorClose?.addEventListener("click", () => errorModal?.close());
+errorModal?.addEventListener("click", (event) => {
+  if (event.target === errorModal) errorModal.close();
+});
 
 function getSafeNextPath() {
   const requested = new URLSearchParams(window.location.search).get("next");
@@ -91,7 +108,8 @@ termsCancelButton?.addEventListener("click", () => {
 
 termsAcceptButton?.addEventListener("click", async () => {
   if (!termsAccepted?.checked) {
-    if (termsError) termsError.textContent = "Please tick the box to accept before continuing.";
+    if (termsError) termsError.textContent = "";
+    showFeedback("Please tick the box to accept before continuing.");
     termsAccepted?.focus();
     return;
   }
