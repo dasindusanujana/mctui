@@ -31,7 +31,13 @@
           <label for="authEmail">Email address</label>
           <input id="authEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
           <label for="authPassword">Password</label>
-          <input id="authPassword" name="password" type="password" autocomplete="current-password" minlength="6" placeholder="At least 6 characters" required>
+          <div class="auth-password-wrap">
+            <input id="authPassword" name="password" type="password" autocomplete="current-password" minlength="6" placeholder="At least 6 characters" required>
+            <button class="auth-password-toggle" id="authPasswordToggle" type="button" aria-label="Show password" aria-pressed="false" title="Show password">
+              <svg class="auth-eye-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="auth-eye-closed" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a15.8 15.8 0 0 1-4 4.7M6.2 6.2C3.5 8.1 2 12 2 12s3.6 7 10 7c1.2 0 2.3-.2 3.3-.6"/></svg>
+            </button>
+          </div>
           <button class="auth-continue-button" id="emailAuthSubmit" type="submit">Sign in with Email</button>
         </form>
         <div class="auth-email-actions">
