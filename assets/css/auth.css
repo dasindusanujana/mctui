@@ -117,3 +117,14 @@
 .auth-error-close:hover{background:#b91c1c}
 .auth-error-modal[open]{animation:none!important}
 @media(max-width:520px){.auth-error-card{padding:26px 21px 22px}.auth-error-card h2{font-size:21px}}
+
+/* Password field with an accessible show/hide eye control */
+.auth-password-wrap{position:relative;width:100%}
+.auth-password-wrap input{padding-right:48px}
+.auth-password-toggle{position:absolute;top:50%;right:10px;display:grid;width:30px;height:30px;place-items:center;transform:translateY(-50%);padding:0;border:0;border-radius:7px;background:transparent;color:#74839a;cursor:pointer}
+.auth-password-toggle:hover{background:#f0f4fb;color:#2458e8}
+.auth-password-toggle svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.auth-password-toggle .auth-eye-closed{display:none}
+.auth-password-toggle[aria-pressed="true"] .auth-eye-open{display:none}
+.auth-password-toggle[aria-pressed="true"] .auth-eye-closed{display:block}
+.auth-password-toggle:focus-visible{outline:2px solid #4775ed;outline-offset:2px}
