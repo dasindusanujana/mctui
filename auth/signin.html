@@ -77,6 +77,16 @@
     </div>
   </dialog>
 
+  <dialog class="auth-error-modal" id="authErrorModal" aria-labelledby="authErrorTitle">
+    <div class="auth-error-card">
+      <div class="auth-error-icon" aria-hidden="true">!</div>
+      <p class="auth-error-eyebrow">MCT CORPORATION · WARNING</p>
+      <h2 id="authErrorTitle">Something went wrong</h2>
+      <p class="auth-error-message" id="authErrorMessage" role="alert" aria-live="assertive"></p>
+      <button class="auth-error-close" id="authErrorClose" type="button">Got it</button>
+    </div>
+  </dialog>
+
   <dialog class="auth-verify-modal" id="authVerifyModal" aria-labelledby="authVerifyTitle">
     <div class="auth-verify-modal-card">
       <div class="auth-verify-icon" aria-hidden="true">✉</div>
