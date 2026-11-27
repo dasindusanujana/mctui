@@ -23,6 +23,7 @@ const provider = new GoogleAuthProvider();
 const emailForm = document.getElementById("emailAuthForm");
 const emailSubmit = document.getElementById("emailAuthSubmit");
 const modeToggle = document.getElementById("authModeToggle");
+const authTitle = document.getElementById("authTitle");
 const resetPasswordButton = document.getElementById("authResetPassword");
 const verifyModal = document.getElementById("authVerifyModal");
 const verifyEmail = document.getElementById("authVerifyEmail");
@@ -144,7 +145,7 @@ async function runEmailAuthentication(email, password, createMode) {
     showFeedback(messages[error.code] || "Unable to authenticate. Please try again.");
   } finally {
     emailSubmit.disabled = false;
-    emailSubmit.textContent = isCreateMode ? "Create MCT Account" : "Sign in with Email";
+    emailSubmit.textContent = isCreateMode ? "Sign up" : "Sign in with Email";
   }
 }
 
@@ -172,7 +173,8 @@ modeToggle?.addEventListener("click", () => {
   isCreateMode = !isCreateMode;
   emailSubmit.textContent = isCreateMode ? "Create MCT Account" : "Sign in with Email";
   emailForm.elements.password.autocomplete = isCreateMode ? "new-password" : "current-password";
-  modeToggle.textContent = isCreateMode ? "Already have an account? Sign in" : "Create a new account";
+  modeToggle.textContent = isCreateMode ? "Already have an account? Sign in" : "Sign up";
+  if (authTitle) authTitle.textContent = isCreateMode ? "Sign up" : "Sign in to your account";
   resetPasswordButton.hidden = isCreateMode;
   if (termsAccepted) termsAccepted.checked = false;
   showFeedback("");
