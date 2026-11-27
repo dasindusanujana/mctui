@@ -78,10 +78,24 @@
 .auth-verify-modal[open]{animation:none!important;transition:none!important}
 
 
-/* Required consent before Google authentication or new account creation */
-.auth-consent{display:flex;align-items:flex-start;gap:10px;margin:0 0 17px;padding:13px 14px;border:1px solid #e2e9f5;border-radius:10px;background:#f8faff;color:#66748a;text-align:left;font-size:10.5px;line-height:1.75;cursor:pointer}
-.auth-consent input{width:16px;height:16px;flex:0 0 16px;margin:1px 0 0;accent-color:#2458e8;cursor:pointer}
-.auth-consent span{min-width:0}
-.auth-consent a{color:#2458e8;font-weight:700;text-decoration:underline;text-decoration-color:#c4d2fa;text-underline-offset:2px}
-.auth-consent a:hover{color:#173fae;text-decoration-color:currentColor}
-.auth-consent:focus-within{border-color:#8ca8f4;box-shadow:0 0 0 3px rgba(36,88,232,.08)}
+
+/* Terms acceptance popup shown before Google sign-in or new account creation */
+.auth-terms-modal{width:min(calc(100% - 32px),480px);max-width:480px;padding:0;border:1px solid #e1e8f3;border-radius:21px;background:transparent;color:#10213d;box-shadow:0 28px 90px rgba(7,25,61,.28)}
+.auth-terms-modal::backdrop{background:rgba(5,18,43,.66);backdrop-filter:blur(6px)}
+.auth-terms-card{padding:32px 30px 26px;border-radius:21px;background:#fff;text-align:left}
+.auth-terms-icon{display:grid;width:48px;height:48px;place-items:center;margin-bottom:17px;border-radius:15px;background:#edf3ff;color:#2458e8;font-size:22px;font-weight:800}
+.auth-terms-eyebrow{margin:0 0 8px;color:#5578c5;font-size:9px;font-weight:800;letter-spacing:.14em}
+.auth-terms-card h2{margin:0;color:#10213d;font-size:25px;letter-spacing:-.04em}
+.auth-terms-copy{margin:12px 0 17px;color:#68778e;font-size:12px;line-height:1.8}
+.auth-terms-links{display:grid;gap:8px;margin-bottom:17px}
+.auth-terms-links a{color:#2458e8;font-size:11px;font-weight:700;text-decoration:none}
+.auth-terms-links a:hover{text-decoration:underline}
+.auth-terms-check{display:flex;align-items:flex-start;gap:10px;padding:13px;border:1px solid #e2e9f5;border-radius:10px;background:#f8faff;color:#52627b;font-size:11px;line-height:1.7;cursor:pointer}
+.auth-terms-check input{width:17px;height:17px;flex:0 0 17px;margin:1px 0 0;accent-color:#2458e8}
+.auth-terms-error{min-height:16px;margin:7px 0 2px;color:#b23b36;font-size:10px}
+.auth-terms-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:10px}
+.auth-terms-actions button{min-height:43px;padding:0 17px;border-radius:9px;font:600 11px "HONOR Sans",sans-serif;cursor:pointer}
+.auth-terms-cancel{border:1px solid #dfe6f0;background:#fff;color:#66748a}
+.auth-terms-accept{border:0;background:#2458e8;color:#fff}
+.auth-terms-accept:hover{background:#1949cc}
+@media(max-width:520px){.auth-terms-card{padding:26px 21px 21px}.auth-terms-card h2{font-size:22px}.auth-terms-actions{display:grid;grid-template-columns:1fr 1.35fr}.auth-terms-actions button{padding:0 10px}}
