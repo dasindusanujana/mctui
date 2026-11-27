@@ -100,10 +100,9 @@
 .auth-terms-accept:hover{background:#1949cc}
 @media(max-width:520px){.auth-terms-card{padding:26px 21px 21px}.auth-terms-card h2{font-size:22px}.auth-terms-actions{display:grid;grid-template-columns:1fr 1.35fr}.auth-terms-actions button{padding:0 10px}}
 
-/* Keep the Sign up and Forgot password actions side by side with no gap. */
-.auth-email-actions{justify-content:center;gap:0}
+/* Keep Sign up and Forgot password as separate actions with clear spacing. */
+.auth-email-actions{justify-content:space-between;gap:12px}
 .auth-email-actions button{padding:4px 0}
-.auth-email-actions button+button{margin-left:0}
 
 /* Red warning popup for authentication errors */
 .auth-error-modal{width:min(calc(100% - 32px),430px);max-width:430px;padding:0;border:1px solid #fecaca;border-radius:19px;background:transparent;color:#3b1111;box-shadow:0 28px 90px rgba(75,10,10,.28)}
