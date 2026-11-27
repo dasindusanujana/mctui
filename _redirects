@@ -1,0 +1,13 @@
+# Send common WordPress admin and login URLs to the MCT notice page
+/wp-admin /wp-admin.html 302
+/wp-admin/ /wp-admin.html 302
+/wp-admin/index.php /wp-admin.html 302
+/wp-admin.php /wp-admin.html 302
+/wp-login.php /wp-admin.html 302
+/wp-login /wp-admin.html 302
+/wordpress/wp-admin /wp-admin.html 302
+/wordpress/wp-admin/ /wp-admin.html 302
+/wordpress/wp-login.php /wp-admin.html 302
+/blog/wp-admin /wp-admin.html 302
+/blog/wp-admin/ /wp-admin.html 302
+/blog/wp-login.php /wp-admin.html 302
