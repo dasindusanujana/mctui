@@ -2,6 +2,8 @@ import { auth } from "./firebase.js";
 import {
   GoogleAuthProvider,
   signInWithPopup,
+  getAdditionalUserInfo,
+  deleteUser,
   onAuthStateChanged,
   signOut,
   createUserWithEmailAndPassword,
@@ -39,6 +41,7 @@ const termsAcceptButton = document.getElementById("authTermsAccept");
 const termsCancelButton = document.getElementById("authTermsCancel");
 const termsError = document.getElementById("authTermsError");
 let pendingTermsAction = null;
+let pendingTermsCancel = null;
 let isCreateMode = false;
 
 provider.setCustomParameters({ prompt: "select_account" });
@@ -87,7 +90,20 @@ async function runGoogleSignIn() {
   signInButton.querySelector("span").textContent = "Connecting to Google…";
   showFeedback("");
   try {
-    await signInWithPopup(auth, provider);
+    const credential = await signInWithPopup(auth, provider);
+    if (getAdditionalUserInfo(credential)?.isNewUser) {
+      openTermsDialog(
+        () => showFeedback("Google account created successfully.", true),
+        async () => {
+          try {
+            await deleteUser(credential.user);
+          } finally {
+            await signOut(auth);
+          }
+        }
+      );
+      return;
+    }
     showFeedback("Google authentication successful.", true);
   } catch (error) {
     console.error("MCT Google sign-in:", error);
@@ -104,17 +120,29 @@ async function runGoogleSignIn() {
   }
 }
 
-function openTermsDialog(action) {
+function openTermsDialog(action, onCancel = null) {
   pendingTermsAction = action;
+  pendingTermsCancel = onCancel;
+  if (termsAccepted) termsAccepted.checked = false;
   if (termsError) termsError.textContent = "";
   termsModal?.showModal();
 }
 
-signInButton?.addEventListener("click", () => openTermsDialog(runGoogleSignIn));
+signInButton?.addEventListener("click", runGoogleSignIn);
 
-termsCancelButton?.addEventListener("click", () => {
+termsCancelButton?.addEventListener("click", async () => {
+  const cancel = pendingTermsCancel;
   pendingTermsAction = null;
+  pendingTermsCancel = null;
   termsModal?.close();
+  if (cancel) {
+    try {
+      await cancel();
+    } catch (error) {
+      console.error("MCT Google account cancellation:", error);
+      showFeedback("Unable to cancel the new Google account. Please contact support.");
+    }
+  }
 });
 
 termsAcceptButton?.addEventListener("click", async () => {
@@ -126,14 +154,14 @@ termsAcceptButton?.addEventListener("click", async () => {
   }
   const action = pendingTermsAction;
   pendingTermsAction = null;
+  pendingTermsCancel = null;
   termsModal?.close();
   if (action) await action();
 });
 
 termsModal?.addEventListener("click", (event) => {
   if (event.target === termsModal) {
-    pendingTermsAction = null;
-    termsModal.close();
+    termsCancelButton?.click();
   }
 });
 
