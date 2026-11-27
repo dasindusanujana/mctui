@@ -164,7 +164,22 @@ emailForm?.addEventListener("submit", async (event) => {
   await runEmailAuthentication(email, password, false);
 });
 
-verifyClose?.addEventListener("click", () => verifyModal?.close());
+verifyClose?.addEventListener("click", () => {
+  verifyModal?.close();
+
+  // After account creation, return the page to the sign-in state.
+  isCreateMode = false;
+  if (authTitle) authTitle.textContent = "Sign in to your account";
+  if (emailSubmit) emailSubmit.textContent = "Sign in with Email";
+  if (emailForm?.elements.password) {
+    emailForm.elements.password.autocomplete = "current-password";
+    emailForm.elements.password.value = "";
+  }
+  if (modeToggle) modeToggle.textContent = "Sign up";
+  if (resetPasswordButton) resetPasswordButton.hidden = false;
+  if (termsAccepted) termsAccepted.checked = false;
+  showFeedback("Your account is created. Verify your email, then sign in here.", true);
+});
 verifyModal?.addEventListener("click", (event) => {
   if (event.target === verifyModal) verifyModal.close();
 });
