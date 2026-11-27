@@ -104,3 +104,16 @@
 .auth-email-actions{justify-content:center;gap:0}
 .auth-email-actions button{padding:4px 0}
 .auth-email-actions button+button{margin-left:0}
+
+/* Red warning popup for authentication errors */
+.auth-error-modal{width:min(calc(100% - 32px),430px);max-width:430px;padding:0;border:1px solid #fecaca;border-radius:19px;background:transparent;color:#3b1111;box-shadow:0 28px 90px rgba(75,10,10,.28)}
+.auth-error-modal::backdrop{background:rgba(30,8,12,.58);backdrop-filter:blur(5px)}
+.auth-error-card{padding:30px 28px 25px;border-radius:19px;background:#fff;text-align:center}
+.auth-error-icon{display:grid;width:54px;height:54px;place-items:center;margin:0 auto 16px;border:1px solid #fecaca;border-radius:17px;background:#fff1f1;color:#dc2626;font-size:29px;font-weight:800}
+.auth-error-eyebrow{margin:0 0 8px;color:#dc2626;font-size:9px;font-weight:800;letter-spacing:.15em}
+.auth-error-card h2{margin:0;color:#451515;font-size:23px;letter-spacing:-.035em}
+.auth-error-message{margin:12px 0 22px;color:#7f1d1d;font-size:12px;line-height:1.75;overflow-wrap:anywhere}
+.auth-error-close{width:100%;min-height:46px;border:0;border-radius:10px;background:#dc2626;color:#fff;font:600 12px "HONOR Sans",sans-serif;cursor:pointer;transition:background .2s}
+.auth-error-close:hover{background:#b91c1c}
+.auth-error-modal[open]{animation:none!important}
+@media(max-width:520px){.auth-error-card{padding:26px 21px 22px}.auth-error-card h2{font-size:21px}}
