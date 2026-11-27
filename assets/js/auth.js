@@ -27,7 +27,12 @@ const resetPasswordButton = document.getElementById("authResetPassword");
 const verifyModal = document.getElementById("authVerifyModal");
 const verifyEmail = document.getElementById("authVerifyEmail");
 const verifyClose = document.getElementById("authVerifyClose");
+const termsModal = document.getElementById("authTermsModal");
 const termsAccepted = document.getElementById("authTermsAccepted");
+const termsAcceptButton = document.getElementById("authTermsAccept");
+const termsCancelButton = document.getElementById("authTermsCancel");
+const termsError = document.getElementById("authTermsError");
+let pendingTermsAction = null;
 let isCreateMode = false;
 
 provider.setCustomParameters({ prompt: "select_account" });
@@ -48,12 +53,7 @@ function getSafeNextPath() {
   }
 }
 
-signInButton?.addEventListener("click", async () => {
-  if (!termsAccepted?.checked) {
-    showFeedback("Please accept the Terms & Conditions and Privacy Policy before continuing with Google.");
-    termsAccepted?.focus();
-    return;
-  }
+async function runGoogleSignIn() {
   signInButton.disabled = true;
   signInButton.querySelector("span").textContent = "Connecting to Google…";
   showFeedback("");
@@ -73,27 +73,47 @@ signInButton?.addEventListener("click", async () => {
     signInButton.disabled = false;
     signInButton.querySelector("span").textContent = "Continue with Google";
   }
+}
+
+function openTermsDialog(action) {
+  pendingTermsAction = action;
+  if (termsError) termsError.textContent = "";
+  termsModal?.showModal();
+}
+
+signInButton?.addEventListener("click", () => openTermsDialog(runGoogleSignIn));
+
+termsCancelButton?.addEventListener("click", () => {
+  pendingTermsAction = null;
+  termsModal?.close();
 });
 
-
-emailForm?.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const email = emailForm.elements.email.value.trim();
-  const password = emailForm.elements.password.value;
-  if (!email || password.length < 6) {
-    showFeedback("Enter a valid email and a password with at least 6 characters.");
-    return;
-  }
-  if (isCreateMode && !termsAccepted?.checked) {
-    showFeedback("Please accept the Terms & Conditions and Privacy Policy before creating your account.");
+termsAcceptButton?.addEventListener("click", async () => {
+  if (!termsAccepted?.checked) {
+    if (termsError) termsError.textContent = "Please tick the box to accept before continuing.";
     termsAccepted?.focus();
     return;
   }
+  const action = pendingTermsAction;
+  pendingTermsAction = null;
+  termsModal?.close();
+  if (action) await action();
+});
+
+termsModal?.addEventListener("click", (event) => {
+  if (event.target === termsModal) {
+    pendingTermsAction = null;
+    termsModal.close();
+  }
+});
+
+
+async function runEmailAuthentication(email, password, createMode) {
   emailSubmit.disabled = true;
-  emailSubmit.textContent = isCreateMode ? "Creating account…" : "Signing in…";
+  emailSubmit.textContent = createMode ? "Creating account…" : "Signing in…";
   showFeedback("");
   try {
-    if (isCreateMode) {
+    if (createMode) {
       const credential = await createUserWithEmailAndPassword(auth, email, password);
       await sendEmailVerification(credential.user);
       await signOut(auth);
@@ -126,6 +146,21 @@ emailForm?.addEventListener("submit", async (event) => {
     emailSubmit.disabled = false;
     emailSubmit.textContent = isCreateMode ? "Create MCT Account" : "Sign in with Email";
   }
+}
+
+emailForm?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const email = emailForm.elements.email.value.trim();
+  const password = emailForm.elements.password.value;
+  if (!email || password.length < 6) {
+    showFeedback("Enter a valid email and a password with at least 6 characters.");
+    return;
+  }
+  if (isCreateMode) {
+    openTermsDialog(() => runEmailAuthentication(email, password, true));
+    return;
+  }
+  await runEmailAuthentication(email, password, false);
 });
 
 verifyClose?.addEventListener("click", () => verifyModal?.close());
