@@ -1,0 +1,13 @@
+# Redirect common WordPress admin/login paths to the MCT information page
+/wp-admin /wp-admin.html 301
+/wp-admin/ /wp-admin.html 301
+/wp-login.php /wp-admin.html 301
+/wp-login /wp-admin.html 301
+/wp-admin.php /wp-admin.html 301
+/wp-admin/index.php /wp-admin.html 301
+/wordpress/wp-admin /wp-admin.html 301
+/wordpress/wp-admin/ /wp-admin.html 301
+/wordpress/wp-login.php /wp-admin.html 301
+/blog/wp-admin /wp-admin.html 301
+/blog/wp-admin/ /wp-admin.html 301
+/blog/wp-login.php /wp-admin.html 301
