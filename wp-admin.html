@@ -12,32 +12,24 @@
     html,body{min-height:100%;margin:0}
     body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 50% 0%,#e7f0ff 0,transparent 48%),#f7f9fd;display:grid;place-items:center;padding:28px}
     .page{width:min(100%,560px);text-align:center}
-    .brand{display:inline-flex;align-items:center;gap:10px;margin-bottom:42px;color:#1b2a45;text-decoration:none;font-size:14px;font-weight:750;letter-spacing:.08em}
-    .brand img{width:34px;height:34px;object-fit:contain}
     .panel{background:rgba(255,255,255,.92);border:1px solid rgba(218,228,243,.95);border-radius:28px;padding:52px 42px 44px;box-shadow:0 24px 70px rgba(31,67,125,.09),0 3px 10px rgba(31,67,125,.04)}
-    .wp-mark{width:92px;height:92px;margin:0 auto 28px;display:grid;place-items:center;border-radius:50%;background:#fff;box-shadow:0 8px 28px rgba(20,53,102,.12);border:1px solid #e6edf7}
-    .wp-mark svg{width:72px;height:72px;display:block}
+    .wp-mark{width:112px;height:92px;margin:0 auto 28px;display:grid;place-items:center}
+    .wp-mark img{display:block;width:100px;height:auto;max-height:86px;object-fit:contain}
+    .wp-mark img:not([src]){display:none}
     .eyebrow{margin:0 0 12px;color:var(--blue);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
     h1{margin:0 auto 14px;font-size:clamp(27px,5vw,36px);line-height:1.15;letter-spacing:-.045em;font-weight:780}
     .message{margin:0 auto;color:var(--muted);font-size:15px;line-height:1.75;max-width:390px}
     .divider{height:1px;background:var(--line);margin:30px 0 20px}
     .note{margin:0;color:#8994a8;font-size:12px;line-height:1.6}
-    @media(max-width:520px){body{padding:18px}.brand{margin-bottom:28px}.panel{padding:40px 24px 32px;border-radius:22px}.wp-mark{width:82px;height:82px}.wp-mark svg{width:64px;height:64px}}
+    @media(max-width:520px){body{padding:18px}.panel{padding:40px 24px 32px;border-radius:22px}.wp-mark{width:104px;height:84px}.wp-mark img{width:92px;max-height:78px}}
     @media(prefers-reduced-motion:no-preference){.panel{animation:appear .55s cubic-bezier(.2,.75,.25,1) both}@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}}
   </style>
 </head>
 <body>
   <main class="page">
-    <div class="brand" aria-label="MCT Corporation">
-      <img src="/assets/icons/navlog.png" alt="">
-      <span>MCT CORPORATION</span>
-    </div>
     <section class="panel" aria-labelledby="page-title">
-      <div class="wp-mark" role="img" aria-label="WordPress logo">
-        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <circle cx="50" cy="50" r="46" fill="#21759b"/>
-          <path fill="#fff" d="M50 11.5c-21.25 0-38.5 17.25-38.5 38.5 0 15.35 9 28.6 22 34.8L14.9 34.1A35.1 35.1 0 0 1 50 14.9c9.7 0 18.5 3.9 24.9 10.2a34.7 34.7 0 0 0-24.9-13.6Zm-3.7 72.8-11.8-32.4-9.7 26.7a35 35 0 0 0 21.5 5.7Zm24.4-2.8a35 35 0 0 0 15.8-45.2L72 76.8c-.8 2-1.8 3.6-3.3 4.7ZM58.5 85l-8.2-22.6L42 85.2c2.6.6 5.3.9 8 .9 2.9 0 5.7-.4 8.5-1.1Zm-6.8-32.6-5.4-14.8c-.9-2.4-1.7-4.7-1.7-6.9 0-2.7 1.3-5.2 3.4-5.2.3 0 .6 0 .9.1a35 35 0 0 0-31.1 8.1l13.4 36.7 9.4-25.8-1.1-3.1c-.9-2.4-1.7-4.7-1.7-6.9 0-2.7 1.3-5.2 3.4-5.2 2 0 3.1 2.1 3.1 4.5 0 2.2-.8 4.7-1.7 7.6l-2.2 7.2 8.9 26.4 10.3-30.6Z"/>
-        </svg>
+      <div class="wp-mark">
+        <img src="https://s.w.org/images/w-logo-blue.png" alt="Official WordPress logo" width="100" height="86">
       </div>
       <p class="eyebrow">Site information</p>
       <h1 id="page-title">This is not a WordPress site</h1>
