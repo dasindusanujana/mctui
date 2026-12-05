@@ -34,3 +34,4 @@
 .mct-cookie-dialog-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:18px}
 @media(max-width:680px){.mct-cookie-banner{left:12px;right:12px;bottom:12px;padding:18px;border-radius:16px;grid-template-columns:1fr;gap:14px}.mct-cookie-actions{display:grid;grid-template-columns:1fr 1fr;justify-content:stretch}.mct-cookie-actions .mct-cookie-btn-primary{grid-column:1/-1;grid-row:1}.mct-cookie-actions .mct-cookie-btn{width:100%}.mct-cookie-copy{font-size:11px}.mct-cookie-dialog{padding:21px}}
 @media(prefers-reduced-motion:reduce){.mct-cookie-btn,.mct-cookie-switch span,.mct-cookie-switch span:before{transition:none}}
+\n.mct-cookie-settings-link{background:none;border:0;padding:0;cursor:pointer;font-family:inherit}\n
