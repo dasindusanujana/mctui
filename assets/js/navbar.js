@@ -205,7 +205,7 @@
 (() => {
   if (document.querySelector('script[data-mct-cookie-consent]')) return;
   const script = document.createElement("script");
-  script.src = "/assets/js/cookie-consent.js";
+  script.src = "/assets/js/cookie-consent.js?v=3";
   script.defer = true;
   script.dataset.mctCookieConsent = "true";
   document.body.appendChild(script);
