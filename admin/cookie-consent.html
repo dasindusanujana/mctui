@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="/assets/icons/favicon.svg">
+  <title>Banner &amp; Terms | MCT Admin</title>
+  <link rel="stylesheet" href="/assets/css/navbar.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+  <link rel="stylesheet" href="/assets/css/admin-cookie.css">
+</head>
+<body class="admin-page">
+  <a class="nav-skip-link" href="#main-content">Skip to content</a>
+  <div data-site-navbar></div>
+  <main id="main-content" class="admin-wrap cookie-admin-wrap">
+    <p id="cookieAdminStatus" class="admin-subtitle" role="status">Verifying Main Admin access…</p>
+    <div id="cookieAdminContent" hidden>
+      <header class="cookie-admin-header">
+        <div><p class="admin-eyebrow">MCT CORPORATION · PRIVACY CONTROL</p><h1 class="admin-title">Banner &amp; Terms</h1><p class="admin-subtitle">Manage the public cookie notice and publish a new consent version.</p></div>
+        <a class="cookie-back-link" href="/admin/index.html">← Admin Dashboard</a>
+      </header>
+      <section class="cookie-admin-panel">
+        <div class="cookie-admin-panel-head"><div><p class="admin-eyebrow">CONSENT VERSION</p><h2>Version control</h2><p class="admin-subtitle">Publishing a higher version asks every visitor to review the notice again, including visitors who accepted or rejected an earlier version.</p></div><span class="cookie-admin-role">MAIN ADMIN ONLY</span></div>
+        <div class="cookie-version-row"><div><span class="cookie-field-label">Currently published</span><strong id="cookieCurrentVersion">Loading…</strong></div><div><label class="cookie-field-label" for="cookieNextVersion">New version number</label><input class="admin-input" id="cookieNextVersion" type="number" min="2" max="100000" step="1" required></div></div>
+        <form id="cookieSettingsForm">
+          <label class="cookie-field-label" for="cookieBannerTitle">Banner heading</label>
+          <input class="admin-input" id="cookieBannerTitle" maxlength="80" required>
+          <label class="cookie-field-label" for="cookieBannerMessage">Banner message</label>
+          <textarea class="admin-input cookie-message-input" id="cookieBannerMessage" maxlength="600" required></textarea>
+          <div class="cookie-terms-preview"><strong>Policy links</strong><span>Privacy Policy → /legal.html#privacy</span><span>Cookies &amp; Website Technologies → /legal.html#cookies</span><small>These legal destinations are fixed to the MCT Legal Information page.</small></div>
+          <p id="cookieSettingsFeedback" class="admin-alert" role="alert" hidden></p>
+          <div class="cookie-admin-actions"><button class="admin-primary" id="cookiePublishButton" type="submit">Publish new version</button><span id="cookieUpdatedAt" class="admin-muted">Settings are loaded from Firebase.</span></div>
+        </form>
+      </section>
+      <aside class="cookie-admin-warning"><strong>How version updates work</strong><p>When you publish V3 after V2, the website compares each visitor’s saved choice with the published version. V2 visitors see the banner again; after they choose, V3 is saved. Existing choices are not erased.</p></aside>
+    </div>
+  </main>
+  <div data-site-footer></div>
+  <script src="/assets/js/navbar.js" defer></script>
+  <script src="/assets/js/footer.js" defer></script>
+  <script type="module" src="/assets/js/admin-cookie.js"></script>
+</body>
+</html>
