@@ -26,7 +26,7 @@
   banner.hidden = true;
   banner.innerHTML = `
     <div>
-      <div class="mct-cookie-brand"><span class="mct-cookie-brand-icon" aria-hidden="true">◈</span><span>Your privacy matters</span></div>
+      <div class="mct-cookie-brand"><img class="mct-cookie-brand-logo" src="/assets/icons/navlog.png" alt="MCT Corporation" width="116" height="34" decoding="async"><span class="mct-cookie-brand-divider" aria-hidden="true"></span><span>Your privacy matters</span></div>
       <p class="mct-cookie-copy">MCT uses essential browser storage and security technologies to support account sign-in and protect forms. Optional analytics and advertising cookies are not currently enabled. Read our policies to learn more.</p>
       <div class="mct-cookie-links"><a href="/legal.html#privacy">Privacy Policy</a><a href="/legal.html#cookies">Cookies &amp; Website Technologies</a></div>
     </div>
