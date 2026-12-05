@@ -169,17 +169,19 @@
 
           <section class="legal-section" id="cookies" aria-labelledby="cookies-title">
             <div class="legal-section-top"><span class="legal-section-number">04</span><div><p class="legal-section-kicker">HOW THE WEBSITE WORKS</p><h2 id="cookies-title">Cookies &amp; Website Technologies</h2></div></div>
-            <p>This website and its features may use browser storage, cookies or similar technologies to support essential functions and improve reliability.</p>
-            <h3>Why these technologies may be used</h3>
+            <p>MCT uses a limited set of browser technologies to operate the website, support account sign-in and protect forms. These technologies may include cookies, local browser storage and IndexedDB. The exact cookies created during a visit can vary with the pages and security features you use.</p>
+            <h3>Technologies currently used</h3>
             <ul>
-              <li><strong>Essential functions:</strong> to support navigation, security, account sessions or features you request.</li>
-              <li><strong>Preferences:</strong> to remember settings or choices where a feature provides that option.</li>
-              <li><strong>Security and diagnostics:</strong> to help detect suspicious activity, prevent abuse and troubleshoot technical problems.</li>
-              <li><strong>Third-party services:</strong> embedded or connected services may use their own technologies under their respective privacy policies.</li>
+              <li><strong>Account sign-in:</strong> Firebase Authentication maintains sign-in state using browser persistence (normally IndexedDB or another supported browser storage mechanism). This supports the account features you request and is not an advertising cookie.</li>
+              <li><strong>Form security:</strong> Cloudflare Turnstile runs browser-based security checks on supported forms. Cloudflare may use technical signals and browser storage needed to provide this security service.</li>
+              <li><strong>Privacy preferences:</strong> this website stores your cookie-notice choice in local browser storage under <code>mct-cookie-preferences-v1</code> so the notice does not appear on every visit.</li>
+              <li><strong>External resources:</strong> some pages load resources from service providers such as Google Firebase, Cloudflare and the Lucide icon CDN. Those providers process requests under their own privacy documentation.</li>
             </ul>
-            <h3>Managing cookies and storage</h3>
-            <p>You can review or clear cookies and site data through your browser settings. Blocking certain technologies may affect sign-in, security checks or other website features. The exact technologies used can vary depending on which services and features are active.</p>
-            <div class="legal-note">This page does not promise that analytics or advertising cookies are in use. Any additional tracking technologies should be disclosed here if they are introduced.</div>
+            <h3>Analytics and advertising</h3>
+            <p>At the time of this update, the inspected website source does not include an active Google Analytics, Google Tag Manager or advertising tag. If optional analytics or advertising technologies are introduced later, this notice and the available preferences will be updated before they are enabled.</p>
+            <h3>Managing your choices</h3>
+            <p>Use the <strong>Cookie Settings</strong> control in the website footer to reopen the privacy notice. You can also clear site data through your browser settings. Clearing the saved preference will cause the notice to appear again. Blocking account or security storage may affect sign-in and protected form submissions.</p>
+            <div class="legal-note">This description is based on the website source-code review. The exact runtime cookie names and expiry values can differ by browser, Cloudflare zone configuration and the services loaded during a visit; they should be verified in browser developer tools for a complete cookie inventory.</div>
           </section>
 
           <div class="legal-contact">
