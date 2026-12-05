@@ -123,6 +123,92 @@
     @media(max-width:900px){.tut-hero-grid{gap:25px}.tut-step{grid-template-columns:62px minmax(0,1fr)}.tut-step-visual{grid-column:2;min-height:75px;flex-direction:row}.tut-intro-grid{gap:10px}.tut-info-card{padding:22px}}
     @media(max-width:680px){.tut-container{width:calc(100% - 32px)}.tut-hero{padding:72px 0 64px}.tut-hero-grid{grid-template-columns:1fr;gap:15px}.tut-hero h1{font-size:clamp(42px,12vw,58px)}.vlc-stage{min-height:250px}.vlc-emblem{transform:scale(.82)}.vlc-orbit{width:220px;height:220px}.tut-hero-caption{right:0;bottom:0}.tut-trust-inner{align-items:flex-start;flex-direction:column;gap:9px}.tut-section{padding:65px 0}.tut-intro-grid{grid-template-columns:1fr}.tut-info-card{min-height:0}.playlist-panel{grid-template-columns:1fr;padding:22px}.playlist-code{align-items:stretch;flex-direction:column}.copy-btn{justify-content:center}.tut-step{grid-template-columns:46px minmax(0,1fr);gap:14px;padding:19px}.tut-step-number{width:42px;height:42px;font-size:15px}.tut-step h3{font-size:18px}.tut-step-visual{grid-column:1/-1}.tut-two-col{grid-template-columns:1fr}.video-placeholder{min-height:270px}.tut-final{padding:55px 0}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.vlc-orbit{animation:none}.tut-info-card,.tut-btn{transition:none}.tut-info-card:hover,.tut-btn:hover{transform:none}}
+  
+    /* MCT index-matched light theme — white mode only */
+    :root{
+      --t-ink:#171b26;
+      --t-muted:#697180;
+      --t-blue:#3159d9;
+      --t-cyan:#3159d9;
+      --t-line:#e4e7ec;
+      --t-paper:#f7f8fa;
+      --t-night:#171b26;
+      --t-white:#fff;
+    }
+    body.tutorial-page{
+      background:#f7f8fa;
+      color:#171b26;
+      font-family:"HONOR Sans",sans-serif;
+      font-synthesis:none;
+      -webkit-font-smoothing:antialiased;
+    }
+    .tut-hero{
+      background:#fff;
+      color:#171b26;
+      padding:94px 0 82px;
+      border-bottom:1px solid #e4e7ec;
+    }
+    .tut-hero:before{
+      background:radial-gradient(ellipse at 83% 42%,rgba(49,89,217,.07),transparent 38%);
+    }
+    .tut-kicker,.tut-eyebrow{color:#3159d9}
+    .tut-hero h1{color:#171b26;font-weight:600}
+    .tut-hero h1 span{color:#3159d9}
+    .tut-hero-copy{color:#697180}
+    .tut-btn{background:#171b26;color:#fff;border-color:#171b26}
+    .tut-btn:hover{background:#3159d9;border-color:#3159d9;box-shadow:0 10px 25px rgba(49,89,217,.14)}
+    .tut-btn-outline{background:#fff;color:#171b26;border-color:#d7dce5}
+    .tut-btn-outline:hover{background:#f7f8fa;color:#3159d9}
+    .tut-hero-note{color:#697180}
+    .tut-hero-note i{color:#3159d9}
+    .vlc-glow{background:#3159d9;opacity:.09}
+    .vlc-orbit{border-color:#dfe4ee}
+    .vlc-orbit:before,.vlc-orbit:after{background:#3159d9;box-shadow:0 0 16px rgba(49,89,217,.2)}
+    .vlc-label{color:#171b26}
+    .tut-hero-caption{color:#697180}
+    .tut-trust-strip{background:#f7f8fa}
+    .tut-trust-inner{color:#697180}
+    .tut-section-white{background:#fff}
+    .tut-section-blue{background:#f7f8fa}
+    .playlist-panel{
+      background:#fff;color:#171b26;border:1px solid #e4e7ec;
+      box-shadow:0 16px 40px rgba(23,27,38,.05);
+    }
+    .playlist-panel .tut-eyebrow{color:#3159d9}
+    .playlist-panel p{color:#697180}
+    .playlist-code{background:#f7f8fa;border:1px solid #e4e7ec}
+    .playlist-code code{color:#2446a9}
+    .copy-btn{background:#fff;color:#171b26;border:1px solid #d7dce5}
+    .copy-btn:hover{background:#eef2ff;color:#3159d9}
+    .copy-status{color:#247a58}
+    .playlist-note{color:#697180}
+    .playlist-note i{color:#3159d9}
+    .tut-step strong{color:#171b26}
+    .video-placeholder{
+      background:#fff;color:#171b26;border:1px solid #e4e7ec;
+      box-shadow:0 16px 40px rgba(23,27,38,.04);
+    }
+    .video-placeholder:before{
+      border-color:#dfe4ee;
+      box-shadow:0 0 0 45px rgba(49,89,217,.025),0 0 0 90px rgba(49,89,217,.018);
+    }
+    .video-play{background:#3159d9;box-shadow:0 0 0 10px rgba(49,89,217,.08)}
+    .video-placeholder p{color:#697180}
+    .video-placeholder code{border-color:#cfd7e8;color:#3159d9}
+    .tut-notice{background:#eef2ff;border-color:#dce5ff;color:#4f5d78}
+    .tut-notice i,.tut-notice h3{color:#3159d9}
+    .tut-final{background:#fff;color:#171b26;border-top:1px solid #e4e7ec}
+    .tut-final p{color:#697180}
+    .tut-final .tut-btn{background:#171b26;color:#fff;border-color:#171b26}
+    .tut-final .tut-btn:hover{background:#3159d9;border-color:#3159d9}
+    .tut-section-heading h2,.tut-info-card h3,.tut-step h3,
+    .tut-help-card h3,.tut-final h2{color:#171b26}
+    .tut-info-card,.tut-step,.tut-help-card{box-shadow:0 8px 26px rgba(23,27,38,.025)}
+    .tut-info-card:hover{box-shadow:0 15px 35px rgba(23,43,82,.07)}
+    @media(max-width:680px){
+      .tut-hero{padding:68px 0 58px}
+    }
+
   </style>
 </head>
 <body class="tutorial-page">
