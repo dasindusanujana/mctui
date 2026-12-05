@@ -24,8 +24,8 @@ onAuthStateChanged(auth, async user => {
       return;
     }
 
-    const mainAdminCard = dashboard.querySelector("[data-main-admin-only]");
-    if (mainAdminCard) mainAdminCard.hidden = !(user.uid === "ivseDNipF4QrFEt39VlSuK8oFps2" && admin.role === "main");
+    const mainAdminCards = dashboard.querySelectorAll("[data-main-admin-only]");
+    mainAdminCards.forEach(card => { card.hidden = !(user.uid === "ivseDNipF4QrFEt39VlSuK8oFps2" && admin.role === "main"); });
     status.hidden = true;
     dashboard.hidden = false;
   } catch {
