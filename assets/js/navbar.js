@@ -199,3 +199,14 @@
     observer.observe(document.body, { childList: true, subtree: true });
   }
 })();
+
+
+/* Load the shared privacy and cookie notice on every page using the site navbar. */
+(() => {
+  if (document.querySelector('script[data-mct-cookie-consent]')) return;
+  const script = document.createElement("script");
+  script.src = "/assets/js/cookie-consent.js";
+  script.defer = true;
+  script.dataset.mctCookieConsent = "true";
+  document.body.appendChild(script);
+})();
