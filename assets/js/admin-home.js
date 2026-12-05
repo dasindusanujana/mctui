@@ -20,10 +20,12 @@ onAuthStateChanged(auth, async user => {
 
     if (!admin || admin.active !== true || !["main", "limited"].includes(admin.role)) {
       await signOut(auth);
-      window.location.replace("/admin/projects.html");
+      window.location.replace("/");
       return;
     }
 
+    const mainAdminCard = dashboard.querySelector("[data-main-admin-only]");
+    if (mainAdminCard) mainAdminCard.hidden = !(user.uid === "ivseDNipF4QrFEt39VlSuK8oFps2" && admin.role === "main");
     status.hidden = true;
     dashboard.hidden = false;
   } catch {
