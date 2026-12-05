@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fa">
+  <meta name="description" content="Learn how to watch publicly available live television streams on a Windows computer using VLC Media Player and the free IPTV-org M3U playlist.">
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+  <link rel="preload" href="/assets/fonts/honor-sans/HONORSans-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+  <link rel="stylesheet" href="/assets/css/navbar.css">
+  <title>Watch Live TV on Your Computer | MCT Tutorial</title>
+  <link rel="canonical" href="https://mctofficial.pages.dev/tu1.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="MCT Corporation">
+  <meta property="og:title" content="Watch Live TV on Your Computer | MCT Tutorial">
+  <meta property="og:description" content="A beginner-friendly guide to watching publicly available IPTV streams with VLC Media Player on Windows.">
+  <meta property="og:url" content="https://mctofficial.pages.dev/tu1.html">
+  <style>
+    :root{--t-ink:#171b26;--t-muted:#697180;--t-blue:#3159d9;--t-cyan:#65dfff;--t-line:#e4e7ec;--t-paper:#f7f8fa;--t-night:#101a30;--t-white:#fff}
+    html{scroll-behavior:smooth;scroll-padding-top:100px}
+    body.tutorial-page{background:var(--t-paper);color:var(--t-ink)}
+    .tut-container{width:min(1160px,calc(100% - 48px));margin-inline:auto}
+    .tut-hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 78% 35%,rgba(34,116,221,.28),transparent 36%),linear-gradient(120deg,#071226 0%,#101d38 58%,#102b50 100%);color:#fff;padding:104px 0 94px}
+    .tut-hero:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(4,12,28,.2),transparent 72%),radial-gradient(circle at 88% 12%,rgba(101,223,255,.12),transparent 26%)}
+    .tut-hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:64px;align-items:center}
+    .tut-kicker,.tut-eyebrow{display:flex;align-items:center;gap:10px;color:#65dfff;font-size:10px;font-weight:700;letter-spacing:.19em;text-transform:uppercase;margin:0 0 22px}
+    .tut-kicker:before{content:"";width:26px;height:1px;background:currentColor}
+    .tut-hero h1{font-size:clamp(44px,5.7vw,72px);line-height:1.04;letter-spacing:-.06em;font-weight:600;margin:0;max-width:720px}
+    .tut-hero h1 span{color:#65dfff}
+    .tut-hero-copy{max-width:590px;color:rgba(235,244,255,.78);font-size:16px;line-height:1.9;margin:24px 0 30px}
+    .tut-actions{display:flex;gap:13px;flex-wrap:wrap}
+    .tut-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:49px;padding:0 20px;border-radius:7px;background:#1678ed;color:#fff;font-size:13px;font-weight:700;border:1px solid #2587f5;transition:transform .2s,background .2s,box-shadow .2s}
+    .tut-btn:hover{background:#3296ff;transform:translateY(-2px);box-shadow:0 10px 25px #0064dc42}
+    .tut-btn-outline{background:transparent;border-color:#ffffff55;color:#fff}
+    .tut-btn-outline:hover{background:#ffffff12}
+    .tut-hero-note{margin:27px 0 0;color:#aebbd0;font-size:11px;display:flex;gap:9px;align-items:center}
+    .tut-hero-note i{color:#5de6c0}
+    .vlc-stage{position:relative;min-height:320px;display:grid;place-items:center}
+    .vlc-glow{position:absolute;width:270px;height:270px;border-radius:50%;background:#197fe4;filter:blur(85px);opacity:.3}
+    .vlc-orbit{position:absolute;width:290px;height:290px;border:1px solid #ffffff20;border-radius:50%;animation:tut-spin 32s linear infinite}
+    .vlc-orbit:before,.vlc-orbit:after{content:"";position:absolute;width:9px;height:9px;background:#65dfff;border-radius:50%;box-shadow:0 0 20px #65dfff}
+    .vlc-orbit:before{top:37px;left:37px}.vlc-orbit:after{right:8px;bottom:75px;width:6px;height:6px}
+    .vlc-emblem{position:relative;width:190px;height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;filter:drop-shadow(0 20px 35px #0008)}
+    .vlc-cone{position:relative;width:0;height:0;border-left:75px solid transparent;border-right:75px solid transparent;border-bottom:150px solid #f3f4f6;transform:scaleX(.9)}
+    .vlc-cone:before{content:"";position:absolute;left:-75px;top:31px;width:150px;height:18px;background:#f1b52c;transform:skewY(-8deg);box-shadow:0 31px 0 #f1b52c,0 62px 0 #f1b52c}
+    .vlc-cone:after{content:"";position:absolute;left:-82px;top:143px;width:164px;height:19px;background:#e7eaf0;border-radius:50%}
+    .vlc-label{position:absolute;bottom:0;color:#fff;font-size:11px;letter-spacing:.22em;font-weight:700}
+    .tut-hero-caption{position:absolute;bottom:0;right:4%;color:#a9bdd8;font-size:10px;letter-spacing:.16em}
+    .tut-trust-strip{background:#fff;border-bottom:1px solid var(--t-line)}
+    .tut-trust-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:19px 0;color:#667184;font-size:11px}
+    .tut-trust-inner span{display:flex;align-items:center;gap:8px}.tut-trust-inner i{color:var(--t-blue)}
+    .tut-section{padding:88px 0}
+    .tut-section-white{background:#fff}
+    .tut-section-blue{background:#eef2f8}
+    .tut-section-heading{max-width:690px;margin-bottom:42px}
+    .tut-eyebrow{color:var(--t-blue);margin-bottom:15px}
+    .tut-section-heading h2{font-size:clamp(34px,4.4vw,52px);line-height:1.12;letter-spacing:-.05em;margin:0 0 15px;font-weight:600}
+    .tut-section-heading>p:last-child{color:var(--t-muted);font-size:14px;line-height:1.85;margin:0;max-width:650px}
+    .tut-intro-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+    .tut-info-card{background:#fff;border:1px solid var(--t-line);border-radius:14px;padding:27px;min-height:220px;transition:transform .25s,border-color .25s,box-shadow .25s}
+    .tut-info-card:hover{transform:translateY(-4px);border-color:#b8c8f5;box-shadow:0 15px 35px #172b520d}
+    .tut-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:11px;background:#e9eeff;color:var(--t-blue);font-size:19px;margin-bottom:23px}
+    .tut-info-card h3{font-size:19px;letter-spacing:-.025em;margin:0 0 9px}
+    .tut-info-card p{font-size:12px;line-height:1.85;color:var(--t-muted);margin:0}
+    .tut-flow{display:flex;align-items:center;gap:10px;margin-top:22px;flex-wrap:wrap}
+    .tut-flow span{background:#e9eeff;color:#2446a9;border-radius:7px;padding:8px 12px;font-size:11px;font-weight:700}
+    .tut-flow b{color:#8a95a8}
+    .playlist-panel{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;background:#111c32;color:#fff;border-radius:16px;padding:30px;box-shadow:0 20px 50px #101a3017}
+    .playlist-panel .tut-eyebrow{color:#76dcff;margin-bottom:10px}
+    .playlist-panel h3{font-size:22px;margin:0 0 7px;letter-spacing:-.03em}
+    .playlist-panel p{font-size:12px;color:#b6c2d5;margin:0;line-height:1.8}
+    .playlist-code{grid-column:1/-1;display:flex;align-items:center;gap:14px;background:#081225;border:1px solid #ffffff20;border-radius:9px;padding:13px 14px;min-width:0}
+    .playlist-code code{font-family:Consolas,monospace;color:#a8e6ff;font-size:13px;overflow-wrap:anywhere;flex:1}
+    .copy-btn{border:1px solid #ffffff38;background:#ffffff10;color:#fff;border-radius:7px;padding:9px 13px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:11px;font-weight:700;white-space:nowrap;min-height:40px}
+    .copy-btn:hover{background:#ffffff20}
+    .copy-status{grid-column:1/-1;min-height:18px;color:#82e7c1;font-size:12px;margin-top:-12px}
+    .playlist-note{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;color:#b9c6d9;font-size:11px;line-height:1.7}
+    .playlist-note i{color:#76dcff;margin-top:2px;flex:0 0 auto}
+    .tut-steps{display:grid;gap:15px}
+    .tut-step{display:grid;grid-template-columns:76px minmax(0,1fr) minmax(170px,.42fr);gap:24px;align-items:start;background:#fff;border:1px solid var(--t-line);border-radius:14px;padding:26px}
+    .tut-step-number{width:54px;height:54px;display:grid;place-items:center;border-radius:13px;background:#e9eeff;color:var(--t-blue);font-size:18px;font-weight:700}
+    .tut-step h3{font-size:20px;margin:1px 0 8px;letter-spacing:-.03em}
+    .tut-step p{font-size:12px;color:var(--t-muted);line-height:1.85;margin:0 0 10px}
+    .tut-step p:last-child{margin-bottom:0}
+    .tut-step strong{color:#343d50}
+    .tut-step-visual{min-height:100px;border:1px dashed #c9d2e2;background:#f6f8fc;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:13px;color:#68758c;gap:7px}
+    .tut-step-visual i{font-size:23px;color:var(--t-blue)}
+    .tut-step-visual span{font-size:10px;font-weight:700;letter-spacing:.04em}
+    .tut-inline-link{color:var(--t-blue);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+    .tut-key{display:inline-block;border:1px solid #d6dce7;border-bottom-width:2px;border-radius:5px;background:#f7f8fb;padding:2px 7px;font-family:Consolas,monospace;font-size:11px;color:#27344e}
+    .tut-tip{border-left:3px solid var(--t-blue);background:#edf2ff;padding:12px 14px;border-radius:0 8px 8px 0;color:#4f5d78;font-size:11px;line-height:1.7;margin-top:12px}
+    .video-placeholder{border-radius:16px;min-height:300px;background:linear-gradient(135deg,#0b1529,#1a3157);display:grid;place-items:center;text-align:center;color:#fff;padding:30px;position:relative;overflow:hidden}
+    .video-placeholder:before{content:"";position:absolute;width:360px;height:360px;border:1px solid #ffffff18;border-radius:50%;box-shadow:0 0 0 45px #ffffff08,0 0 0 90px #ffffff05}
+    .video-placeholder-content{position:relative;z-index:1;max-width:510px}
+    .video-play{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:#1678ed;margin:0 auto 18px;font-size:24px;box-shadow:0 0 0 10px #1678ed24}
+    .video-placeholder h3{font-size:23px;margin:0 0 8px}.video-placeholder p{font-size:12px;color:#b8c7dc;line-height:1.8;margin:0}
+    .video-placeholder code{display:inline-block;margin-top:17px;border:1px dashed #ffffff55;padding:8px 12px;border-radius:6px;color:#a8e6ff;font-size:10px}
+    .tut-two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .tut-help-card{background:#fff;border:1px solid var(--t-line);border-radius:13px;padding:25px}
+    .tut-help-card h3{font-size:17px;margin:0 0 13px;display:flex;align-items:center;gap:9px}
+    .tut-help-card h3 i{color:var(--t-blue)}
+    .tut-help-card ul{margin:0;padding-left:18px;color:var(--t-muted);font-size:12px;line-height:1.9}
+    .tut-help-card li+li{margin-top:5px}
+    .tut-faq{max-width:850px;border-top:1px solid var(--t-line)}
+    .tut-faq details{border-bottom:1px solid var(--t-line);padding:19px 0}
+    .tut-faq summary{list-style:none;display:flex;justify-content:space-between;gap:18px;align-items:center;cursor:pointer;font-weight:700;font-size:14px}
+    .tut-faq summary::-webkit-details-marker{display:none}
+    .tut-faq summary:after{content:"+";font-size:21px;color:var(--t-blue);font-weight:400}
+    .tut-faq details[open] summary:after{content:"−"}
+    .tut-faq details p{max-width:760px;color:var(--t-muted);font-size:12px;line-height:1.85;margin:12px 28px 0 0}
+    .tut-notice{display:flex;gap:15px;align-items:flex-start;background:#fff7e7;border:1px solid #f1dfb7;border-radius:12px;padding:20px;color:#6c572d}
+    .tut-notice i{font-size:21px;color:#b77b12;flex:0 0 auto;margin-top:2px}
+    .tut-notice h3{font-size:15px;margin:0 0 5px;color:#55421f}
+    .tut-notice p{font-size:11px;line-height:1.8;margin:0}
+    .tut-final{background:#101a30;color:#fff;padding:66px 0;text-align:center}
+    .tut-final h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.045em;margin:0 0 12px}
+    .tut-final p{color:#b8c4d6;font-size:13px;margin:0 auto 24px;max-width:620px;line-height:1.8}
+    .tut-final .tut-btn{background:#fff;color:#15213a;border-color:#fff}
+    .tut-footer-gap{height:0}
+    @keyframes tut-spin{to{transform:rotate(360deg)}}
+    @media(max-width:900px){.tut-hero-grid{gap:25px}.tut-step{grid-template-columns:62px minmax(0,1fr)}.tut-step-visual{grid-column:2;min-height:75px;flex-direction:row}.tut-intro-grid{gap:10px}.tut-info-card{padding:22px}}
+    @media(max-width:680px){.tut-container{width:calc(100% - 32px)}.tut-hero{padding:72px 0 64px}.tut-hero-grid{grid-template-columns:1fr;gap:15px}.tut-hero h1{font-size:clamp(42px,12vw,58px)}.vlc-stage{min-height:250px}.vlc-emblem{transform:scale(.82)}.vlc-orbit{width:220px;height:220px}.tut-hero-caption{right:0;bottom:0}.tut-trust-inner{align-items:flex-start;flex-direction:column;gap:9px}.tut-section{padding:65px 0}.tut-intro-grid{grid-template-columns:1fr}.tut-info-card{min-height:0}.playlist-panel{grid-template-columns:1fr;padding:22px}.playlist-code{align-items:stretch;flex-direction:column}.copy-btn{justify-content:center}.tut-step{grid-template-columns:46px minmax(0,1fr);gap:14px;padding:19px}.tut-step-number{width:42px;height:42px;font-size:15px}.tut-step h3{font-size:18px}.tut-step-visual{grid-column:1/-1}.tut-two-col{grid-template-columns:1fr}.video-placeholder{min-height:270px}.tut-final{padding:55px 0}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.vlc-orbit{animation:none}.tut-info-card,.tut-btn{transition:none}.tut-info-card:hover,.tut-btn:hover{transform:none}}
+  </style>
+</head>
+<body class="tutorial-page">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div data-site-navbar></div>
+  <main id="main-content">
+    <section class="tut-hero">
+      <div class="tut-container tut-hero-grid">
+        <div>
+          <p class="tut-kicker">MCT TUTORIAL</p>
+          <h1>Watch Live TV on <span>Your Computer</span></h1>
+          <p class="tut-hero-copy">Learn how to watch publicly available live television streams on your computer using VLC Media Player and a free IPTV playlist.</p>
+          <div class="tut-actions">
+            <a class="tut-btn" href="#tutorial-steps">Start Tutorial <i data-lucide="arrow-down-right" aria-hidden="true"></i></a>
+            <a class="tut-btn tut-btn-outline" href="#playlist">Get Playlist <i data-lucide="list-video" aria-hidden="true"></i></a>
+          </div>
+          <p class="tut-hero-note"><i data-lucide="monitor" aria-hidden="true"></i> Windows laptop or desktop · Beginner friendly · VLC Media Player</p>
+        </div>
+        <div class="vlc-stage" aria-label="Decorative VLC Media Player inspired illustration">
+          <div class="vlc-glow"></div><div class="vlc-orbit"></div>
+          <div class="vlc-emblem"><div class="vlc-cone"></div><span class="vlc-label">VLC MEDIA PLAYER</span></div>
+          <span class="tut-hero-caption">YOUR SCREEN. YOUR CHANNELS.</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="tut-trust-strip"><div class="tut-container tut-trust-inner">
+      <span><i data-lucide="monitor" aria-hidden="true"></i> Designed for Windows computers</span>
+      <span><i data-lucide="play-circle" aria-hidden="true"></i> Uses VLC Media Player</span>
+      <span><i data-lucide="list" aria-hidden="true"></i> IPTV-org public playlist</span>
+    </div></div>
+
+    <section class="tut-section" id="introduction">
+      <div class="tut-container">
+        <div class="tut-section-heading">
+          <p class="tut-eyebrow">01 — THE BASICS</p>
+          <h2>First, understand how it works.</h2>
+          <p>You do not need special TV equipment. The playlist gives VLC a list of stream addresses, and VLC tries to play a stream when you choose a channel.</p>
+        </div>
+        <div class="tut-intro-grid">
+          <article class="tut-info-card"><div class="tut-icon"><i data-lucide="radio-tower" aria-hidden="true"></i></div><h3>What is IPTV?</h3><p>IPTV means television delivered through internet networks instead of a traditional antenna or cable connection. In this guide, you use internet streams on your computer.</p></article>
+          <article class="tut-info-card"><div class="tut-icon"><i data-lucide="list-video" aria-hidden="true"></i></div><h3>What is an M3U playlist?</h3><p>An M3U file is a text-based playlist. It contains channel information and links to streams. It does not contain the actual TV video files.</p></article>
+          <article class="tut-info-card"><div class="tut-icon"><i data-lucide="play-square" aria-hidden="true"></i></div><h3>What does VLC do?</h3><p>VLC Media Player is a free media player. It can open compatible network stream links and lets you choose a channel from a playlist.</p></article>
+        </div>
+        <div class="tut-flow" aria-label="How the process works"><span>M3U playlist</span><b>→</b><span>VLC Media Player</span><b>→</b><span>Available stream</span></div>
+      </div>
+    </section>
+
+    <section class="tut-section tut-section-white" id="playlist">
+      <div class="tut-container">
+        <div class="tut-section-heading">
+          <p class="tut-eyebrow">02 — PLAYLIST</p>
+          <h2>Your playlist URL.</h2>
+          <p>Use this exact IPTV-org playlist address in VLC. Copy it first, then paste it into VLC's Network Stream window.</p>
+        </div>
+        <div class="playlist-panel">
+          <div><p class="tut-eyebrow">IPTV-ORG · M3U</p><h3>Public channel playlist</h3><p>A directory of publicly available stream links collected by the IPTV-org project.</p></div>
+          <a class="tut-btn tut-btn-outline" href="https://iptv-org.github.io/iptv/index.m3u" target="_blank" rel="noopener noreferrer">Open playlist <i data-lucide="external-link" aria-hidden="true"></i></a>
+          <div class="playlist-code"><code id="playlistUrl">https://iptv-org.github.io/iptv/index.m3u</code><button class="copy-btn" id="copyPlaylist" type="button"><i data-lucide="copy" aria-hidden="true"></i><span>Copy URL</span></button></div>
+          <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
+          <div class="playlist-note"><i data-lucide="info" aria-hidden="true"></i><span>This playlist is a collection of stream links, not hosted video files. IPTV-org does not host the actual TV broadcasts. A listed stream may stop working or become unavailable.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tut-section tut-section-blue" id="tutorial-steps">
+      <div class="tut-container">
+        <div class="tut-section-heading">
+          <p class="tut-eyebrow">03 — STEP BY STEP</p>
+          <h2>Let's get live TV playing.</h2>
+          <p>Follow these six steps in order. The small panels are instructional illustrations, not screenshots of the actual VLC application.</p>
+        </div>
+        <div class="tut-steps">
+          <article class="tut-step">
+            <div class="tut-step-number">01</div><div><h3>Download VLC Media Player</h3><p>Open the official VideoLAN website: <a class="tut-inline-link" href="https://www.videolan.org/vlc/" target="_blank" rel="noopener noreferrer">videolan.org/vlc</a>. Select the Windows download button and wait for the installer to download.</p><p>Open the downloaded installer, approve the Windows prompt if it appears, follow the setup instructions and choose <strong>Finish</strong>. Download VLC only from the official VideoLAN website.</p></div><div class="tut-step-visual"><i data-lucide="download-cloud" aria-hidden="true"></i><span>Official VLC download for Windows</span></div>
+          </article>
+          <article class="tut-step">
+            <div class="tut-step-number">02</div><div><h3>Open VLC</h3><p>After installation, open <strong>VLC media player</strong> from the Windows Start menu. You can also use the VLC shortcut on your desktop if one was created.</p><p>Wait until the VLC window appears. Keep it open for the next step.</p></div><div class="tut-step-visual"><i data-lucide="app-window" aria-hidden="true"></i><span>Launch VLC Media Player</span></div>
+          </article>
+          <article class="tut-step">
+            <div class="tut-step-number">03</div><div><h3>Open Network Stream</h3><p>In VLC, select <strong>Media</strong> from the top menu, then choose <strong>Open Network Stream…</strong>.</p><p>Quick shortcut: press <kbd class="tut-key">Ctrl</kbd> + <kbd class="tut-key">N</kbd> on your keyboard.</p></div><div class="tut-step-visual"><i data-lucide="network" aria-hidden="true"></i><span>Media → Open Network Stream</span></div>
+          </article>
+          <article class="tut-step">
+            <div class="tut-step-number">04</div><div><h3>Enter the playlist URL</h3><p>In the Network tab, find the field for a network URL. Paste the playlist address below into that field:</p><p><strong>https://iptv-org.github.io/iptv/index.m3u</strong></p><p>If you have not copied it yet, use the <a class="tut-inline-link" href="#playlist">Get Playlist section</a> above.</p></div><div class="tut-step-visual"><i data-lucide="link" aria-hidden="true"></i><span>Paste the M3U address</span></div>
+          </article>
+          <article class="tut-step">
+            <div class="tut-step-number">05</div><div><h3>Play the playlist</h3><p>Click the <strong>Play</strong> button in the Network Stream window. VLC will try to access the playlist over your internet connection.</p><p>Give it a moment to load. The time required depends on your connection and the playlist response.</p><div class="tut-tip">If it does not load, check the troubleshooting section below and try again later.</div></div><div class="tut-step-visual"><i data-lucide="play-circle" aria-hidden="true"></i><span>Press Play and wait</span></div>
+          </article>
+          <article class="tut-step">
+            <div class="tut-step-number">06</div><div><h3>Choose a TV channel</h3><p>Open VLC's playlist view using <strong>View → Playlist</strong> or press <kbd class="tut-key">Ctrl</kbd> + <kbd class="tut-key">L</kbd>. Browse the available entries and double-click a channel to try playing it.</p><p>Some entries may be offline, restricted or incompatible. If one does not work, try another available stream.</p></div><div class="tut-step-visual"><i data-lucide="list-video" aria-hidden="true"></i><span>Open playlist and choose a channel</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="tut-section tut-section-white" id="video-tutorial">
+      <div class="tut-container">
+        <div class="tut-section-heading"><p class="tut-eyebrow">04 — VIDEO GUIDE</p><h2>Watch the video tutorial.</h2><p>A video walkthrough can be added here when the MCT tutorial video is ready.</p></div>
+        <div class="video-placeholder">
+          <div class="video-placeholder-content"><div class="video-play"><i data-lucide="youtube" aria-hidden="true"></i></div><h3>MCT YouTube Tutorial</h3><p>The video has not been published yet. This space is reserved for the official MCT tutorial video.</p><code>YOUTUBE VIDEO EMBED PLACEHOLDER</code></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tut-section tut-section-blue" id="troubleshooting">
+      <div class="tut-container">
+        <div class="tut-section-heading"><p class="tut-eyebrow">05 — HELP & SUPPORT</p><h2>Having trouble?</h2><p>Streams are provided by independent sources, so not every issue is caused by VLC. Try these basic checks.</p></div>
+        <div class="tut-two-col">
+          <article class="tut-help-card"><h3><i data-lucide="list-x" aria-hidden="true"></i> Playlist does not load</h3><ul><li>Check that your computer is connected to the internet.</li><li>Copy the full URL again and make sure there are no extra spaces.</li><li>Try opening the playlist link in your browser to see whether it is reachable.</li><li>Try again later if the playlist service is temporarily unavailable.</li></ul></article>
+          <article class="tut-help-card"><h3><i data-lucide="tv" aria-hidden="true"></i> A channel does not play</h3><ul><li>The individual stream may be offline or its address may have changed.</li><li>Try a different channel from the playlist.</li><li>Some streams require a supported format or may be restricted by their provider.</li></ul></article>
+          <article class="tut-help-card"><h3><i data-lucide="wifi-off" aria-hidden="true"></i> Network error</h3><ul><li>Check your internet connection and try another website.</li><li>Check whether a firewall, VPN or network policy is blocking the connection.</li><li>Restart VLC and try the playlist again.</li></ul></article>
+          <article class="tut-help-card"><h3><i data-lucide="loader-circle" aria-hidden="true"></i> Video keeps buffering</h3><ul><li>Pause other downloads or high-bandwidth activities.</li><li>Try a lower-resolution stream if the provider offers one.</li><li>Buffering can also be caused by the stream provider, not just your internet speed.</li></ul></article>
+          <article class="tut-help-card"><h3><i data-lucide="map-pin-off" aria-hidden="true"></i> Some channels are unavailable</h3><ul><li>Channel links can change, expire or be removed.</li><li>Some streams may be blocked in your region.</li><li>Choose another stream you are legally permitted to access.</li></ul></article>
+          <article class="tut-help-card"><h3><i data-lucide="refresh-cw" aria-hidden="true"></i> Still not working?</h3><ul><li>Update VLC using the official VideoLAN website.</li><li>Restart your computer and test again.</li><li>Remember that a playlist entry is not a guarantee that a channel is currently online.</li></ul></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="tut-section tut-section-white" id="faq">
+      <div class="tut-container">
+        <div class="tut-section-heading"><p class="tut-eyebrow">06 — QUICK ANSWERS</p><h2>Frequently asked questions.</h2><p>Some quick answers before you start watching.</p></div>
+        <div class="tut-faq">
+          <details><summary>Is the playlist free?</summary><p>The IPTV-org playlist is publicly accessible without a subscription fee. Internet access is still required, and your internet provider may charge for data usage.</p></details>
+          <details><summary>Do I need VLC Media Player?</summary><p>This tutorial uses VLC because it supports network streams and M3U playlists. Other compatible media players may also work, but the steps can be different.</p></details>
+          <details><summary>Does it work on Windows?</summary><p>Yes. These instructions are written for VLC Media Player on a Windows laptop or desktop. Menu wording may vary slightly between VLC versions.</p></details>
+          <details><summary>Why do some channels not work?</summary><p>A stream may be offline, moved, restricted by its provider or unavailable in your region. The playlist cannot guarantee that every listed stream is working.</p></details>
+          <details><summary>Does it require an internet connection?</summary><p>Yes. IPTV streams are delivered over the internet, so you need an active connection to load the playlist and play a channel.</p></details>
+          <details><summary>Can I watch every channel?</summary><p>No. Availability depends on each stream provider, regional restrictions, compatibility and whether the stream is still online. Not every channel will work for every viewer.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="tut-section tut-section-blue" id="important-notes">
+      <div class="tut-container">
+        <div class="tut-section-heading"><p class="tut-eyebrow">PLEASE NOTE</p><h2>Watch responsibly.</h2></div>
+        <div class="tut-notice"><i data-lucide="shield-alert" aria-hidden="true"></i><div><h3>Important information about stream availability and access</h3><p>Channel availability can change at any time. Some streams may be blocked or unavailable in certain regions. Only use streams that you are legally permitted to access and respect the rights of broadcasters and content owners. Internet data charges may apply. IPTV-org provides a playlist directory of stream links; it does not host the actual video files or guarantee that every channel works.</p></div></div>
+      </div>
+    </section>
+
+    <section class="tut-final"><div class="tut-container"><h2>Ready to give it a try?</h2><p>Install VLC, copy the playlist address and follow the six steps above. Remember that stream availability depends on the individual provider.</p><a class="tut-btn" href="#tutorial-steps">Back to the tutorial <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></section>
+  </main>
+  <div data-site-footer></div>
+  <script src="/assets/js/navbar.js" defer></script>
+  <script src="/assets/js/footer.js" defer></script>
+  <script>
+    (() => {
+      const copyButton = document.getElementById("copyPlaylist");
+      const urlNode = document.getElementById("playlistUrl");
+      const status = document.getElementById("copyStatus");
+      if (!copyButton || !urlNode || !status) return;
+      copyButton.addEventListener("click", async () => {
+        const value = urlNode.textContent.trim();
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(value);
+          } else {
+            const helper = document.createElement("textarea");
+            helper.value = value;
+            helper.setAttribute("readonly", "");
+            helper.style.position = "fixed";
+            helper.style.opacity = "0";
+            document.body.appendChild(helper);
+            helper.select();
+            const copied = document.execCommand("copy");
+            helper.remove();
+            if (!copied) throw new Error("Copy command was not available");
+          }
+          copyButton.querySelector("span").textContent = "Copied";
+          copyButton.querySelector("i")?.setAttribute("data-lucide", "check");
+          status.textContent = "Playlist URL copied. Paste it into VLC's Network Stream URL field.";
+          if (window.lucide?.createIcons) window.lucide.createIcons();
+        } catch (error) {
+          status.textContent = "Copy was unavailable in this browser. Select the playlist URL and copy it manually.";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
