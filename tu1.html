@@ -207,6 +207,103 @@
       .tut-hero{padding:68px 0 58px}
     }
 
+
+    /* Cross-device layout refinement for the complete tutorial page */
+    .tutorial-page,.tutorial-page *{box-sizing:border-box}
+    .tutorial-page{overflow-x:hidden}
+    .tut-container{width:min(1160px,calc(100% - 48px))}
+    .tut-hero-grid{grid-template-columns:minmax(0,1.12fr) minmax(250px,.88fr);gap:clamp(28px,5vw,64px)}
+    .tut-hero-grid>*,.tut-step>*,.playlist-panel>*{min-width:0}
+    .vlc-stage{width:100%;min-width:0;min-height:300px;justify-self:center}
+    .vlc-emblem{width:min(190px,70%);height:auto;min-height:220px;justify-content:center;gap:12px}
+    .vlc-official-logo{width:min(180px,100%);height:auto;max-height:204px;object-fit:contain}
+    .vlc-label{position:static;text-align:center;line-height:1.4}
+    .tut-hero-caption{right:0;bottom:0;text-align:right}
+    .tut-intro-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .tut-step{grid-template-columns:64px minmax(0,1fr) minmax(150px,.42fr)}
+    .tut-step-visual{min-width:0}
+    .playlist-code{min-width:0}
+    .playlist-code code{min-width:0;word-break:break-word}
+    .tut-trust-inner{flex-wrap:wrap}
+    .tut-help-card,.tut-info-card,.tut-step{min-width:0}
+    .tut-section-heading h2{overflow-wrap:break-word}
+    @media(max-width:1024px){
+      .tut-hero{padding:78px 0 70px}
+      .tut-hero-grid{grid-template-columns:minmax(0,1fr) minmax(220px,.72fr);gap:26px}
+      .tut-hero h1{font-size:clamp(40px,5.4vw,60px)}
+      .vlc-stage{min-height:260px}
+      .vlc-emblem{min-height:195px}
+      .vlc-official-logo{max-height:175px}
+      .tut-section{padding:72px 0}
+      .tut-step{grid-template-columns:54px minmax(0,1fr)}
+      .tut-step-visual{grid-column:2;min-height:72px;flex-direction:row}
+      .tut-intro-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .tut-intro-grid .tut-info-card:last-child{grid-column:1/-1}
+    }
+    @media(max-width:760px){
+      .tut-container{width:calc(100% - 36px)}
+      .tut-hero{padding:62px 0 52px}
+      .tut-hero-grid{grid-template-columns:minmax(0,1fr);gap:20px}
+      .tut-hero-grid>div:first-child{order:1}
+      .vlc-stage{order:0;min-height:190px;margin:0 auto;width:100%;max-width:360px}
+      .vlc-emblem{width:145px;min-height:165px;gap:8px}
+      .vlc-official-logo{width:132px;max-height:145px}
+      .vlc-label{font-size:9px;letter-spacing:.16em}
+      .tut-hero-caption{font-size:8px;letter-spacing:.12em}
+      .tut-hero h1{font-size:clamp(38px,9.5vw,54px);line-height:1.08}
+      .tut-hero-copy{font-size:14px;line-height:1.75;margin:18px 0 23px}
+      .tut-actions{gap:10px}
+      .tut-btn{min-height:46px;padding:0 15px}
+      .tut-hero-note{align-items:flex-start;line-height:1.6}
+      .tut-trust-inner{align-items:flex-start;flex-direction:column;gap:10px;padding:16px 0}
+      .tut-section{padding:58px 0}
+      .tut-section-heading{margin-bottom:28px}
+      .tut-section-heading h2{font-size:clamp(30px,7.5vw,42px)}
+      .tut-section-heading>p:last-child{font-size:13px}
+      .tut-intro-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+      .tut-intro-grid .tut-info-card:last-child{grid-column:auto}
+      .tut-info-card{padding:22px;min-height:0}
+      .tut-flow{gap:8px}
+      .playlist-panel{grid-template-columns:minmax(0,1fr);gap:17px;padding:21px}
+      .playlist-panel h3{font-size:20px}
+      .playlist-panel>.tut-btn{width:100%}
+      .playlist-code{grid-column:1;flex-direction:column;align-items:stretch;gap:10px;padding:12px}
+      .playlist-code code{font-size:11px;line-height:1.6}
+      .copy-btn{justify-content:center;width:100%}
+      .copy-status,.playlist-note{grid-column:1}
+      .tut-step{grid-template-columns:42px minmax(0,1fr);gap:12px;padding:17px}
+      .tut-step-number{width:40px;height:40px;font-size:14px}
+      .tut-step h3{font-size:17px}
+      .tut-step p{font-size:12px}
+      .tut-step-visual{grid-column:1/-1;min-height:65px;flex-direction:row}
+      .tut-two-col{grid-template-columns:minmax(0,1fr);gap:12px}
+      .tut-help-card{padding:21px}
+      .video-placeholder{min-height:245px;padding:22px}
+      .video-placeholder:before{width:260px;height:260px}
+      .tut-notice{padding:16px;gap:11px}
+      .tut-final{padding:48px 0}
+      .tut-final h2{font-size:clamp(28px,7vw,38px)}
+    }
+    @media(max-width:420px){
+      .tut-container{width:calc(100% - 28px)}
+      .tut-hero{padding-top:48px}
+      .tut-hero h1{font-size:clamp(35px,10vw,43px)}
+      .tut-actions{align-items:stretch;flex-direction:column}
+      .tut-actions .tut-btn{width:100%}
+      .vlc-stage{min-height:165px}
+      .vlc-emblem{width:125px;min-height:145px}
+      .vlc-official-logo{width:115px;max-height:125px}
+      .tut-section{padding:48px 0}
+      .tut-step{padding:14px;gap:10px}
+      .tut-step-number{width:36px;height:36px}
+      .tut-faq summary{font-size:13px}
+      .video-placeholder code{font-size:9px;overflow-wrap:anywhere}
+    }
+    @media(min-width:761px) and (max-width:900px){
+      .tut-hero-grid{grid-template-columns:minmax(0,1fr) minmax(190px,.65fr)}
+      .tut-hero h1{font-size:clamp(38px,5vw,48px)}
+    }
+
   </style>
 </head>
 <body class="tutorial-page">
