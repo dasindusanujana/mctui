@@ -1,0 +1,36 @@
+/* MCT privacy & cookie notice */
+.mct-cookie-banner,.mct-cookie-modal{font-family:"HONOR Sans",Arial,sans-serif}
+.mct-cookie-banner{position:fixed;z-index:99990;left:24px;right:24px;bottom:20px;max-width:920px;margin:0 auto;padding:22px 24px;background:#fff;border:1px solid #e5e9f1;border-radius:18px;box-shadow:0 18px 65px rgba(20,32,58,.18);color:#171b26;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+.mct-cookie-banner[hidden],.mct-cookie-modal[hidden]{display:none!important}
+.mct-cookie-brand{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:14px;font-weight:700}
+.mct-cookie-brand-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:#edf1ff;color:#3159d9;font-size:18px}
+.mct-cookie-copy{margin:0;color:#626d80;font-size:12px;line-height:1.75;max-width:650px}
+.mct-cookie-links{display:flex;gap:14px;flex-wrap:wrap;margin-top:9px}
+.mct-cookie-links a,.mct-cookie-settings-link{color:#3159d9;font-size:11px;font-weight:600;text-decoration:none}
+.mct-cookie-links a:hover,.mct-cookie-settings-link:hover{text-decoration:underline}
+.mct-cookie-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.mct-cookie-btn{min-height:40px;padding:0 15px;border-radius:10px;border:1px solid #dce2ec;background:#fff;color:#263247;font:600 11px "HONOR Sans",Arial,sans-serif;cursor:pointer;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.mct-cookie-btn:hover{background:#f5f7fb;border-color:#bdc8dc}
+.mct-cookie-btn-primary{background:#3159d9;border-color:#3159d9;color:#fff}
+.mct-cookie-btn-primary:hover{background:#244ac3;border-color:#244ac3}
+.mct-cookie-btn:focus-visible,.mct-cookie-settings-link:focus-visible{outline:3px solid rgba(49,89,217,.3);outline-offset:3px}
+.mct-cookie-modal{position:fixed;z-index:99999;inset:0;display:grid;place-items:center;padding:18px;background:rgba(15,23,42,.48);color:#171b26}
+.mct-cookie-dialog{width:min(520px,100%);max-height:min(680px,calc(100vh - 36px));overflow:auto;background:#fff;border:1px solid #e5e9f1;border-radius:20px;padding:25px;box-shadow:0 24px 80px rgba(0,0,0,.22)}
+.mct-cookie-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px}
+.mct-cookie-dialog h2{margin:0;font-size:21px;letter-spacing:-.035em}
+.mct-cookie-dialog p{color:#667085;font-size:12px;line-height:1.75}
+.mct-cookie-close{width:34px;height:34px;border:0;border-radius:9px;background:#f1f3f7;color:#475467;font-size:19px;cursor:pointer}
+.mct-cookie-category{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-top:1px solid #edf0f4}
+.mct-cookie-category strong{display:block;font-size:12px}
+.mct-cookie-category small{display:block;margin-top:4px;color:#778196;font-size:10px;line-height:1.5}
+.mct-cookie-always{font-size:10px;font-weight:700;color:#16835d;white-space:nowrap}
+.mct-cookie-switch{position:relative;width:38px;height:22px;flex:0 0 38px}
+.mct-cookie-switch input{position:absolute;opacity:0;width:1px;height:1px}
+.mct-cookie-switch span{position:absolute;inset:0;border-radius:20px;background:#d7dce5;cursor:pointer;transition:background .18s}
+.mct-cookie-switch span:before{content:"";position:absolute;width:16px;height:16px;left:3px;top:3px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0002;transition:transform .18s}
+.mct-cookie-switch input:checked+span{background:#3159d9}
+.mct-cookie-switch input:checked+span:before{transform:translateX(16px)}
+.mct-cookie-switch input:disabled+span{opacity:.6;cursor:not-allowed}
+.mct-cookie-dialog-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:18px}
+@media(max-width:680px){.mct-cookie-banner{left:12px;right:12px;bottom:12px;padding:18px;border-radius:16px;grid-template-columns:1fr;gap:14px}.mct-cookie-actions{display:grid;grid-template-columns:1fr 1fr;justify-content:stretch}.mct-cookie-actions .mct-cookie-btn-primary{grid-column:1/-1;grid-row:1}.mct-cookie-actions .mct-cookie-btn{width:100%}.mct-cookie-copy{font-size:11px}.mct-cookie-dialog{padding:21px}}
+@media(prefers-reduced-motion:reduce){.mct-cookie-btn,.mct-cookie-switch span,.mct-cookie-switch span:before{transition:none}}
