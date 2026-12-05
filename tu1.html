@@ -39,9 +39,6 @@
     .tut-hero-note i{color:#5de6c0}
     .vlc-stage{position:relative;min-height:320px;display:grid;place-items:center}
     .vlc-glow{position:absolute;width:270px;height:270px;border-radius:50%;background:#197fe4;filter:blur(85px);opacity:.3}
-    .vlc-orbit{position:absolute;width:290px;height:290px;border:1px solid #ffffff20;border-radius:50%;animation:tut-spin 32s linear infinite}
-    .vlc-orbit:before,.vlc-orbit:after{content:"";position:absolute;width:9px;height:9px;background:#65dfff;border-radius:50%;box-shadow:0 0 20px #65dfff}
-    .vlc-orbit:before{top:37px;left:37px}.vlc-orbit:after{right:8px;bottom:75px;width:6px;height:6px}
     .vlc-emblem{position:relative;width:190px;height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;filter:drop-shadow(0 20px 35px #0008)}
     .vlc-cone{position:relative;width:0;height:0;border-left:75px solid transparent;border-right:75px solid transparent;border-bottom:150px solid #f3f4f6;transform:scaleX(.9)}
     .vlc-cone:before{content:"";position:absolute;left:-75px;top:31px;width:150px;height:18px;background:#f1b52c;transform:skewY(-8deg);box-shadow:0 31px 0 #f1b52c,0 62px 0 #f1b52c}
@@ -119,10 +116,9 @@
     .tut-final p{color:#b8c4d6;font-size:13px;margin:0 auto 24px;max-width:620px;line-height:1.8}
     .tut-final .tut-btn{background:#fff;color:#15213a;border-color:#fff}
     .tut-footer-gap{height:0}
-    @keyframes tut-spin{to{transform:rotate(360deg)}}
     @media(max-width:900px){.tut-hero-grid{gap:25px}.tut-step{grid-template-columns:62px minmax(0,1fr)}.tut-step-visual{grid-column:2;min-height:75px;flex-direction:row}.tut-intro-grid{gap:10px}.tut-info-card{padding:22px}}
-    @media(max-width:680px){.tut-container{width:calc(100% - 32px)}.tut-hero{padding:72px 0 64px}.tut-hero-grid{grid-template-columns:1fr;gap:15px}.tut-hero h1{font-size:clamp(42px,12vw,58px)}.vlc-stage{min-height:250px}.vlc-emblem{transform:scale(.82)}.vlc-orbit{width:220px;height:220px}.tut-hero-caption{right:0;bottom:0}.tut-trust-inner{align-items:flex-start;flex-direction:column;gap:9px}.tut-section{padding:65px 0}.tut-intro-grid{grid-template-columns:1fr}.tut-info-card{min-height:0}.playlist-panel{grid-template-columns:1fr;padding:22px}.playlist-code{align-items:stretch;flex-direction:column}.copy-btn{justify-content:center}.tut-step{grid-template-columns:46px minmax(0,1fr);gap:14px;padding:19px}.tut-step-number{width:42px;height:42px;font-size:15px}.tut-step h3{font-size:18px}.tut-step-visual{grid-column:1/-1}.tut-two-col{grid-template-columns:1fr}.video-placeholder{min-height:270px}.tut-final{padding:55px 0}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.vlc-orbit{animation:none}.tut-info-card,.tut-btn{transition:none}.tut-info-card:hover,.tut-btn:hover{transform:none}}
+    @media(max-width:680px){.tut-container{width:calc(100% - 32px)}.tut-hero{padding:72px 0 64px}.tut-hero-grid{grid-template-columns:1fr;gap:15px}.tut-hero h1{font-size:clamp(42px,12vw,58px)}.vlc-stage{min-height:250px}.vlc-emblem{transform:scale(.82)}.tut-hero-caption{right:0;bottom:0}.tut-trust-inner{align-items:flex-start;flex-direction:column;gap:9px}.tut-section{padding:65px 0}.tut-intro-grid{grid-template-columns:1fr}.tut-info-card{min-height:0}.playlist-panel{grid-template-columns:1fr;padding:22px}.playlist-code{align-items:stretch;flex-direction:column}.copy-btn{justify-content:center}.tut-step{grid-template-columns:46px minmax(0,1fr);gap:14px;padding:19px}.tut-step-number{width:42px;height:42px;font-size:15px}.tut-step h3{font-size:18px}.tut-step-visual{grid-column:1/-1}.tut-two-col{grid-template-columns:1fr}.video-placeholder{min-height:270px}.tut-final{padding:55px 0}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tut-info-card,.tut-btn{transition:none}.tut-info-card:hover,.tut-btn:hover{transform:none}}
   
     /* MCT index-matched light theme — white mode only */
     :root{
@@ -162,8 +158,6 @@
     .tut-hero-note{color:#697180}
     .tut-hero-note i{color:#3159d9}
     .vlc-glow{background:#3159d9;opacity:.09}
-    .vlc-orbit{border-color:#dfe4ee}
-    .vlc-orbit:before,.vlc-orbit:after{background:#3159d9;box-shadow:0 0 16px rgba(49,89,217,.2)}
     .vlc-label{color:#171b26}
 
     .vlc-emblem{width:190px;height:230px;filter:drop-shadow(0 18px 24px rgba(23,27,38,.12))}
@@ -232,7 +226,7 @@
           <p class="tut-hero-note"><i data-lucide="monitor" aria-hidden="true"></i> Windows laptop or desktop · Beginner friendly · VLC Media Player</p>
         </div>
         <div class="vlc-stage" aria-label="Decorative VLC Media Player inspired illustration">
-          <div class="vlc-glow"></div><div class="vlc-orbit"></div>
+          <div class="vlc-glow" aria-hidden="true"></div>
           <div class="vlc-emblem"><img class="vlc-official-logo" src="https://images.videolan.org/images/icons-VLC/vlc.svg" alt="Official VLC media player traffic-cone logo" width="180" height="204" loading="eager" decoding="async"><span class="vlc-label">VLC MEDIA PLAYER</span></div>
           <span class="tut-hero-caption">YOUR SCREEN. YOUR CHANNELS.</span>
         </div>
