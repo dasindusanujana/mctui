@@ -36,3 +36,6 @@
 @media(prefers-reduced-motion:reduce){.mct-cookie-btn,.mct-cookie-switch span,.mct-cookie-switch span:before{transition:none}}
 \n.mct-cookie-settings-link{background:none;border:0;padding:0;cursor:pointer;font-family:inherit}\n
 .mct-cookie-brand{gap:12px;min-height:38px}.mct-cookie-brand-logo{display:block;width:116px;height:34px;object-fit:contain;object-position:left center;flex:0 0 auto}.mct-cookie-brand-icon{display:none}.mct-cookie-brand-divider{width:1px;height:25px;background:#e3e7ef;flex:0 0 auto}@media(max-width:680px){.mct-cookie-brand-logo{width:104px;height:31px}.mct-cookie-brand-divider{height:22px}}
+
+/* Rounded-corner treatment for the official MCT logo in the consent banner. */
+.mct-cookie-brand-logo{border-radius:9px;overflow:hidden;clip-path:inset(0 round 9px);background:#f7f8fc;padding:3px;box-sizing:border-box}
