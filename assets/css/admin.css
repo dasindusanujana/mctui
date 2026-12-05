@@ -102,3 +102,5 @@ dialog.project-modal:not([open]){display:none}
 
 /* Center the Apps and Publish cards beneath the Projects card */
 @media(min-width:851px){.admin-module-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px;margin-inline:auto}}
+
+@media(min-width:851px){.admin-module-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1140px}}
