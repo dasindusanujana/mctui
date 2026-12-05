@@ -51,7 +51,7 @@
 
   const style = document.createElement("link");
   style.rel = "stylesheet";
-  style.href = "/assets/css/cookie-consent.css";
+  style.href = "/assets/css/cookie-consent.css?v=3";
   document.head.appendChild(style);
 
   const banner = document.createElement("section");
