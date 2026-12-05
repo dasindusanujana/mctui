@@ -2,8 +2,8 @@
 (() => {
   if (window.__mctCookieNoticeLoaded) return;
   window.__mctCookieNoticeLoaded = true;
-  const KEY = "mct-cookie-preferences-v1";
-  const VERSION = 1;
+  // v2 intentionally invalidates the old v1 decision once, so returning visitors see the refreshed notice.\n  const KEY = "mct-cookie-preferences-v2";
+  const VERSION = 2;
   const readChoice = () => {
     try {
       const value = JSON.parse(localStorage.getItem(KEY) || "null");
