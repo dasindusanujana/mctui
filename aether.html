@@ -17,7 +17,14 @@
     </header>
 
     <div class="mct-aether-conversation">
-      <div class="mct-aether-coming-soon">
+      <div class="mct-aether-login-gate" id="mct-aether-login-gate" hidden>
+        <span class="mct-aether-login-icon" aria-hidden="true">🔒</span>
+        <strong>Sign in to chat with Aether</strong>
+        <p>You need to sign in to your MCT account before you can use the chat assistant.</p>
+        <a class="mct-aether-login-button" id="mct-aether-login-button" href="/auth/signin.html">Log In</a>
+        <small>Don't have an account? You can create one on the sign-in page.</small>
+      </div>
+      <div class="mct-aether-coming-soon" id="mct-aether-coming-soon" hidden>
         <span class="mct-aether-coming-icon" aria-hidden="true">✦</span>
         <strong>This feature is coming soon</strong>
         <p>Chat functionality is not available yet. Please check back soon.</p>
