@@ -253,7 +253,6 @@ img{max-width:100%;display:block}
 /* MCT homepage premium UI refinement — brand-safe, scoped to homepage */
 body.homepage{--mct-radius:18px;--mct-soft-blue:#eef2ff;--mct-muted:#687386}
 body.homepage .hero-section{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 82% 18%,rgba(49,89,217,.09),transparent 34%),linear-gradient(180deg,#fbfcff 0%,#f7f8fa 100%)}
-body.homepage .hero-section::after{content:"";position:absolute;z-index:-1;right:-150px;top:-180px;width:520px;height:520px;border:1px solid rgba(49,89,217,.09);border-radius:50%;box-shadow:0 0 0 48px rgba(49,89,217,.025),0 0 0 96px rgba(49,89,217,.018);pointer-events:none}
 body.homepage .hero-copy{max-width:760px}
 body.homepage .hero-copy h1{max-width:850px;font-size:clamp(48px,6.5vw,82px);line-height:1.045;letter-spacing:-.065em;font-weight:600}
 body.homepage .hero-copy h1 span{color:var(--blue);background:linear-gradient(105deg,#1d5dff 0%,#6e8eff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
@@ -1406,17 +1405,6 @@ body.homepage .process-section{
   background:
     radial-gradient(ellipse at 8% 52%,rgba(64,125,255,.075),transparent 42%),
     linear-gradient(180deg,#f8faff 0%,#fff 48%,#f8faff 100%);
-}
-body.homepage .process-section::before{
-  content:"";
-  position:absolute;
-  z-index:-1;
-  width:420px;height:420px;
-  top:10%;right:-230px;
-  border:1px solid rgba(49,105,255,.09);
-  border-radius:50%;
-  box-shadow:0 0 0 42px rgba(49,105,255,.025),0 0 0 84px rgba(49,105,255,.018);
-  pointer-events:none;
 }
 body.homepage .process-list{
   position:relative;
