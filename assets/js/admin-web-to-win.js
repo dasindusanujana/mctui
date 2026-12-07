@@ -1,5 +1,5 @@
 import { auth, db } from "./firebase.js";
-import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import { getIdToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 import { collection, doc, getDoc, getDocs, orderBy, query } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
 const MAIN_ADMIN_UID = "ivseDNipF4QrFEt39VlSuK8oFps2";
@@ -36,7 +36,7 @@ function render() {
   if (!found.length) {
     const tr = document.createElement("tr");
     const td = cell(records.length ? "No enquiries match your search." : "No website conversion enquiries have been submitted yet.");
-    td.colSpan = 7;
+    td.colSpan = 8;
     td.className = "admin-empty";
     tr.append(td);
     rows.append(tr);
@@ -62,8 +62,43 @@ function render() {
     badge.textContent = currentStatus;
     statusCell.append(badge);
     tr.append(statusCell);
+    const actionCell = cell("");
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.className = "wtw-delete-button";
+    deleteButton.textContent = "Delete";
+    deleteButton.setAttribute("aria-label", "Delete request from " + (item.fullName || "unknown sender"));
+    deleteButton.addEventListener("click", () => deleteRequest(item));
+    actionCell.append(deleteButton);
+    tr.append(actionCell);
     rows.append(tr);
   });
+}
+
+async function deleteRequest(item) {
+  if (!item?.id) return;
+  const confirmed = window.confirm("Delete this Web-to-Windows request from " + (item.fullName || "this sender") + "? This cannot be undone.");
+  if (!confirmed) return;
+  const button = [...rows.querySelectorAll("button")].find(candidate => candidate.getAttribute("aria-label") === "Delete request from " + (item.fullName || "unknown sender"));
+  if (button) { button.disabled = true; button.textContent = "Deleting…"; }
+  try {
+    const user = auth.currentUser;
+    if (!user) throw new Error("Please sign in again.");
+    const token = await getIdToken(user, true);
+    const response = await fetch("/api/web-to-win", {
+      method: "DELETE",
+      headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+      body: JSON.stringify({ id: item.id })
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || result.success !== true) throw new Error(result.error || "Unable to delete this request.");
+    records = records.filter(record => record.id !== item.id);
+    render();
+  } catch (error) {
+    console.error("Web-to-Windows request deletion failed:", error);
+    window.alert(error.message || "Unable to delete this request. Please try again.");
+    if (button) { button.disabled = false; button.textContent = "Delete"; }
+  }
 }
 
 async function load() {
