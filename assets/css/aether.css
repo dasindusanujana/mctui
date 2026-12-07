@@ -35,3 +35,12 @@
 .mct-aether-footer{margin:0;padding:0 14px 12px;background:#fff;color:#a0a9b8;text-align:center;font-size:7px;letter-spacing:.15em}
 @media(max-width:600px){.mct-aether{right:15px;bottom:15px}.mct-aether-panel{bottom:68px;width:min(370px,calc(100vw - 30px));height:min(520px,calc(100dvh - 100px));min-height:360px}.mct-aether-launcher{min-height:54px}.mct-aether-launcher-mark{width:38px;height:38px}}
 @media(prefers-reduced-motion:reduce){.mct-aether-launcher,.mct-aether-panel{animation:none!important;transition:none!important}.mct-aether-launcher:hover{transform:none}}
+
+.mct-aether-login-gate{display:grid;justify-items:center;gap:11px;margin:28px 0 4px;padding:25px 18px;border:1px solid #dce7ff;border-radius:16px;background:linear-gradient(145deg,#f2f6ff,#fff);text-align:center}
+.mct-aether-login-gate[hidden],.mct-aether-composer[hidden]{display:none}
+.mct-aether-login-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:#e3ecff;font-size:20px}
+.mct-aether-login-gate strong{color:#1b3672;font-size:14px}
+.mct-aether-login-gate p{max-width:260px;margin:0;color:#68758d;font-size:11px;line-height:1.75}
+.mct-aether-login-button{display:inline-flex;align-items:center;justify-content:center;min-width:145px;min-height:42px;padding:0 22px;border-radius:999px;background:linear-gradient(135deg,#123b91,#2869e8);color:#fff;text-decoration:none;font-size:12px;font-weight:700;box-shadow:0 8px 20px rgba(22,65,151,.2);transition:filter .2s ease,transform .2s ease}
+.mct-aether-login-button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.mct-aether-login-gate small{color:#929bad;font-size:9px;line-height:1.6}
