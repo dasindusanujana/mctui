@@ -1,5 +1,5 @@
 import { auth, db } from "./firebase.js";
-import { getIdToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 import { collection, doc, getDoc, getDocs, orderBy, query } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
 const MAIN_ADMIN_UID = "ivseDNipF4QrFEt39VlSuK8oFps2";
@@ -22,6 +22,23 @@ function formatDate(value) {
   if (!value) return "—";
   const date = typeof value.toDate === "function" ? value.toDate() : new Date(value);
   return Number.isNaN(date.getTime()) ? "—" : date.toLocaleString();
+}
+
+function createDeleteIcon() {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("width", "17");
+  svg.setAttribute("height", "17");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("stroke", "currentColor");
+  svg.setAttribute("stroke-width", "1.8");
+  svg.setAttribute("stroke-linecap", "round");
+  svg.setAttribute("stroke-linejoin", "round");
+  svg.setAttribute("aria-hidden", "true");
+  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  path.setAttribute("d", "M3 6h18M8 6V4h8v2m-11 0 1 14h12l1-14M10 11v5m4-5v5");
+  svg.append(path);
+  return svg;
 }
 
 function render() {
@@ -63,41 +80,52 @@ function render() {
     statusCell.append(badge);
     tr.append(statusCell);
     const actionCell = cell("");
+    actionCell.className = "wtw-action-cell";
     const deleteButton = document.createElement("button");
     deleteButton.type = "button";
     deleteButton.className = "wtw-delete-button";
-    deleteButton.textContent = "Delete";
+    deleteButton.append(createDeleteIcon());
     deleteButton.setAttribute("aria-label", "Delete request from " + (item.fullName || "unknown sender"));
-    deleteButton.addEventListener("click", () => deleteRequest(item));
+    deleteButton.title = "Delete request";
+    deleteButton.addEventListener("click", () => deleteRequest(item, deleteButton));
     actionCell.append(deleteButton);
     tr.append(actionCell);
     rows.append(tr);
   });
 }
 
-async function deleteRequest(item) {
-  if (!item?.id) return;
-  const confirmed = window.confirm("Delete this Web-to-Windows request from " + (item.fullName || "this sender") + "? This cannot be undone.");
+async function deleteRequest(item, button) {
+  if (!item?.id || !auth.currentUser) return;
+  const confirmed = await window.MCTDialog.confirm(
+    "Permanently delete this website conversion request from " + (item.fullName || "this sender") + "? This cannot be undone."
+  );
   if (!confirmed) return;
-  const button = [...rows.querySelectorAll("button")].find(candidate => candidate.getAttribute("aria-label") === "Delete request from " + (item.fullName || "unknown sender"));
-  if (button) { button.disabled = true; button.textContent = "Deleting…"; }
+
+  button.disabled = true;
+  button.classList.add("is-deleting");
+  button.setAttribute("aria-label", "Deleting request");
   try {
-    const user = auth.currentUser;
-    if (!user) throw new Error("Please sign in again.");
-    const token = await getIdToken(user, true);
+    const idToken = await auth.currentUser.getIdToken();
     const response = await fetch("/api/web-to-win", {
       method: "DELETE",
-      headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+      headers: {
+        Authorization: "Bearer " + idToken,
+        "Content-Type": "application/json"
+      },
       body: JSON.stringify({ id: item.id })
     });
     const result = await response.json().catch(() => ({}));
-    if (!response.ok || result.success !== true) throw new Error(result.error || "Unable to delete this request.");
+    if (!response.ok || !result.success) {
+      throw new Error(result.error || "Could not delete this request. Please try again.");
+    }
     records = records.filter(record => record.id !== item.id);
     render();
   } catch (error) {
     console.error("Web-to-Windows request deletion failed:", error);
-    window.alert(error.message || "Unable to delete this request. Please try again.");
-    if (button) { button.disabled = false; button.textContent = "Delete"; }
+    await window.MCTDialog.alert(error.message || "Delete failed. Please try again.");
+    button.disabled = false;
+    button.classList.remove("is-deleting");
+    button.setAttribute("aria-label", "Delete request from " + (item.fullName || "unknown sender"));
   }
 }
 
