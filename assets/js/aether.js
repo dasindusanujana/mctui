@@ -9,8 +9,8 @@
   const close = root.querySelector("#mct-aether-close");
   const loginGate = root.querySelector("#mct-aether-login-gate");
   const loginButton = root.querySelector("#mct-aether-login-button");
-  const comingSoon = root.querySelector("#mct-aether-coming-soon");
-  if (!launcher || !panel || !close || !loginGate || !loginButton || !comingSoon) return;
+  const regionNotice = root.querySelector("#mct-aether-region-notice");
+  if (!launcher || !panel || !close || !loginGate || !loginButton || !regionNotice) return;
 
   let signedIn = false;
   let authReady = false;
@@ -45,9 +45,7 @@
   const updateAccess = () => {
     const canUse = authReady && signedIn && !authFailed;
     loginGate.hidden = !authReady || canUse;
-    comingSoon.hidden = !authReady || !canUse;
-    const composer = root.querySelector(".mct-aether-composer");
-    if (composer) composer.hidden = !canUse;
+    regionNotice.hidden = !authReady || !canUse;
     loginButton.href = "/auth/signin.html?next=" + encodeURIComponent(
       window.location.pathname + window.location.search + window.location.hash
     );
@@ -57,7 +55,7 @@
     panel.hidden = false;
     launcher.setAttribute("aria-expanded", "true");
     loginGate.hidden = true;
-    comingSoon.hidden = true;
+    regionNotice.hidden = true;
     await authStateReady;
     updateAccess();
     close.focus();
