@@ -14,14 +14,14 @@ let records = [];
 
 function cell(value) {
   const td = document.createElement("td");
-  td.textContent = value == null || value === "" ? "—" : String(value);
+  td.textContent = value == null || value === "" ? "" : String(value);
   return td;
 }
 
 function formatDate(value) {
-  if (!value) return "—";
+  if (!value) return "";
   const date = typeof value.toDate === "function" ? value.toDate() : new Date(value);
-  return Number.isNaN(date.getTime()) ? "—" : date.toLocaleString();
+  return Number.isNaN(date.getTime()) ? "" : date.toLocaleString();
 }
 
 function createDeleteIcon() {
@@ -108,11 +108,8 @@ async function deleteRequest(item, button) {
     const idToken = await auth.currentUser.getIdToken();
     const response = await fetch("/api/web-to-win", {
       method: "DELETE",
-      headers: {
-        Authorization: "Bearer " + idToken,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ id: item.id })
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: item.id, idToken })
     });
     const result = await response.json().catch(() => ({}));
     if (!response.ok || !result.success) {
