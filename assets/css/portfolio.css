@@ -241,3 +241,34 @@
   color:#3b4d71;
   background:#f3f6fc;
 }
+
+
+/* Portfolio — one centred featured project card */
+.portfolio-showcase .portfolio-showcase-heading{margin-bottom:38px}
+.portfolio-showcase .portfolio-project{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  width:min(100%,820px);
+  margin-inline:auto;
+  border-radius:22px;
+}
+.portfolio-showcase .roomy-preview{min-height:0;padding:15px}
+.portfolio-showcase .roomy-preview-page{min-height:360px}
+.portfolio-showcase .portfolio-project-copy{
+  align-items:center;
+  padding:34px clamp(22px,5vw,54px) 40px;
+  text-align:center;
+}
+.portfolio-showcase .portfolio-project-kicker{justify-content:center;margin-bottom:16px}
+.portfolio-showcase .portfolio-project-copy h3{font-size:clamp(28px,4vw,40px)}
+.portfolio-showcase .portfolio-project-description{max-width:590px;margin-top:13px}
+.portfolio-showcase .portfolio-project-tags{justify-content:center}
+.portfolio-showcase .portfolio-project-link{margin-top:24px}
+@media(max-width:520px){
+  .portfolio-showcase .portfolio-showcase-heading{margin-bottom:26px;text-align:center}
+  .portfolio-showcase .portfolio-showcase-heading .eyebrow{justify-content:center}
+  .portfolio-showcase .portfolio-project{border-radius:16px}
+  .portfolio-showcase .roomy-preview{padding:8px}
+  .portfolio-showcase .roomy-preview-page{min-height:270px}
+  .portfolio-showcase .portfolio-project-copy{padding:25px 19px 28px}
+}
