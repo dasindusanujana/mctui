@@ -19,7 +19,7 @@
   const authStateReady = (async () => {
     try {
       const [{ auth }, { onAuthStateChanged }] = await Promise.all([
-        import("./assets/js/firebase.js").catch(() => import("./firebase.js")),
+        import("./firebase.js"),
         import("https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js")
       ]);
       await new Promise((resolve) => {
