@@ -31,3 +31,9 @@ body.homepage .footer-column a:hover{transform:translateX(3px)}
 .footer-slt-icon-link:hover{transform:none}
 @media(max-width:700px){.footer-slt-icon-link{width:150px;height:64px;margin-top:15px}}
 @media(prefers-reduced-motion:reduce){.footer-slt-icon-link{transition:none}}
+
+/* Cookie Settings control — quiet dark treatment for the MCT footer */
+.footer-bottom .mct-cookie-settings-link{appearance:none;display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:7px 12px;border:1px solid #394457;border-radius:8px;background:#182235;color:#dce4f2;font:inherit;font-size:10px;line-height:1.2;white-space:nowrap;cursor:pointer;transition:background-color .2s ease,border-color .2s ease,color .2s ease}
+.footer-bottom .mct-cookie-settings-link:hover{background:#22324d;border-color:#58709a;color:#fff}
+.footer-bottom .mct-cookie-settings-link:focus-visible{outline:2px solid #91adff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.footer-bottom .mct-cookie-settings-link{transition:none}}
