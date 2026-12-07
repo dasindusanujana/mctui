@@ -9,3 +9,4 @@ mctui (Firebase Project)
     ├── applications
     ├── settings
     └── notifications
+    ├── webToWinRequests  # Website to Windows App enquiries (restricted Main Admin access)
