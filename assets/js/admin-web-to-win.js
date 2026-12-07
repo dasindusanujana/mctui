@@ -106,10 +106,10 @@ async function deleteRequest(item, button) {
   button.setAttribute("aria-label", "Deleting request");
   try {
     const idToken = await auth.currentUser.getIdToken();
-    const response = await fetch("/api/web-to-win", {
-      method: "DELETE",
+    const response = await fetch("/api/admin-delete-web-to-win", {
+      method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id: item.id, idToken })
+      body: JSON.stringify({ requestId: item.id, idToken })
     });
     const result = await response.json().catch(() => ({}));
     if (!response.ok || !result.success) {
