@@ -115,7 +115,7 @@ async function load() {
     const td = cell(error.code === "permission-denied"
       ? "Firestore denied access. Confirm this account is the active Main Admin and the rules allow it to read webToWinRequests."
       : "Unable to load website conversion enquiries. Please refresh and try again.");
-    td.colSpan = 7;
+    td.colSpan = 8;
     td.className = "admin-empty";
     tr.append(td);
     rows.append(tr);
