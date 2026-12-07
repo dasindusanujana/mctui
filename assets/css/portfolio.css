@@ -272,3 +272,13 @@
   .portfolio-showcase .roomy-preview-page{min-height:270px}
   .portfolio-showcase .portfolio-project-copy{padding:25px 19px 28px}
 }
+
+
+/* Portfolio label — larger standalone section heading */
+.portfolio-showcase-heading .eyebrow{
+  font-size:clamp(20px,3vw,30px);
+  font-weight:700;
+  letter-spacing:-.035em;
+  line-height:1.2;
+}
+.portfolio-showcase-heading .eyebrow-line{display:none}
