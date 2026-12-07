@@ -1,8 +1,119 @@
-import {auth} from "./firebase.js";
+import {auth,db} from "./firebase.js";
 import {onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
-const status=document.getElementById("wtwAdminStatus"),content=document.getElementById("wtwAdminContent"),rows=document.getElementById("wtwRows"),count=document.getElementById("wtwCount"),search=document.getElementById("wtwSearch"),filter=document.getElementById("wtwStatusFilter"),refresh=document.getElementById("wtwRefresh");let records=[];
+import {collection,doc,getDoc,getDocs,orderBy,query} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+const MAIN_ADMIN_UID="ivseDNipF4QrFEt39VlSuK8oFps2";
+const status=document.getElementById("wtwAdminStatus");
+const contentPanel=document.getElementById("wtwAdminContent");
+const rows=document.getElementById("wtwRows");
+const count=document.getElementById("wtwCount");
+const search=document.getElementById("wtwSearch");
+const filter=document.getElementById("wtwStatusFilter");
+const refresh=document.getElementById("wtwRefresh");
+let records=[];
+
 const cell=value=>{const td=document.createElement("td");td.textContent=value||"—";return td;};
-async function freshToken(){if(!auth.currentUser)throw new Error("Your sign-in session has ended. Please sign in again.");return auth.currentUser.getIdToken(true);}
-function render(){const term=search.value.trim().toLowerCase(),selected=filter.value,found=records.filter(x=>(!selected||x.status===selected)&&[x.fullName,x.nic,x.phoneNumber,x.whatsappNumber,x.websiteUrl].join(" ").toLowerCase().includes(term));rows.replaceChildren();count.textContent=found.length+" entr"+(found.length===1?"y":"ies");if(!found.length){const tr=document.createElement("tr"),td=cell(records.length?"No enquiries match your search.":"No website conversion enquiries have been submitted yet.");td.colSpan=7;td.className="admin-empty";tr.append(td);rows.append(tr);return;}found.forEach(x=>{const tr=document.createElement("tr");tr.append(cell(x.fullName),cell(x.nic),cell(x.phoneNumber),cell(x.whatsappNumber));const website=cell("");const a=document.createElement("a");a.href=x.websiteUrl;a.target="_blank";a.rel="noopener noreferrer";a.textContent=x.websiteUrl;website.append(a);tr.append(website,cell(x.createdAt?new Date(x.createdAt).toLocaleString():"—"));const td=cell(""),badge=document.createElement("span");badge.className="wtw-admin-status status-"+String(x.status||"New").toLowerCase();badge.textContent=x.status||"New";td.append(badge);tr.append(td);rows.append(tr);});}
-async function load(){refresh.disabled=true;refresh.textContent="Loading…";try{const token=await freshToken(),r=await fetch("/api/web-to-win",{headers:{Authorization:"Bearer "+token,"Cache-Control":"no-store"}}),data=await r.json();if(!r.ok||!data.success)throw new Error(data.error||"Could not load enquiries.");records=data.requests||[];render();}catch(e){rows.replaceChildren();const tr=document.createElement("tr"),td=cell(e.message||"Could not load enquiries.");td.colSpan=7;td.className="admin-empty";tr.append(td);rows.append(tr);count.textContent="Unavailable";}finally{refresh.disabled=false;refresh.textContent="Refresh";}}
-onAuthStateChanged(auth,async user=>{content.hidden=true;status.hidden=false;if(!user){location.replace("/auth/signin.html?next=%2Fadmin%2Fweb-to-win.html");return;}try{const token=await user.getIdToken(true),r=await fetch("/api/web-to-win?verify=1",{headers:{Authorization:"Bearer "+token,"Cache-Control":"no-store"}}),data=await r.json();if(!r.ok||!data.authorized)throw new Error(data.error||"Main Admin access could not be verified.");status.hidden=true;content.hidden=false;await load();}catch(e){status.textContent=e.message||"Unable to verify administrator access.";}});refresh.addEventListener("click",load);search.addEventListener("input",render);filter.addEventListener("change",render);
+
+function formatDate(value){
+  if(!value)return "—";
+  const date=typeof value.toDate==="function"?value.toDate():new Date(value);
+  return Number.isNaN(date.getTime())?"—":date.toLocaleString();
+}
+
+function render(){
+  const term=search.value.trim().toLowerCase();
+  const selected=filter.value;
+  const found=records.filter(item=>
+    (!selected||item.status===selected)&&
+    [item.fullName,item.nic,item.phoneNumber,item.whatsappNumber,item.websiteUrl].join(" ").toLowerCase().includes(term)
+  );
+  rows.replaceChildren();
+  count.textContent=found.length+" entr"+(found.length===1?"y":"ies");
+  if(!found.length){
+    const tr=document.createElement("tr");
+    const td=cell(records.length?"No enquiries match your search.":"No website conversion enquiries have been submitted yet.");
+    td.colSpan=7;
+    td.className="admin-empty";
+    tr.append(td);
+    rows.append(tr);
+    return;
+  }
+  found.forEach(item=>{
+    const tr=document.createElement("tr");
+    tr.append(cell(item.fullName),cell(item.nic),cell(item.phoneNumber),cell(item.whatsappNumber));
+    const website=cell("");
+    const link=document.createElement("a");
+    link.href=item.websiteUrl;
+    link.target="_blank";
+    link.rel="noopener noreferrer";
+    link.textContent=item.websiteUrl||"—";
+    website.append(link);
+    tr.append(website,cell(formatDate(item.createdAt)));
+    const statusCell=cell("");
+    const badge=document.createElement("span");
+    const currentStatus=item.status||"New";
+    badge.className="wtw-admin-status status-"+String(currentStatus).toLowerCase();
+    badge.textContent=currentStatus;
+    statusCell.append(badge);
+    tr.append(statusCell);
+    rows.append(tr);
+  });
+}
+
+async function load(){
+  refresh.disabled=true;
+  refresh.textContent="Loading…";
+  try{
+    const snapshot=await getDocs(query(collection(db,"webToWinRequests"),orderBy("createdAt","desc")));
+    records=snapshot.docs.map(item=>({id:item.id,...item.data()}));
+    render();
+  }catch(error){
+    console.error("Web-to-Windows enquiries load failed:",error);
+    rows.replaceChildren();
+    const tr=document.createElement("tr");
+    const td=cell(error.code==="permission-denied"
+      ?"Firestore denied access. Confirm the Main Admin account has permission to read webToWinRequests."
+      :"Could not load enquiries. Please refresh and try again.");
+    td.colSpan=7;
+    td.className="admin-empty";
+    tr.append(td);
+    rows.append(tr);
+    count.textContent="Unavailable";
+  }finally{
+    refresh.disabled=false;
+    refresh.textContent="Refresh";
+  }
+}
+
+onAuthStateChanged(auth,async user=>{
+  contentPanel.hidden=true;
+  status.hidden=false;
+  if(!user){
+    location.replace("/auth/signin.html?next=%2Fadmin%2Fweb-to-win.html");
+    return;
+  }
+  if(user.uid!==MAIN_ADMIN_UID){
+    status.textContent="Access denied. This page is restricted to the Main Admin account.";
+    return;
+  }
+  try{
+    const snapshot=await getDoc(doc(db,"admins",user.uid));
+    const admin=snapshot.exists()?snapshot.data():null;
+    if(!admin||admin.active!==true||admin.role!=="main"){
+      status.textContent="Access denied. Main Admin authorisation could not be verified.";
+      return;
+    }
+    status.hidden=true;
+    contentPanel.hidden=false;
+    await load();
+  }catch(error){
+    console.error("Web-to-Windows admin verification failed:",error);
+    status.textContent=error.code==="permission-denied"
+      ?"Unable to verify Main Admin access. Check Firestore permissions."
+      :"Unable to verify administrator access. Please try again.";
+  }
+});
+
+refresh.addEventListener("click",load);
+search.addEventListener("input",render);
+filter.addEventListener("change",render);
