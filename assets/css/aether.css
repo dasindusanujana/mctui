@@ -44,6 +44,7 @@
 
 .mct-aether-region-notice{display:grid;justify-items:center;gap:12px;margin:28px 0 4px;padding:27px 19px;border:1px solid #dce7ff;border-radius:16px;background:linear-gradient(145deg,#f2f6ff,#fff);text-align:center}
 .mct-aether-region-notice[hidden]{display:none}
-.mct-aether-region-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:#e3ecff;color:#3159d9;font-size:23px;font-weight:700}
+.mct-aether-region-icon{display:grid;place-items:center;width:46px;height:46px;border:1px solid #d7e3ff;border-radius:15px;background:linear-gradient(145deg,#eaf1ff,#dce8ff);color:#3159d9;box-shadow:0 5px 14px rgba(49,89,217,.09)}
+.mct-aether-region-icon svg{display:block;width:23px;height:23px}
 .mct-aether-region-notice strong{max-width:280px;color:#1b3672;font-size:14px;line-height:1.55}
 .mct-aether-region-notice p{max-width:275px;margin:0;color:#68758d;font-size:11px;line-height:1.8}
