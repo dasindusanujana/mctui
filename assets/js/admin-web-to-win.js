@@ -1,119 +1,121 @@
-import {auth,db} from "./firebase.js";
-import {onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
-import {collection,doc,getDoc,getDocs,orderBy,query} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+import { auth, db } from "./firebase.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import { collection, doc, getDoc, getDocs, orderBy, query } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
-const MAIN_ADMIN_UID="ivseDNipF4QrFEt39VlSuK8oFps2";
-const status=document.getElementById("wtwAdminStatus");
-const contentPanel=document.getElementById("wtwAdminContent");
-const rows=document.getElementById("wtwRows");
-const count=document.getElementById("wtwCount");
-const search=document.getElementById("wtwSearch");
-const filter=document.getElementById("wtwStatusFilter");
-const refresh=document.getElementById("wtwRefresh");
-let records=[];
+const MAIN_ADMIN_UID = "ivseDNipF4QrFEt39VlSuK8oFps2";
+const status = document.getElementById("wtwAdminStatus");
+const contentPanel = document.getElementById("wtwAdminContent");
+const rows = document.getElementById("wtwRows");
+const count = document.getElementById("wtwCount");
+const search = document.getElementById("wtwSearch");
+const filter = document.getElementById("wtwStatusFilter");
+const refresh = document.getElementById("wtwRefresh");
+let records = [];
 
-const cell=value=>{const td=document.createElement("td");td.textContent=value||"—";return td;};
-
-function formatDate(value){
-  if(!value)return "—";
-  const date=typeof value.toDate==="function"?value.toDate():new Date(value);
-  return Number.isNaN(date.getTime())?"—":date.toLocaleString();
+function cell(value) {
+  const td = document.createElement("td");
+  td.textContent = value == null || value === "" ? "—" : String(value);
+  return td;
 }
 
-function render(){
-  const term=search.value.trim().toLowerCase();
-  const selected=filter.value;
-  const found=records.filter(item=>
-    (!selected||item.status===selected)&&
-    [item.fullName,item.nic,item.phoneNumber,item.whatsappNumber,item.websiteUrl].join(" ").toLowerCase().includes(term)
+function formatDate(value) {
+  if (!value) return "—";
+  const date = typeof value.toDate === "function" ? value.toDate() : new Date(value);
+  return Number.isNaN(date.getTime()) ? "—" : date.toLocaleString();
+}
+
+function render() {
+  const term = search.value.trim().toLowerCase();
+  const selected = filter.value;
+  const found = records.filter(item =>
+    (!selected || item.status === selected) &&
+    [item.fullName, item.nic, item.phoneNumber, item.whatsappNumber, item.websiteUrl].join(" ").toLowerCase().includes(term)
   );
   rows.replaceChildren();
-  count.textContent=found.length+" entr"+(found.length===1?"y":"ies");
-  if(!found.length){
-    const tr=document.createElement("tr");
-    const td=cell(records.length?"No enquiries match your search.":"No website conversion enquiries have been submitted yet.");
-    td.colSpan=7;
-    td.className="admin-empty";
+  count.textContent = found.length + " entr" + (found.length === 1 ? "y" : "ies");
+  if (!found.length) {
+    const tr = document.createElement("tr");
+    const td = cell(records.length ? "No enquiries match your search." : "No website conversion enquiries have been submitted yet.");
+    td.colSpan = 7;
+    td.className = "admin-empty";
     tr.append(td);
     rows.append(tr);
     return;
   }
-  found.forEach(item=>{
-    const tr=document.createElement("tr");
-    tr.append(cell(item.fullName),cell(item.nic),cell(item.phoneNumber),cell(item.whatsappNumber));
-    const website=cell("");
-    const link=document.createElement("a");
-    link.href=item.websiteUrl;
-    link.target="_blank";
-    link.rel="noopener noreferrer";
-    link.textContent=item.websiteUrl||"—";
-    website.append(link);
-    tr.append(website,cell(formatDate(item.createdAt)));
-    const statusCell=cell("");
-    const badge=document.createElement("span");
-    const currentStatus=item.status||"New";
-    badge.className="wtw-admin-status status-"+String(currentStatus).toLowerCase();
-    badge.textContent=currentStatus;
+  found.forEach(item => {
+    const tr = document.createElement("tr");
+    tr.append(cell(item.fullName), cell(item.nic), cell(item.phoneNumber), cell(item.whatsappNumber));
+    const website = cell("");
+    if (item.websiteUrl) {
+      const link = document.createElement("a");
+      link.href = item.websiteUrl;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = item.websiteUrl;
+      website.append(link);
+    }
+    tr.append(website, cell(formatDate(item.createdAt)));
+    const statusCell = cell("");
+    const badge = document.createElement("span");
+    const currentStatus = item.status || "New";
+    badge.className = "wtw-admin-status status-" + String(currentStatus).toLowerCase();
+    badge.textContent = currentStatus;
     statusCell.append(badge);
     tr.append(statusCell);
     rows.append(tr);
   });
 }
 
-async function load(){
-  refresh.disabled=true;
-  refresh.textContent="Loading…";
-  try{
-    const snapshot=await getDocs(query(collection(db,"webToWinRequests"),orderBy("createdAt","desc")));
-    records=snapshot.docs.map(item=>({id:item.id,...item.data()}));
+async function load() {
+  refresh.disabled = true;
+  refresh.textContent = "Loading…";
+  try {
+    const snapshot = await getDocs(query(collection(db, "webToWinRequests"), orderBy("createdAt", "desc")));
+    records = snapshot.docs.map(item => ({ id: item.id, ...item.data(), status: item.data().status || "New" }));
     render();
-  }catch(error){
-    console.error("Web-to-Windows enquiries load failed:",error);
+  } catch (error) {
+    console.error("Web-to-Windows enquiries load failed:", error);
     rows.replaceChildren();
-    const tr=document.createElement("tr");
-    const td=cell(error.code==="permission-denied"
-      ?"Firestore denied access. Confirm the Main Admin account has permission to read webToWinRequests."
-      :"Could not load enquiries. Please refresh and try again.");
-    td.colSpan=7;
-    td.className="admin-empty";
+    const tr = document.createElement("tr");
+    const td = cell(error.code === "permission-denied"
+      ? "Firestore denied access. Confirm this account is the active Main Admin and the rules allow it to read webToWinRequests."
+      : "Unable to load website conversion enquiries. Please refresh and try again.");
+    td.colSpan = 7;
+    td.className = "admin-empty";
     tr.append(td);
     rows.append(tr);
-    count.textContent="Unavailable";
-  }finally{
-    refresh.disabled=false;
-    refresh.textContent="Refresh";
+    count.textContent = "Unavailable";
+  } finally {
+    refresh.disabled = false;
+    refresh.textContent = "Refresh";
   }
 }
 
-onAuthStateChanged(auth,async user=>{
-  contentPanel.hidden=true;
-  status.hidden=false;
-  if(!user){
+onAuthStateChanged(auth, async user => {
+  contentPanel.hidden = true;
+  status.hidden = false;
+  if (!user) {
     location.replace("/auth/signin.html?next=%2Fadmin%2Fweb-to-win.html");
     return;
   }
-  if(user.uid!==MAIN_ADMIN_UID){
-    status.textContent="Access denied. This page is restricted to the Main Admin account.";
-    return;
-  }
-  try{
-    const snapshot=await getDoc(doc(db,"admins",user.uid));
-    const admin=snapshot.exists()?snapshot.data():null;
-    if(!admin||admin.active!==true||admin.role!=="main"){
-      status.textContent="Access denied. Main Admin authorisation could not be verified.";
+  try {
+    const adminSnapshot = await getDoc(doc(db, "admins", user.uid));
+    const admin = adminSnapshot.exists() ? adminSnapshot.data() : null;
+    if (user.uid !== MAIN_ADMIN_UID || !admin || admin.active !== true || admin.role !== "main") {
+      status.textContent = "Access denied. Active Main Admin authorisation is required.";
       return;
     }
-    status.hidden=true;
-    contentPanel.hidden=false;
+    status.hidden = true;
+    contentPanel.hidden = false;
     await load();
-  }catch(error){
-    console.error("Web-to-Windows admin verification failed:",error);
-    status.textContent=error.code==="permission-denied"
-      ?"Unable to verify Main Admin access. Check Firestore permissions."
-      :"Unable to verify administrator access. Please try again.";
+  } catch (error) {
+    console.error("Web-to-Windows admin verification failed:", error);
+    status.textContent = error.code === "permission-denied"
+      ? "Unable to verify Main Admin access. Check Firestore permissions."
+      : "Unable to verify administrator access. Please try again.";
   }
 });
 
-refresh.addEventListener("click",load);
-search.addEventListener("input",render);
-filter.addEventListener("change",render);
+refresh.addEventListener("click", load);
+search.addEventListener("input", render);
+filter.addEventListener("change", render);
