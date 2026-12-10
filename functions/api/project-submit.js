@@ -118,7 +118,8 @@ export async function onRequestPost({ request, env }) {
     }
     if (!idToken) return json({ error: "Please sign in with your MCT account before submitting." }, 401);
     const authenticatedUser = await verifyFirebaseUser(idToken);
-    if (!authenticatedUser) return json({ error: "Your sign-in session is invalid or expired. Please sign in again." }, 401);\n    if (!authenticatedUser.emailVerified) return json({ error: "Email verification is required before you can submit a project. Please verify your email address and sign in again." }, 403);
+    if (!authenticatedUser) return json({ error: "Your sign-in session is invalid or expired. Please sign in again." }, 401);
+    if (!authenticatedUser.emailVerified) return json({ error: "Email verification is required before you can submit a project. Please verify your email address and sign in again." }, 403);
     if (!turnstileToken) return json({ error: "Please complete the security verification." }, 400);
 
     const verified = await verifyTurnstile(env.TURNSTILE_SECRET_KEY, turnstileToken, request.headers.get("CF-Connecting-IP"), requestUrl.hostname);
