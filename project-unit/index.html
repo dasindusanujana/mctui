@@ -108,6 +108,13 @@
 
             <div class="pu-submit-area">
               <p>By submitting, you agree that MCT Corporation may contact you about this project enquiry.</p>
+              <div class="pu-policy-agreement">
+                <p class="pu-policy-title">Before you submit</p>
+                <p class="pu-policy-copy">Please review the policies that explain how MCT handles project enquiries, payments, changes and your information.</p>
+                <div class="pu-policy-links"><a href="/legal.html#terms" target="_blank" rel="noopener">Project Terms &amp; Conditions <span aria-hidden="true">↗</span></a><a href="/legal.html#privacy" target="_blank" rel="noopener">Privacy Policy <span aria-hidden="true">↗</span></a></div>
+                <label class="pu-agreement-check"><input id="projectPolicyAgreement" name="policyAgreement" type="checkbox" required><span class="pu-checkmark" aria-hidden="true"></span><span>I have read and agree to the MCT Project Terms &amp; Conditions and Privacy Policy.</span></label>
+                <p class="pu-policy-required" id="policyAgreementError" hidden>Please accept the policies before submitting your project enquiry.</p>
+              </div>
               <div class="cf-turnstile" data-sitekey="0x4AAAAAAGKaruczJWG7cGYD" data-theme="light"></div>
               <div id="projectSignInNotice" class="pu-submission-message" role="status" aria-live="polite" hidden>Project submission requires a signed-in MCT account. <a id="projectSignInLink" href="/auth/signin.html?next=%2Fproject-unit%2F">Sign in with Google</a>.</div>
               <div id="submissionMessage" class="pu-submission-message" role="status" aria-live="polite" hidden></div>
