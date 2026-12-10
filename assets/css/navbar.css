@@ -319,3 +319,10 @@ body{
 .nav-links button.nav-project-cta span{color:inherit}
 .nav-links button.nav-project-cta:focus-visible{outline:3px solid #7894ff;outline-offset:4px}
 @media(prefers-reduced-motion:reduce){.nav-links button.nav-project-cta{transition:none}}
+
+
+/* Keep the Enquiries chevron on the same line and vertically centered. */
+.nav-links button.nav-project-cta{gap:8px;white-space:nowrap}
+.nav-links button.nav-project-cta span{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;font-size:15px;line-height:1;vertical-align:middle;transform:translateY(-1px)}
+.nav-enquiries-menu.is-open>button.nav-project-cta span{transform:translateY(-1px) rotate(180deg)}
+@media(prefers-reduced-motion:reduce){.nav-links button.nav-project-cta span{transition:none}}
