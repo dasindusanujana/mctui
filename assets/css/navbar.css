@@ -296,3 +296,18 @@ body{
  .nav-enquiries-dropdown a{justify-content:center;min-height:40px}
 }
 @media(prefers-reduced-motion:reduce){.nav-enquiries-dropdown,.nav-enquiries-dropdown a{transition:none}}
+
+
+/* Enquiries is a dropdown trigger, not a direct navigation link. */
+.nav-links button.nav-project-cta{appearance:none;border:0;cursor:pointer;font-family:"HONOR Sans",sans-serif;font-size:12px}
+.nav-links button.nav-project-cta:focus-visible{outline:3px solid #7894ff;outline-offset:4px}
+.nav-enquiries-menu.is-open .nav-enquiries-dropdown{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
+.nav-enquiries-menu.is-open>.nav-project-cta{background:#3159d9;color:#fff}
+.nav-enquiries-menu>.nav-project-cta span{font-size:14px;transition:transform .18s ease}
+.nav-enquiries-menu.is-open>.nav-project-cta span{transform:rotate(180deg)}
+@media(max-width:900px){
+ .nav-enquiries-dropdown{display:none}
+ .nav-enquiries-menu.is-open .nav-enquiries-dropdown{display:block}
+ .nav-enquiries-menu>.nav-project-cta{width:100%;min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){.nav-enquiries-menu>.nav-project-cta span{transition:none}}
