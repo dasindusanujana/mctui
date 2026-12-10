@@ -193,16 +193,58 @@ import { onAuthStateChanged, reload } from "https://www.gstatic.com/firebasejs/1
       const result = await response.json();
       if (!response.ok || !result.success) throw new Error(result.error || "Your project could not be submitted.");
 
-      showMessage("Your project enquiry was submitted successfully. Your tracking code is " + result.trackingCode + ". Please keep it safe. Please call MCT on 074 189 2540 to discuss your project and the next steps.", false);
-      const phoneLink = document.createElement("a");
-      phoneLink.href = "tel:+94741892540";
-      phoneLink.textContent = " Call 074 189 2540";
-      statusMessage.append(document.createTextNode(" "));
-      statusMessage.append(phoneLink);
-      const trackingLink = document.createElement("a");
-      trackingLink.href = "/project-tracking/";
-      trackingLink.textContent = " View your submitted projects";
-      statusMessage.append(trackingLink);
+      statusMessage.replaceChildren();
+      statusMessage.className = "pu-submission-message pu-success-card";
+      statusMessage.hidden = false;
+
+      const successIcon = document.createElement("span");
+      successIcon.className = "pu-success-icon";
+      successIcon.setAttribute("aria-hidden", "true");
+      successIcon.textContent = "✓";
+
+      const successHeading = document.createElement("h3");
+      successHeading.className = "pu-success-heading";
+      successHeading.textContent = "Project enquiry submitted";
+
+      const successIntro = document.createElement("p");
+      successIntro.className = "pu-success-intro";
+      successIntro.textContent = "Thank you for choosing MCT Corporation. Your enquiry has been received successfully.";
+
+      const codeLabel = document.createElement("span");
+      codeLabel.className = "pu-tracking-label";
+      codeLabel.textContent = "YOUR TRACKING CODE";
+
+      const codeValue = document.createElement("strong");
+      codeValue.className = "pu-tracking-code";
+      codeValue.textContent = result.trackingCode;
+
+      const codeHint = document.createElement("p");
+      codeHint.className = "pu-tracking-hint";
+      codeHint.textContent = "Keep this code safe. You will need it to identify and track your enquiry.";
+
+      const callTitle = document.createElement("h4");
+      callTitle.className = "pu-call-title";
+      callTitle.textContent = "Let’s discuss your project";
+
+      const callCopy = document.createElement("p");
+      callCopy.className = "pu-call-copy";
+      callCopy.textContent = "Call our team on 074 189 2540 to discuss your requirements and the next steps.";
+
+      const actions = document.createElement("div");
+      actions.className = "pu-success-actions";
+
+      const callButton = document.createElement("a");
+      callButton.className = "pu-success-button pu-call-button";
+      callButton.href = "tel:+94741892540";
+      callButton.innerHTML = '<span>Call MCT</span><span aria-hidden="true">↗</span>';
+
+      const trackingButton = document.createElement("a");
+      trackingButton.className = "pu-success-button pu-tracking-button";
+      trackingButton.href = "/project-tracking/";
+      trackingButton.innerHTML = '<span>Track my enquiry</span><span aria-hidden="true">→</span>';
+
+      actions.append(callButton, trackingButton);
+      statusMessage.append(successIcon, successHeading, successIntro, codeLabel, codeValue, codeHint, callTitle, callCopy, actions);
       form.reset();
       typeInput.value = "Website";
       packages.hidden = false;
