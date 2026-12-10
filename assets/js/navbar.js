@@ -167,7 +167,6 @@
         navigation.classList.remove("is-open");
       };
       navigation.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeNavigation));
-      navigation.querySelector(".nav-project-cta")?.addEventListener("click", closeNavigation);
       document.addEventListener("keydown", (event) => {
         if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") {
           closeNavigation();
