@@ -279,3 +279,20 @@ body{
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
 }
+
+
+/* Enquiries dropdown: reveal Track Project on hover and keyboard focus */
+.nav-enquiries-menu{position:relative;display:inline-flex;align-items:center}
+.nav-enquiries-menu>.nav-project-cta{display:inline-flex;align-items:center;gap:13px}
+.nav-enquiries-dropdown{position:absolute;top:calc(100% + 10px);right:0;z-index:120;min-width:184px;padding:7px;border:1px solid #e4e9f2;border-radius:10px;background:rgba(255,255,255,.98);box-shadow:0 14px 34px rgba(17,31,58,.14);opacity:0;visibility:hidden;transform:translateY(7px);pointer-events:none;transition:opacity .18s ease,transform .18s ease,visibility .18s}
+.nav-enquiries-dropdown::before{content:"";position:absolute;left:0;right:0;top:-11px;height:12px}
+.nav-enquiries-dropdown a{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:11px 12px;border-radius:7px;color:#354158;text-decoration:none;font-family:"HONOR Sans",sans-serif;font-size:11px;font-weight:600;white-space:nowrap;transition:background .16s ease,color .16s ease}
+.nav-enquiries-dropdown a:hover,.nav-enquiries-dropdown a:focus-visible{background:#f1f5ff;color:#1d5dff;outline:none}
+.nav-enquiries-menu:hover .nav-enquiries-dropdown,.nav-enquiries-menu:focus-within .nav-enquiries-dropdown{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
+@media(max-width:900px){
+ .nav-enquiries-menu{display:flex;flex-direction:column;align-items:stretch;width:100%;margin-top:10px}
+ .nav-links>a.nav-project-cta{justify-content:center;margin-top:0}
+ .nav-enquiries-dropdown{position:static;display:block;min-width:0;margin-top:6px;padding:4px;border:0;border-radius:7px;background:rgba(29,93,255,.045);box-shadow:none;opacity:1;visibility:visible;transform:none;pointer-events:auto}
+ .nav-enquiries-dropdown a{justify-content:center;min-height:40px}
+}
+@media(prefers-reduced-motion:reduce){.nav-enquiries-dropdown,.nav-enquiries-dropdown a{transition:none}}
