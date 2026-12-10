@@ -109,9 +109,6 @@
       return path || "/";
     };
     const currentPath = normalizePath(window.location.pathname);
-    if (currentPath === "/project-unit" || currentPath.startsWith("/project-unit/")) {
-      mount.querySelector(".nav-project-cta")?.remove();
-    }
     mount.querySelectorAll(".nav-links a[href]").forEach((link) => {
       link.removeAttribute("aria-current");
       link.classList.remove("is-active");
@@ -130,6 +127,33 @@
 
     const button = mount.querySelector(".nav-menu-toggle");
     const navigation = mount.querySelector(".nav-links");
+    const enquiriesButton = mount.querySelector(".nav-project-cta");
+    const enquiriesMenu = mount.querySelector(".nav-enquiries-menu");
+    const enquiriesDropdown = mount.querySelector(".nav-enquiries-dropdown");
+    if (enquiriesButton && enquiriesMenu && enquiriesDropdown) {
+      const closeEnquiries = () => {
+        enquiriesButton.setAttribute("aria-expanded", "false");
+        enquiriesMenu.classList.remove("is-open");
+      };
+      enquiriesButton.addEventListener("click", (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        const expanded = enquiriesButton.getAttribute("aria-expanded") === "true";
+        enquiriesButton.setAttribute("aria-expanded", String(!expanded));
+        enquiriesMenu.classList.toggle("is-open", !expanded);
+      });
+      enquiriesDropdown.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeEnquiries));
+      document.addEventListener("click", (event) => {
+        if (!enquiriesMenu.contains(event.target)) closeEnquiries();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          closeEnquiries();
+          enquiriesButton.focus();
+        }
+      });
+    }
+
     if (button && navigation) {
       button.addEventListener("click", () => {
         const expanded = button.getAttribute("aria-expanded") === "true";
@@ -143,6 +167,7 @@
         navigation.classList.remove("is-open");
       };
       navigation.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeNavigation));
+      navigation.querySelector(".nav-project-cta")?.addEventListener("click", closeNavigation);
       document.addEventListener("keydown", (event) => {
         if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") {
           closeNavigation();
