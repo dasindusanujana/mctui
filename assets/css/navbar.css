@@ -350,3 +350,10 @@ body{
   line-height:1!important;
   vertical-align:middle!important;
 }
+
+
+/* Refined Lucide-style Enquiries dropdown indicator. */
+.nav-enquiries-menu>.nav-project-cta .nav-chevron{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:14px!important;height:14px!important;flex:0 0 14px!important;margin:0 0 0 2px!important;line-height:1!important;transition:transform .2s ease!important}
+.nav-enquiries-menu>.nav-project-cta .nav-chevron svg{display:block!important;width:14px!important;height:14px!important;stroke:currentColor!important;stroke-width:2!important}
+.nav-enquiries-menu.is-open>.nav-project-cta .nav-chevron{transform:rotate(180deg)!important}
+@media(prefers-reduced-motion:reduce){.nav-enquiries-menu>.nav-project-cta .nav-chevron{transition:none!important}}
