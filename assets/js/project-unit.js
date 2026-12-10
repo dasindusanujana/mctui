@@ -12,16 +12,33 @@ import { onAuthStateChanged, reload } from "https://www.gstatic.com/firebasejs/1
   const signInLink = document.getElementById("projectSignInLink");
   let currentUser = null;
 
-  onAuthStateChanged(auth, (user) => {
+  function updateAccountAccess(user) {
     currentUser = user;
-    signInNotice.hidden = Boolean(user);
-    submitButton.disabled = !user;
-    submitButton.setAttribute("aria-disabled", String(!user));
+    const canSubmit = Boolean(user && user.emailVerified);
+    signInNotice.hidden = canSubmit;
+    if (signInNotice && user && !user.emailVerified) {
+      signInNotice.replaceChildren(document.createTextNode("Email verification is required before submitting. Verify the link sent to " + (user.email || "your email address") + ", then sign in again. "));
+      const link = document.createElement("a");
+      link.href = "/auth/signin.html?next=%2Fproject-unit%2F";
+      link.textContent = "Return to sign in";
+      signInNotice.append(link);
+    } else if (signInNotice && !user) {
+      signInNotice.replaceChildren(document.createTextNode("Project submission requires a signed-in, email-verified MCT account. "));
+      const link = document.createElement("a");
+      link.id = "projectSignInLink";
+      link.href = "/auth/signin.html?next=%2Fproject-unit%2F";
+      link.textContent = "Sign in with Google or verified email";
+      signInNotice.append(link, document.createTextNode("."));
+    }
+    submitButton.disabled = !canSubmit;
+    submitButton.setAttribute("aria-disabled", String(!canSubmit));
     if (signInLink) {
       const next = encodeURIComponent(window.location.pathname + window.location.search);
       signInLink.href = "/auth/signin.html?next=" + next;
     }
-  });
+  }
+
+  onAuthStateChanged(auth, updateAccountAccess);
   const typeInput = document.getElementById("projectType");
   const packageInput = document.getElementById("webPackage");
   const packages = document.getElementById("websitePackages");
@@ -81,8 +98,21 @@ import { onAuthStateChanged, reload } from "https://www.gstatic.com/firebasejs/1
 
     if (!currentUser) {
       signInNotice.hidden = false;
-      showMessage("Please sign in with Google before submitting your project.", true);
+      showMessage("Please sign in to your MCT account before submitting your project.", true);
       signInLink?.focus();
+      return;
+    }
+
+    try {
+      await reload(currentUser);
+      currentUser = auth.currentUser || currentUser;
+    } catch {
+      showMessage("Your sign-in session could not be refreshed. Please sign in again.", true);
+      return;
+    }
+    if (!currentUser.emailVerified) {
+      updateAccountAccess(currentUser);
+      showMessage("Email verification is mandatory. Verify the email linked to your MCT account, then sign in again.", true);
       return;
     }
 
