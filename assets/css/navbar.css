@@ -326,3 +326,27 @@ body{
 .nav-links button.nav-project-cta span{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;font-size:15px;line-height:1;vertical-align:middle;transform:translateY(-1px)}
 .nav-enquiries-menu.is-open>button.nav-project-cta span{transform:translateY(-1px) rotate(180deg)}
 @media(prefers-reduced-motion:reduce){.nav-links button.nav-project-cta span{transition:none}}
+
+
+/* Force the Enquiries label and chevron to remain on one horizontal row. */
+.nav-links .nav-enquiries-menu > button.nav-project-cta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:center!important;
+  white-space:nowrap!important;
+  line-height:1!important;
+}
+.nav-links .nav-enquiries-menu > button.nav-project-cta > span{
+  display:inline-block!important;
+  position:static!important;
+  flex:none!important;
+  width:auto!important;
+  height:auto!important;
+  margin:0 0 0 2px!important;
+  padding:0!important;
+  white-space:nowrap!important;
+  line-height:1!important;
+  vertical-align:middle!important;
+}
