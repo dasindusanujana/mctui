@@ -372,3 +372,26 @@ body.homepage.homepage :is(article,.card,[class*="card"],[class*="tile"],[class*
     transform:translateX(5px)!important;
   }
 }
+
+
+/* Enquiries dropdown — responsive layout for tablet and mobile navigation. */
+@media(max-width:900px){
+ .nav-links .nav-enquiries-menu{display:flex;width:100%;flex:0 0 auto;flex-direction:column;align-items:stretch;gap:0;margin:10px 0 0}
+ .nav-links button.nav-project-cta{width:100%;min-height:46px;justify-content:center;margin:0;padding:0 16px;border:1px solid #171b26;border-radius:8px;background:#171b26;color:#fff;font-size:13px}
+ .nav-links .nav-enquiries-dropdown{display:none;position:static;width:100%;min-width:0;margin:7px 0 2px;padding:6px;border:1px solid #e4e9f2;border-radius:9px;background:#fff;box-shadow:0 8px 20px rgba(17,31,58,.07);opacity:1;visibility:visible;transform:none;pointer-events:auto}
+ .nav-links .nav-enquiries-menu.is-open .nav-enquiries-dropdown{display:flex;flex-direction:column}
+ .nav-links .nav-enquiries-dropdown a{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:11px 13px;border-radius:6px;color:#354158;font-size:12px;text-align:left;white-space:normal}
+ .nav-links .nav-enquiries-dropdown a+a{margin-top:3px}
+ .nav-links .nav-enquiries-dropdown a:hover,.nav-links .nav-enquiries-dropdown a:focus-visible{background:#f1f5ff;color:#1d5dff}
+}
+@media(max-width:480px){
+ .nav-links .nav-enquiries-menu{margin-top:8px}
+ .nav-links button.nav-project-cta{min-height:44px;font-size:12px}
+ .nav-links .nav-enquiries-dropdown{margin-top:6px;padding:5px}
+ .nav-links .nav-enquiries-dropdown a{min-height:42px;padding:10px 11px;font-size:11px}
+}
+@media(max-width:360px){
+ .nav-links,.nav-links.is-open{max-height:min(80vh,calc(100dvh - 74px))}
+ .nav-links .nav-enquiries-dropdown a{min-height:40px}
+}
+@media(prefers-reduced-motion:reduce){.nav-links .nav-enquiries-dropdown a{transition:none}}
