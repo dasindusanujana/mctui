@@ -10,6 +10,8 @@ import { onAuthStateChanged, reload } from "https://www.gstatic.com/firebasejs/1
   const statusMessage = document.getElementById("submissionMessage");
   const signInNotice = document.getElementById("projectSignInNotice");
   const signInLink = document.getElementById("projectSignInLink");
+  const policyAgreement = document.getElementById("projectPolicyAgreement");
+  const policyError = document.getElementById("policyAgreementError");
   let currentUser = null;
 
   function updateAccountAccess(user) {
@@ -30,13 +32,20 @@ import { onAuthStateChanged, reload } from "https://www.gstatic.com/firebasejs/1
       link.textContent = "Sign in with Google or verified email";
       signInNotice.append(link, document.createTextNode("."));
     }
-    submitButton.disabled = !canSubmit;
-    submitButton.setAttribute("aria-disabled", String(!canSubmit));
+    const canProceed = canSubmit && policyAgreement.checked;
+    submitButton.disabled = !canProceed;
+    submitButton.setAttribute("aria-disabled", String(!canProceed));
     if (signInLink) {
       const next = encodeURIComponent(window.location.pathname + window.location.search);
       signInLink.href = "/auth/signin.html?next=" + next;
     }
   }
+
+  policyAgreement.addEventListener("change", () => {
+    policyError.hidden = policyAgreement.checked;
+    submitButton.disabled = !(currentUser && currentUser.emailVerified && policyAgreement.checked);
+    submitButton.setAttribute("aria-disabled", String(submitButton.disabled));
+  });
 
   onAuthStateChanged(auth, updateAccountAccess);
   const typeInput = document.getElementById("projectType");
@@ -95,6 +104,13 @@ import { onAuthStateChanged, reload } from "https://www.gstatic.com/firebasejs/1
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     showMessage("");
+    if (!policyAgreement.checked) {
+      policyError.hidden = false;
+      policyAgreement.focus();
+      showMessage("Please read and accept the MCT policies before submitting.", true);
+      return;
+    }
+    policyError.hidden = true;
 
     if (!currentUser) {
       signInNotice.hidden = false;
@@ -198,7 +214,8 @@ import { onAuthStateChanged, reload } from "https://www.gstatic.com/firebasejs/1
       showMessage(error.message || "Something went wrong. Please try again.", true);
       if (window.turnstile) window.turnstile.reset();
     } finally {
-      submitButton.disabled = false;
+      submitButton.disabled = !(currentUser && currentUser.emailVerified && policyAgreement.checked);
+      submitButton.setAttribute("aria-disabled", String(submitButton.disabled));
       submitButton.classList.remove("is-loading");
       submitButton.firstChild.textContent = originalButtonText;
       submitLabel.textContent = "↗";
