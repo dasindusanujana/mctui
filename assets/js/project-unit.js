@@ -193,7 +193,12 @@ import { onAuthStateChanged, reload } from "https://www.gstatic.com/firebasejs/1
       const result = await response.json();
       if (!response.ok || !result.success) throw new Error(result.error || "Your project could not be submitted.");
 
-      showMessage("Your project enquiry was submitted successfully. Your tracking code is " + result.trackingCode + ". Please keep it safe.", false);
+      showMessage("Your project enquiry was submitted successfully. Your tracking code is " + result.trackingCode + ". Please keep it safe. Please call MCT on 074 189 2540 to discuss your project and the next steps.", false);
+      const phoneLink = document.createElement("a");
+      phoneLink.href = "tel:+94741892540";
+      phoneLink.textContent = " Call 074 189 2540";
+      statusMessage.append(document.createTextNode(" "));
+      statusMessage.append(phoneLink);
       const trackingLink = document.createElement("a");
       trackingLink.href = "/project-tracking/";
       trackingLink.textContent = " View your submitted projects";
