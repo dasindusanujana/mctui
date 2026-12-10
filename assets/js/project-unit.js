@@ -222,13 +222,25 @@ import { onAuthStateChanged, reload } from "https://www.gstatic.com/firebasejs/1
       codeHint.className = "pu-tracking-hint";
       codeHint.textContent = "Keep this code safe. You will need it to identify and track your enquiry.";
 
+      const callNotice = document.createElement("div");
+      callNotice.className = "pu-call-required";
+      callNotice.setAttribute("role", "alert");
+
+      const callNoticeTitle = document.createElement("strong");
+      callNoticeTitle.textContent = "ACTION REQUIRED — PLEASE CALL MCT";
+
+      const callNoticeCopy = document.createElement("p");
+      callNoticeCopy.textContent = "A phone call is mandatory to confirm your enquiry and discuss the next steps. Please call MCT on 074 189 2540. Your project cannot proceed until you contact our team.";
+
+      callNotice.append(callNoticeTitle, callNoticeCopy);
+
       const callTitle = document.createElement("h4");
       callTitle.className = "pu-call-title";
-      callTitle.textContent = "Let’s discuss your project";
+      callTitle.textContent = "Contact our team";
 
       const callCopy = document.createElement("p");
       callCopy.className = "pu-call-copy";
-      callCopy.textContent = "Call our team on 074 189 2540 to discuss your requirements and the next steps.";
+      callCopy.textContent = "Call MCT directly using the button below.";
 
       const actions = document.createElement("div");
       actions.className = "pu-success-actions";
@@ -244,7 +256,7 @@ import { onAuthStateChanged, reload } from "https://www.gstatic.com/firebasejs/1
       trackingButton.innerHTML = '<span>Track my enquiry</span><span aria-hidden="true">→</span>';
 
       actions.append(callButton, trackingButton);
-      statusMessage.append(successIcon, successHeading, successIntro, codeLabel, codeValue, codeHint, callTitle, callCopy, actions);
+      statusMessage.append(successIcon, successHeading, successIntro, codeLabel, codeValue, codeHint, callNotice, callTitle, callCopy, actions);
       form.reset();
       typeInput.value = "Website";
       packages.hidden = false;
