@@ -311,3 +311,11 @@ body{
  .nav-enquiries-menu>.nav-project-cta{width:100%;min-height:44px}
 }
 @media(prefers-reduced-motion:reduce){.nav-enquiries-menu>.nav-project-cta span{transition:none}}
+
+
+/* Enquiries dropdown trigger — restore the original premium black CTA. */
+.nav-links button.nav-project-cta{display:inline-flex;align-items:center;justify-content:center;gap:13px;min-height:44px;padding:0 17px;border:1px solid #171b26;border-radius:8px;background:#171b26;color:#fff;font-family:"HONOR Sans",sans-serif;font-size:12px;font-weight:600;line-height:1;cursor:pointer;box-shadow:0 5px 14px rgba(6,26,66,.12);transition:background .2s ease,border-color .2s ease,box-shadow .2s ease}
+.nav-links button.nav-project-cta:hover,.nav-enquiries-menu.is-open>button.nav-project-cta{background:#252b38;border-color:#252b38;color:#fff;box-shadow:0 7px 18px rgba(6,26,66,.16)}
+.nav-links button.nav-project-cta span{color:inherit}
+.nav-links button.nav-project-cta:focus-visible{outline:3px solid #7894ff;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){.nav-links button.nav-project-cta{transition:none}}
