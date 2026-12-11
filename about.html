@@ -1,6 +1,31 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <style id="mct-page-load-style">
+    html:not(.mct-page-ready) { background: #f7f8fa; }
+    html:not(.mct-page-ready) body { visibility: hidden !important; }
+    html.mct-page-ready body { animation: mct-page-reveal .18s ease-out both; }
+    @keyframes mct-page-reveal { from { opacity: 0; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      html.mct-page-ready body { animation: none; }
+    }
+  </style>
+  <script id="mct-page-load-script">
+    (() => {
+      const root = document.documentElement;
+      let revealed = false;
+      const reveal = () => {
+        if (revealed) return;
+        revealed = true;
+        requestAnimationFrame(() => root.classList.add("mct-page-ready"));
+      };
+      window.addEventListener("load", reveal, { once: true });
+      window.addEventListener("pageshow", (event) => {
+        if (event.persisted) reveal();
+      });
+      window.setTimeout(reveal, 8000);
+    })();
+  </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f8fa">
