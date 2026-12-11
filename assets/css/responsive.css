@@ -478,17 +478,19 @@ body.homepage.homepage :is(article,.card,[class*="card"],[class*="tile"],[class*
     line-height: 1.35 !important;
   }
 
-  body.homepage .services-section .services-grid > .service-card p,
+  body.homepage .services-section .services-grid > .service-card p {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    margin: 0 0 16px !important;
+    font-size: 12px !important;
+    line-height: 1.7 !important;
+  }
+
   body.homepage .services-section .services-grid > .service-card .card-link {
     display: flex !important;
     visibility: visible !important;
     opacity: 1 !important;
-  }
-
-  body.homepage .services-section .services-grid > .service-card p {
-    margin: 0 0 16px !important;
-    font-size: 12px !important;
-    line-height: 1.7 !important;
   }
 
   body.homepage .services-section .services-grid > .service-card .card-link {
