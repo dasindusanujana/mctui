@@ -1,4 +1,4 @@
-/* Homepage motion system — smooth, lightweight and motion-accessible */
+/* Homepage motion system — restrained intensity (about 40% of the original) */
 html:has(body.homepage) {
   scroll-behavior: smooth;
   scroll-padding-top: 88px;
@@ -13,52 +13,50 @@ body.homepage .button,
 body.homepage .card-link {
   -webkit-tap-highlight-color: transparent;
   transition:
-    color .24s ease,
-    background-color .24s ease,
-    border-color .24s ease,
-    box-shadow .3s ease,
-    transform .3s cubic-bezier(.2,.75,.25,1);
+    color .18s ease,
+    background-color .18s ease,
+    border-color .18s ease,
+    box-shadow .2s ease,
+    transform .18s ease;
 }
 body.homepage .hero-copy {
-  animation: mctHeroEnter .8s cubic-bezier(.2,.75,.25,1) both;
+  animation: mctHeroEnter .42s ease-out both;
 }
 @keyframes mctHeroEnter {
-  from { opacity: 0; transform: translate3d(0,18px,0); }
+  from { opacity: .7; transform: translate3d(0,8px,0); }
   to { opacity: 1; transform: translate3d(0,0,0); }
 }
 body.homepage .motion-reveal {
   opacity: 0;
-  transform: translate3d(0,22px,0);
+  transform: translate3d(0,9px,0);
   transition:
-    opacity .72s cubic-bezier(.2,.7,.2,1),
-    transform .72s cubic-bezier(.2,.7,.2,1);
+    opacity .4s ease-out,
+    transform .4s ease-out;
   transition-delay: var(--motion-delay, 0ms);
-  will-change: opacity, transform;
 }
 body.homepage .motion-reveal.is-visible {
   opacity: 1;
   transform: translate3d(0,0,0);
-  will-change: auto;
 }
 body.homepage .service-card,
 body.homepage .home-stat,
 body.homepage .portfolio-project,
 body.homepage .faq-item {
   transition:
-    box-shadow .32s ease,
-    border-color .28s ease,
-    background-color .28s ease;
+    box-shadow .2s ease,
+    border-color .2s ease,
+    background-color .2s ease;
 }
 body.homepage .service-card .service-visual img,
 body.homepage .roomy-preview-page {
-  transition: transform .65s cubic-bezier(.2,.75,.25,1);
+  transition: transform .32s ease-out;
 }
 @media (hover:hover) and (pointer:fine) {
   body.homepage .service-card:hover .service-visual img {
-    transform: scale(1.045);
+    transform: scale(1.018);
   }
   body.homepage .roomy-preview:hover .roomy-preview-page {
-    transform: scale(1.012);
+    transform: scale(1.006);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -69,7 +67,6 @@ body.homepage .roomy-preview-page {
     opacity: 1;
     transform: none;
     transition: none;
-    will-change: auto;
   }
   body.homepage a,
   body.homepage button,
