@@ -153,3 +153,75 @@
 @keyframes pu-scroll-nudge{0%,100%{transform:translateY(-2px)}50%{transform:translateY(2px)}}
 @media(max-width:600px){.pu-scroll-indicator{bottom:16px;font-size:8px}.pu-scroll-icon{width:25px;height:25px}}
 @media(prefers-reduced-motion:reduce){.pu-scroll-icon svg{animation:none}.pu-scroll-indicator{transition:none}}
+
+
+/* Mobile-first layout refinements */
+.project-unit-page{width:100%;overflow-x:hidden}
+.pu-container,.pu-layout,.pu-form-card,.pu-aside,.pu-track-card{min-width:0}
+.pu-hero{min-height:390px;padding-bottom:92px}
+.pu-hero .pu-container{position:relative;z-index:1}
+.pu-hero-copy{max-width: min(590px,100%);text-wrap:pretty}
+.pu-scroll-indicator{bottom:22px;min-height:36px;padding:4px 10px;border-radius:30px}
+.pu-form-card,.pu-track-card,.pu-success-card{overflow:hidden}
+.pu-control,.pu-type-option,.pu-package,.pu-submit,.pu-track-button,.pu-success-button{max-width:100%;touch-action:manipulation}
+.pu-control{min-width:0}
+.pu-policy-links a,.pu-agreement-check,.pu-submit-area>p{overflow-wrap:anywhere}
+.cf-turnstile{max-width:100%;overflow:hidden}
+.cf-turnstile iframe{max-width:100%}
+.pu-track-copy{min-width:0}
+.pu-track-button{white-space:nowrap}
+
+@media(max-width:768px){
+  .pu-hero{min-height:365px;padding:76px 0 88px;background-position:58% center}
+  .pu-hero h1{max-width:650px;font-size:clamp(43px,8.5vw,64px);line-height:1.04}
+  .pu-layout{gap:26px}
+  .pu-aside{padding-top:0}
+  .pu-aside h2{max-width:620px}
+  .pu-form-card{width:100%}
+}
+@media(max-width:600px){
+  .pu-container{width:calc(100% - 32px)}
+  .pu-hero{min-height:350px;padding:66px 0 86px;background-position:61% center}
+  .pu-hero h1{margin-top:21px;font-size:clamp(39px,10.4vw,54px);letter-spacing:-.055em}
+  .pu-hero-copy{max-width:100%;font-size:13px;line-height:1.75}
+  .pu-hero-meta{max-width:100%;gap:10px 15px;margin-top:20px;line-height:1.5}
+  .pu-scroll-indicator{bottom:14px;gap:7px;font-size:8px;letter-spacing:.14em}
+  .pu-form-card{padding:22px 16px}
+  .pu-form-heading{align-items:flex-start}
+  .pu-form-heading h2{max-width:260px}
+  .pu-control{min-height:48px;font-size:16px}
+  .pu-textarea{font-size:16px}
+  .pu-type-option{min-height:60px}
+  .pu-package-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pu-package{min-width:0;overflow-wrap:anywhere}
+  .pu-package>strong{font-size:clamp(14px,4vw,17px)}
+  .pu-package>small{line-height:1.5}
+  .pu-two-fields{grid-template-columns:minmax(0,1fr);gap:0}
+  .pu-policy-agreement{padding:14px 12px}
+  .pu-policy-links{flex-direction:column;gap:10px}
+  .pu-agreement-check{font-size:11px}
+  .pu-submit{min-height:52px}
+  .pu-track-card{width:100%;gap:17px}
+  .pu-track-button{width:100%;min-height:48px}
+  .pu-success-card{padding:19px 15px}
+  .pu-success-button{min-height:46px}
+}
+@media(max-width:380px){
+  .pu-container{width:calc(100% - 26px)}
+  .pu-hero{min-height:340px;padding-top:60px}
+  .pu-hero h1{font-size:clamp(35px,10vw,42px)}
+  .pu-hero-copy{font-size:12px}
+  .pu-hero-meta{font-size:9px}
+  .pu-form-card{padding:20px 13px}
+  .pu-form-heading h2{font-size:19px}
+  .pu-package-grid{grid-template-columns:minmax(0,1fr)}
+  .pu-package{min-height:108px}
+  .pu-field-foot{font-size:8px}
+}
+@media(hover:none){
+  .pu-type-option:hover,.pu-package:hover,.pu-track-button:hover,.pu-submit:hover:not(:disabled){transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .pu-scroll-icon svg{animation:none}
+  .pu-type-option,.pu-package,.pu-track-button,.pu-submit{transition:none}
+}
