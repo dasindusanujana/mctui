@@ -1,4 +1,4 @@
-/* Lightweight homepage reveal and scroll polish */
+/* Lightweight homepage reveal — restrained motion intensity */
 (() => {
   const body = document.body;
   if (!body || !body.classList.contains("homepage")) return;
@@ -9,12 +9,12 @@
   );
   if (reduceMotion || !targets.length) return;
 
-  targets.forEach((element, index) => {
+  targets.forEach((element) => {
     element.classList.add("motion-reveal");
     const siblingIndex = element.parentElement
       ? Array.prototype.indexOf.call(element.parentElement.children, element)
       : 0;
-    element.style.setProperty("--motion-delay", Math.min(siblingIndex * 75, 300) + "ms");
+    element.style.setProperty("--motion-delay", Math.min(siblingIndex * 35, 120) + "ms");
   });
 
   if (!("IntersectionObserver" in window)) {
@@ -22,7 +22,6 @@
     return;
   }
 
-  body.classList.add("motion-ready");
   const observer = new IntersectionObserver((entries, activeObserver) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
@@ -30,8 +29,8 @@
       activeObserver.unobserve(entry.target);
     });
   }, {
-    threshold: 0.12,
-    rootMargin: "0px 0px -36px 0px"
+    threshold: 0.08,
+    rootMargin: "0px 0px -20px 0px"
   });
 
   targets.forEach((element) => observer.observe(element));
