@@ -395,3 +395,110 @@ body.homepage.homepage :is(article,.card,[class*="card"],[class*="tile"],[class*
  .nav-links .nav-enquiries-dropdown a{min-height:40px}
 }
 @media(prefers-reduced-motion:reduce){.nav-links .nav-enquiries-dropdown a{transition:none}}
+
+
+/* HARD FIX — homepage “What We Do” cards must always render on touch/mobile devices.
+   Keep the four image cards in normal document flow; do not depend on hover/reveal JS. */
+@media (max-width: 760px), (hover: none), (pointer: coarse) {
+  body.homepage .services-section,
+  body.homepage .services-section > .container {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  body.homepage .services-section .services-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    align-items: stretch !important;
+    gap: 16px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 28px 0 0 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    overflow: visible !important;
+  }
+
+  body.homepage .services-section .services-grid > .service-card {
+    display: flex !important;
+    position: relative !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 142px 20px 20px !important;
+    overflow: hidden !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    content-visibility: visible !important;
+    contain: none !important;
+  }
+
+  body.homepage .services-section .services-grid > .service-card .service-visual {
+    display: block !important;
+    position: absolute !important;
+    top: 0 !important;
+    right: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 122px !important;
+    margin: 0 !important;
+    border-radius: 12px 12px 0 0 !important;
+    overflow: hidden !important;
+  }
+
+  body.homepage .services-section .services-grid > .service-card .service-visual img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+  }
+
+  body.homepage .services-section .services-grid > .service-card .service-icon {
+    top: 100px !important;
+    right: 14px !important;
+    bottom: auto !important;
+    z-index: 2 !important;
+  }
+
+  body.homepage .services-section .services-grid > .service-card h3 {
+    display: block !important;
+    margin: 12px 0 8px !important;
+    font-size: 17px !important;
+    line-height: 1.35 !important;
+  }
+
+  body.homepage .services-section .services-grid > .service-card p,
+  body.homepage .services-section .services-grid > .service-card .card-link {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  body.homepage .services-section .services-grid > .service-card p {
+    margin: 0 0 16px !important;
+    font-size: 12px !important;
+    line-height: 1.7 !important;
+  }
+
+  body.homepage .services-section .services-grid > .service-card .card-link {
+    margin-top: auto !important;
+  }
+}
+
+@media (max-width: 360px) {
+  body.homepage .services-section .services-grid > .service-card {
+    padding-right: 16px !important;
+    padding-left: 16px !important;
+  }
+}
