@@ -1,0 +1,17 @@
+/* Keep the initial document visually blank until its full load event. */
+html:not(.mct-page-ready) {
+  background: #f7f8fa;
+}
+html:not(.mct-page-ready) body {
+  visibility: hidden !important;
+}
+html.mct-page-ready body {
+  animation: mct-page-reveal 180ms ease-out both;
+}
+@keyframes mct-page-reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.mct-page-ready body { animation: none; }
+}
