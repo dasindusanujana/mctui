@@ -143,3 +143,13 @@
 .pu-call-required{width:100%;margin:0 0 19px;padding:15px 16px;border:1px solid #e8c98b;border-left:4px solid #c58a2c;border-radius:9px;background:#fff9ec;color:#684817}
 .pu-call-required strong{display:block;font-size:10px;font-weight:750;letter-spacing:.055em}
 .pu-call-required p{margin:6px 0 0;color:#765b31;font-size:10px;line-height:1.75}
+
+
+/* Clear, accessible hero scroll cue */
+.pu-scroll-indicator{position:absolute;z-index:2;left:50%;bottom:22px;display:flex;align-items:center;gap:9px;transform:translateX(-50%);color:#dbe6ff;text-decoration:none;font-size:9px;font-weight:600;letter-spacing:.17em;white-space:nowrap;opacity:.9;transition:color .2s,opacity .2s}
+.pu-scroll-indicator:hover{color:#fff;opacity:1}
+.pu-scroll-icon{display:grid;place-items:center;width:27px;height:27px;border:1px solid rgba(190,210,255,.45);border-radius:50%;background:rgba(255,255,255,.06)}
+.pu-scroll-icon svg{display:block;width:15px;height:15px;animation:pu-scroll-nudge 1.7s ease-in-out infinite}
+@keyframes pu-scroll-nudge{0%,100%{transform:translateY(-2px)}50%{transform:translateY(2px)}}
+@media(max-width:600px){.pu-scroll-indicator{bottom:16px;font-size:8px}.pu-scroll-icon{width:25px;height:25px}}
+@media(prefers-reduced-motion:reduce){.pu-scroll-icon svg{animation:none}.pu-scroll-indicator{transition:none}}
