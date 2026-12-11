@@ -1,0 +1,87 @@
+/* Homepage motion system — smooth, lightweight and motion-accessible */
+html:has(body.homepage) {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+body.homepage section[id],
+body.homepage main [id] {
+  scroll-margin-top: 88px;
+}
+body.homepage a,
+body.homepage button,
+body.homepage .button,
+body.homepage .card-link {
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color .24s ease,
+    background-color .24s ease,
+    border-color .24s ease,
+    box-shadow .3s ease,
+    transform .3s cubic-bezier(.2,.75,.25,1);
+}
+body.homepage .hero-copy {
+  animation: mctHeroEnter .8s cubic-bezier(.2,.75,.25,1) both;
+}
+@keyframes mctHeroEnter {
+  from { opacity: 0; transform: translate3d(0,18px,0); }
+  to { opacity: 1; transform: translate3d(0,0,0); }
+}
+body.homepage .motion-reveal {
+  opacity: 0;
+  transform: translate3d(0,22px,0);
+  transition:
+    opacity .72s cubic-bezier(.2,.7,.2,1),
+    transform .72s cubic-bezier(.2,.7,.2,1);
+  transition-delay: var(--motion-delay, 0ms);
+  will-change: opacity, transform;
+}
+body.homepage .motion-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0,0,0);
+  will-change: auto;
+}
+body.homepage .service-card,
+body.homepage .home-stat,
+body.homepage .portfolio-project,
+body.homepage .faq-item {
+  transition:
+    box-shadow .32s ease,
+    border-color .28s ease,
+    background-color .28s ease;
+}
+body.homepage .service-card .service-visual img,
+body.homepage .roomy-preview-page {
+  transition: transform .65s cubic-bezier(.2,.75,.25,1);
+}
+@media (hover:hover) and (pointer:fine) {
+  body.homepage .service-card:hover .service-visual img {
+    transform: scale(1.045);
+  }
+  body.homepage .roomy-preview:hover .roomy-preview-page {
+    transform: scale(1.012);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(body.homepage) { scroll-behavior: auto; }
+  body.homepage .hero-copy { animation: none; }
+  body.homepage .motion-reveal,
+  body.homepage .motion-reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+  body.homepage a,
+  body.homepage button,
+  body.homepage .button,
+  body.homepage .card-link,
+  body.homepage .service-card,
+  body.homepage .home-stat,
+  body.homepage .portfolio-project,
+  body.homepage .faq-item,
+  body.homepage .service-card .service-visual img,
+  body.homepage .roomy-preview-page {
+    transition: none !important;
+    animation: none !important;
+  }
+}
