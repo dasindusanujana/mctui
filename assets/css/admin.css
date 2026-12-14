@@ -104,3 +104,6 @@ dialog.project-modal:not([open]){display:none}
 @media(min-width:851px){.admin-module-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px;margin-inline:auto}}
 
 @media(min-width:851px){.admin-module-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1140px}}
+
+/* Project payment status */
+.status-paid{background:#eaf8f0;color:#23734b}.status-unpaid{background:#fff6e6;color:#94651a}
