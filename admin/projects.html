@@ -67,8 +67,8 @@
         </div>
         <div class="admin-table-wrap">
           <table class="admin-table">
-            <thead><tr><th>Project</th><th>Customer</th><th>Type / Package</th><th>Phone</th><th>Customer email</th><th>Tracking code</th><th>Submitted</th><th>Status</th></tr></thead>
-            <tbody id="projectsTableBody"><tr><td class="admin-empty" colspan="8">Loading project enquiries…</td></tr></tbody>
+            <thead><tr><th>Project</th><th>Customer</th><th>Type / Package</th><th>Phone</th><th>Customer email</th><th>Tracking code</th><th>Submitted</th><th>Status</th><th>Payment</th></tr></thead>
+            <tbody id="projectsTableBody"><tr><td class="admin-empty" colspan="9">Loading project enquiries…</td></tr></tbody>
           </table>
         </div>
       </section>
@@ -89,6 +89,8 @@
         <select class="admin-input" id="modalProjectStatus">
           <option>New</option><option>Reviewing</option><option>In Progress</option><option>Completed</option><option>Rejected</option>
         </select>
+        <label class="admin-field" for="modalPaymentStatus">Payment status</label>
+        <select class="admin-input" id="modalPaymentStatus"><option value="Unpaid">Unpaid</option><option value="Paid">Paid</option></select>
         <label class="admin-field" for="modalAdminMessage">Message for customer</label>
         <textarea class="admin-input project-message" id="modalAdminMessage" maxlength="1200" placeholder="Write an update that the customer can see on the tracking page…"></textarea>
         <p id="projectModalError" class="admin-alert" role="alert" hidden></p>
