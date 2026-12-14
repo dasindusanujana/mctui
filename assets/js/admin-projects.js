@@ -19,6 +19,7 @@ let selectedProject = null;
 const projectModal = document.getElementById("projectModal");
 const projectDetails = document.getElementById("projectDetails");
 const modalStatus = document.getElementById("modalProjectStatus");
+const modalPaymentStatus = document.getElementById("modalPaymentStatus");
 const modalMessage = document.getElementById("modalAdminMessage");
 const modalCustomerEmail = document.getElementById("modalCustomerEmail");
 const modalError = document.getElementById("projectModalError");
@@ -56,7 +57,7 @@ function renderProjects() {
   if (!filtered.length) {
     const tr = document.createElement("tr");
     const td = document.createElement("td");
-    td.colSpan = 8;
+    td.colSpan = 9;
     td.className = "admin-empty";
     td.textContent = allProjects.length ? "No projects match your search." : "No project enquiries have been submitted yet.";
     tr.append(td);
@@ -79,6 +80,13 @@ function renderProjects() {
     status.textContent = project.status;
     statusCell.append(status);
     tr.append(statusCell);
+    const paymentCell = document.createElement("td");
+    const payment = document.createElement("span");
+    const paymentStatus = project.paymentStatus === "Paid" ? "Paid" : "Unpaid";
+    payment.className = "admin-status " + (paymentStatus === "Paid" ? "status-paid" : "status-unpaid");
+    payment.textContent = paymentStatus;
+    paymentCell.append(payment);
+    tr.append(paymentCell);
     tr.className = "admin-project-row";
     tr.tabIndex = 0;
     tr.setAttribute("role", "button");
@@ -118,14 +126,17 @@ function openProjectModal(project) {
   addDetail("Original submitted email", project.submittedEmail || project.userEmail);
   addDetail("Account UID", project.userId);
   addDetail("Tracking code", project.trackingCode);
+  addDetail("Payment status", project.paymentStatus === "Paid" ? "Paid" : "Unpaid");
   addDetail("Submitted", formatDate(project.createdAt));
   addDetail("Project description", project.description);
   modalCustomerEmail.value = project.userEmail || "";
   modalCustomerEmail.disabled = currentRole !== "main";
   modalStatus.value = project.status || "New";
+  modalPaymentStatus.value = project.paymentStatus === "Paid" ? "Paid" : "Unpaid";
   modalMessage.value = project.adminMessage || "";
   const canEdit = currentRole === "main";
   modalStatus.disabled = !canEdit;
+  modalPaymentStatus.disabled = !canEdit;
   modalMessage.disabled = !canEdit;
   saveProjectButton.hidden = !canEdit;
   deleteProjectButton.hidden = currentRole !== "main";
@@ -153,10 +164,12 @@ saveProjectButton.addEventListener("click", async () => {
     await updateDoc(doc(db, "projects", selectedProject.id), {
       userEmail: nextEmail,
       status: nextStatus,
+      paymentStatus: modalPaymentStatus.value,
       adminMessage: nextMessage
     });
     selectedProject.userEmail = nextEmail;
     selectedProject.status = nextStatus;
+    selectedProject.paymentStatus = modalPaymentStatus.value;
     selectedProject.adminMessage = nextMessage;
     renderProjects();
     document.getElementById("projectModalSaveNote").textContent = "Updates saved successfully.";
@@ -202,7 +215,7 @@ async function loadProjects() {
   showError(accessMessage, "");
   try {
     const snapshot = await getDocs(query(collection(db, "projects"), orderBy("createdAt", "desc")));
-    allProjects = snapshot.docs.map(item => ({ id: item.id, ...item.data(), status: item.data().status || "New" }));
+    allProjects = snapshot.docs.map(item => ({ id: item.id, ...item.data(), status: item.data().status || "New", paymentStatus: item.data().paymentStatus === "Paid" ? "Paid" : "Unpaid" }));
     renderProjects();
   } catch (error) {
     showError(accessMessage, error.code === "permission-denied"
