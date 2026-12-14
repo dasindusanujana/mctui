@@ -44,6 +44,7 @@ function openProject(project) {
   addDetail("Project name", project.projectName);
   addDetail("Tracking ID", project.trackingCode);
   addDetail("Current status", project.status);
+  addDetail("Payment status", project.paymentStatus === "Paid" ? "Paid" : "Unpaid");
   addDetail("Project type", project.projectType);
   addDetail("Selected package", project.webPackage);
   addDetail("Submitted date", project.createdAt ? new Date(project.createdAt).toLocaleString() : "—");
@@ -82,7 +83,11 @@ function renderProjects(projects) {
     const status = document.createElement("span");
     status.className = "tracking-status " + statusClass(project.status);
     status.textContent = project.status || "New";
-    info.append(title, meta, code, status);
+    const payment = document.createElement("span");
+    const paymentStatus = project.paymentStatus === "Paid" ? "Paid" : "Unpaid";
+    payment.className = "tracking-payment " + (paymentStatus === "Paid" ? "paid" : "unpaid");
+    payment.textContent = "Payment: " + paymentStatus;
+    info.append(title, meta, code, status, payment);
     const view = document.createElement("button");
     view.type = "button";
     view.className = "tracking-button tracking-view";
