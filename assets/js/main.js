@@ -315,12 +315,23 @@ if (yearElement) yearElement.textContent = String(new Date().getFullYear());
 
   if ("IntersectionObserver" in window) {
     const stepObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const index = steps.indexOf(entry.target);
-        setActive(index);
-      });
-    }, { rootMargin: "-38% 0px -48% 0px", threshold: 0 });
+      const visibleSteps = entries.filter((entry) => entry.isIntersecting);
+      if (!visibleSteps.length) return;
+      const viewportCenter = window.innerHeight * 0.5;
+      const current = visibleSteps.reduce((closest, entry) => {
+        const rect = entry.target.getBoundingClientRect();
+        const distance = Math.abs((rect.top + rect.height * 0.5) - viewportCenter);
+        return !closest || distance < closest.distance
+          ? { entry, distance }
+          : closest;
+      }, null);
+      if (current) setActive(steps.indexOf(current.entry.target));
+    }, {
+      rootMargin: window.matchMedia("(max-width: 760px)").matches
+        ? "-30% 0px -45% 0px"
+        : "-38% 0px -48% 0px",
+      threshold: 0
+    });
     steps.forEach((step) => stepObserver.observe(step));
   }
 
