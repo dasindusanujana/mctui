@@ -163,7 +163,7 @@ For website and project enquiries, use the contact page on the live website:
 
 - **Website:** [https://mctofficial.pages.dev](https://mctofficial.pages.dev)
 - **Contact page:** [https://mctofficial.pages.dev/contact.html](https://mctofficial.pages.dev/contact.html)
-- **Email:** [mctofficialcs@hotmail.com](mailto:mctofficialcs@hotmail.com)
+- **Email:** [mctsupportlive@gmail.com](mailto:mctsupportlive@gmail.com)
 
 ## Contributions and changes
 
