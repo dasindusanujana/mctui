@@ -504,3 +504,89 @@ body.homepage.homepage :is(article,.card,[class*="card"],[class*="tile"],[class*
     padding-left: 16px !important;
   }
 }
+
+
+/* Development workflow: dedicated narrow-screen timeline layout */
+@media (max-width:760px){
+  body.homepage .process-list{
+    margin-top:30px;
+    padding-left:0;
+  }
+  body.homepage .process-list .process-scroll-line{
+    left:17px;
+    width:2px;
+  }
+  body.homepage .process-list li{
+    display:grid;
+    grid-template-columns:36px minmax(0,1fr) 24px;
+    align-items:start;
+    gap:12px;
+    min-height:0;
+    padding:20px 2px 20px 0;
+    border-radius:10px;
+  }
+  body.homepage .process-list .process-count{
+    width:34px;
+    height:34px;
+    min-width:34px;
+    font-size:10px;
+    line-height:1;
+  }
+  body.homepage .process-list li>div{
+    min-width:0;
+    padding-top:2px;
+  }
+  body.homepage .process-list h3{
+    margin:0 0 7px;
+    font-size:clamp(15px,4.2vw,17px);
+    line-height:1.35;
+    overflow-wrap:anywhere;
+  }
+  body.homepage .process-list p{
+    max-width:none;
+    font-size:12px;
+    line-height:1.7;
+    overflow-wrap:anywhere;
+  }
+  body.homepage .process-list .process-arrow{
+    width:24px;
+    height:24px;
+    font-size:13px;
+    justify-self:end;
+  }
+  body.homepage .process-list li.process-step-active{
+    padding-left:5px;
+    padding-right:5px;
+    margin-left:-5px;
+    margin-right:-5px;
+  }
+}
+@media (max-width:380px){
+  body.homepage .process-list .process-scroll-line{left:15px}
+  body.homepage .process-list li{
+    grid-template-columns:32px minmax(0,1fr) 20px;
+    gap:9px;
+    padding-top:18px;
+    padding-bottom:18px;
+  }
+  body.homepage .process-list .process-count{
+    width:30px;
+    height:30px;
+    min-width:30px;
+    font-size:9px;
+  }
+  body.homepage .process-list .process-arrow{
+    width:20px;
+    height:20px;
+  }
+  body.homepage .process-list p{font-size:11.5px}
+}
+@media(prefers-reduced-motion:reduce){
+  body.homepage .process-list li,
+  body.homepage .process-list .process-count,
+  body.homepage .process-list h3,
+  body.homepage .process-list .process-arrow{
+    transition:none!important;
+    transform:none!important;
+  }
+}
