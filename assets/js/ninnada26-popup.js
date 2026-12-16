@@ -1,4 +1,4 @@
-/* Show the Ninnada '26 champions announcement once per browser session. */
+/* Show the Ninnada '26 champions announcement on every homepage visit. */
 (() => {
   const modal=document.getElementById("ninnada26Popup");
   if(!modal)return;
@@ -20,8 +20,5 @@
   document.addEventListener("keydown",event=>{
     if(!modal.hidden&&event.key==="Escape")close();
   });
-  if(!sessionStorage.getItem("mct-ninnada26-popup-seen")){
-    sessionStorage.setItem("mct-ninnada26-popup-seen","1");
-    window.setTimeout(open,450);
-  }
+  window.setTimeout(open,450);
 })();
