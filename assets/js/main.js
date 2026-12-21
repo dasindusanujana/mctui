@@ -315,31 +315,46 @@ if (yearElement) yearElement.textContent = String(new Date().getFullYear());
 })();
 
 
-/* MCT Christmas greeting popup */
+/* MCT Christmas greeting popup — reliable launch + accessible dismissal */
 (() => {
-  const modal = document.getElementById("christmas-greeting-modal");
-  if (!modal) return;
-  const closeButtons = modal.querySelectorAll(".christmas-close, .christmas-dismiss");
-  let previousFocus = null;
-  const close = () => {
-    modal.classList.remove("is-visible");
-    modal.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
-    previousFocus?.focus?.();
+  const boot = () => {
+    const modal = document.getElementById("christmas-greeting-modal");
+    if (!modal || modal.dataset.initialized === "true") return;
+    modal.dataset.initialized = "true";
+    const panel = modal.querySelector('[role="dialog"]');
+    const closeButtons = modal.querySelectorAll(".christmas-close, .christmas-dismiss");
+    let previousFocus = null;
+    const close = () => {
+      modal.classList.remove("is-visible");
+      modal.setAttribute("aria-hidden", "true");
+      modal.style.opacity = "0";
+      modal.style.visibility = "hidden";
+      document.body.style.overflow = "";
+      previousFocus?.focus?.();
+    };
+    const open = () => {
+      previousFocus = document.activeElement;
+      modal.classList.add("is-visible");
+      modal.setAttribute("aria-hidden", "false");
+      modal.style.opacity = "1";
+      modal.style.visibility = "visible";
+      document.body.style.overflow = "hidden";
+      modal.querySelector(".christmas-close")?.focus({ preventScroll: true });
+    };
+    closeButtons.forEach(button => button.addEventListener("click", close));
+    modal.addEventListener("click", event => { if (event.target === modal) close(); });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && modal.classList.contains("is-visible")) close();
+      if (event.key === "Tab" && modal.classList.contains("is-visible") && panel) {
+        const focusable = [...panel.querySelectorAll('button:not([disabled]),a[href],[tabindex]:not([tabindex="-1"])')];
+        if (!focusable.length) return;
+        const first = focusable[0], last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      }
+    });
+    window.setTimeout(open, 900);
   };
-  closeButtons.forEach((button) => button.addEventListener("click", close));
-  modal.addEventListener("click", (event) => {
-    if (event.target === modal) close();
-  });
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && modal.classList.contains("is-visible")) close();
-  });
-  window.setTimeout(() => {
-    previousFocus = document.activeElement;
-    modal.classList.add("is-visible");
-    modal.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-    modal.querySelector(".christmas-close")?.focus();
-  }, 650);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot, { once: true });
+  else boot();
 })();
-
