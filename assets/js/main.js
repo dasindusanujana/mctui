@@ -314,3 +314,32 @@ if (yearElement) yearElement.textContent = String(new Date().getFullYear());
   }
 })();
 
+
+/* MCT Christmas greeting popup */
+(() => {
+  const modal = document.getElementById("christmas-greeting-modal");
+  if (!modal) return;
+  const closeButtons = modal.querySelectorAll(".christmas-close, .christmas-dismiss");
+  let previousFocus = null;
+  const close = () => {
+    modal.classList.remove("is-visible");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    previousFocus?.focus?.();
+  };
+  closeButtons.forEach((button) => button.addEventListener("click", close));
+  modal.addEventListener("click", (event) => {
+    if (event.target === modal) close();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && modal.classList.contains("is-visible")) close();
+  });
+  window.setTimeout(() => {
+    previousFocus = document.activeElement;
+    modal.classList.add("is-visible");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    modal.querySelector(".christmas-close")?.focus();
+  }, 650);
+})();
+
