@@ -161,7 +161,7 @@ img{max-width:100%;display:block}
 .button:hover{transform:translateY(-2px)}
 .text-link:hover{transform:translateX(3px)}
 @media(max-width:760px){.hero-section{animation-duration:32s}.service-card:hover,.value-card:hover{transform:translateY(-2px)}}
-@media(prefers-reduced-motion:reduce){.hero-section{animation:none!important;background-position:center 58%}.hero-copy>.hero-reveal{opacity:1;transform:none;animation:none}.motion-ready .reveal-item{opacity:1;transform:none;transition:none}.service-card,.value-card,.benefit-list article,.process-list li,.button,.text-link{transition:none}.button:hover,.text-link:hover,.service-card:hover,.value-card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.hero-section{animation:none!important;background-position:center 58%}.hero-copy>.hero-reveal{opacity:1;transform:none;animation:none}.service-card,.value-card,.benefit-list article,.process-list li,.button,.text-link{transition:none}.button:hover,.text-link:hover,.service-card:hover,.value-card:hover{transform:none}}
 
 
 /* MCT premium interaction polish — preserves existing layout and colours */
@@ -452,8 +452,6 @@ body.homepage .home-stat:hover .home-stat-number{
   color:#1d5dff;
   filter:drop-shadow(0 5px 12px rgba(29,93,255,.14));
 }
-body.homepage .home-stat-number.is-counting{animation:homeStatCountPop .55s cubic-bezier(.2,.75,.25,1) both}
-@keyframes homeStatCountPop{0%{transform:scale(.88);opacity:.65}65%{transform:scale(1.07)}100%{transform:scale(1);opacity:1}}
 @media(max-width:650px){body.homepage .home-stat:hover{transform:translateY(-3px)}}
 @media(prefers-reduced-motion:reduce){
   body.homepage .home-stat,body.homepage .home-stat-number{transition:none!important;animation:none!important}
@@ -773,8 +771,6 @@ body.homepage .home-track-card:hover{
 body.homepage .hero-section,
 body.homepage .portfolio-placeholder::after,
 body.homepage .intro-strip{animation:none!important}
-body.homepage .home-stat-number.is-counting{animation:home-stat-fade .55s ease-in-out both!important}
-@keyframes home-stat-fade{from{opacity:.55}to{opacity:1}}
 body.homepage :is(
   .button,.text-link,.service-card,.value-card,.deliverable-card,.audience-card,
   .home-solutions-card,.home-stat,.start-steps article,.process-list li,
