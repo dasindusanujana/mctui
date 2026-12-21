@@ -315,14 +315,14 @@ if (yearElement) yearElement.textContent = String(new Date().getFullYear());
 })();
 
 
-/* MCT Christmas greeting popup — reliable launch + accessible dismissal */
+/* MCT Christmas greeting popup — single acknowledgement action */
 (() => {
   const boot = () => {
     const modal = document.getElementById("christmas-greeting-modal");
     if (!modal || modal.dataset.initialized === "true") return;
     modal.dataset.initialized = "true";
     const panel = modal.querySelector('[role="dialog"]');
-    const closeButtons = modal.querySelectorAll(".christmas-close, .christmas-dismiss");
+    const acknowledge = modal.querySelector(".christmas-dismiss");
     let previousFocus = null;
     const close = () => {
       modal.classList.remove("is-visible");
@@ -339,12 +339,12 @@ if (yearElement) yearElement.textContent = String(new Date().getFullYear());
       modal.style.opacity = "1";
       modal.style.visibility = "visible";
       document.body.style.overflow = "hidden";
-      modal.querySelector(".christmas-close")?.focus({ preventScroll: true });
+      acknowledge?.focus({ preventScroll: true });
     };
-    closeButtons.forEach(button => button.addEventListener("click", close));
+    acknowledge?.addEventListener("click", close);
     modal.addEventListener("click", event => { if (event.target === modal) close(); });
+    // Escape intentionally does not dismiss this greeting.
     document.addEventListener("keydown", event => {
-      if (event.key === "Escape" && modal.classList.contains("is-visible")) close();
       if (event.key === "Tab" && modal.classList.contains("is-visible") && panel) {
         const focusable = [...panel.querySelectorAll('button:not([disabled]),a[href],[tabindex]:not([tabindex="-1"])')];
         if (!focusable.length) return;
