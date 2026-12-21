@@ -50,12 +50,6 @@ body.homepage .roomy-preview-page {
 @media (prefers-reduced-motion: reduce) {
   html:has(body.homepage) { scroll-behavior: auto; }
   body.homepage .hero-copy { animation: none; }
-  body.homepage .motion-reveal,
-  body.homepage .motion-reveal.is-visible {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
   body.homepage a,
   body.homepage button,
   body.homepage .button,
