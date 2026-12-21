@@ -60,6 +60,37 @@
   <div data-site-navbar></div>
   <script src="/assets/js/navbar.js"></script>
 
+  <div class="christmas-overlay" id="christmas-greeting-modal" aria-hidden="true">
+    <section class="christmas-modal" role="dialog" aria-modal="true" aria-labelledby="christmas-heading" aria-describedby="christmas-message">
+      <div class="christmas-art" aria-hidden="true">
+        <span class="christmas-sparkle one">✦</span><span class="christmas-sparkle two">✧</span>
+        <div class="christmas-art-inner">
+          <span class="christmas-star">✧</span>
+          <svg class="christmas-tree" viewBox="0 0 180 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M90 8L99 29L122 31L105 47L110 69L90 58L70 69L75 47L58 31L81 29L90 8Z" fill="#D8E5FF"/>
+            <path d="M90 35L48 91H68L35 132H68L24 177H156L112 132H145L112 91H132L90 35Z" fill="#3159D9" stroke="#8CA9F5" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M81 177H99V204H81V177Z" fill="#AFC5FF"/>
+            <path d="M90 58L83 87L99 103L78 123L97 144L76 164" stroke="#DCE6FF" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+            <circle cx="72" cy="99" r="5" fill="#F0D58A"/><circle cx="111" cy="119" r="5" fill="#F4F7FF"/>
+            <circle cx="64" cy="151" r="5" fill="#F0D58A"/><circle cx="120" cy="158" r="5" fill="#F4F7FF"/>
+            <circle cx="91" cy="82" r="4" fill="#F4F7FF"/><circle cx="91" cy="135" r="4" fill="#F0D58A"/>
+          </svg>
+          <p class="christmas-art-caption">Create · Innovate · Celebrate</p>
+        </div>
+      </div>
+      <div class="christmas-copy">
+        <button class="christmas-close" type="button" aria-label="Close Christmas greeting">×</button>
+        <p class="christmas-eyebrow">MCT Corporation · Season’s Greetings 2026</p>
+        <h2 class="christmas-heading" id="christmas-heading">Merry <span>Christmas</span></h2>
+        <div class="christmas-divider" aria-hidden="true"></div>
+        <p class="christmas-message" id="christmas-message">May this festive season bring you fresh inspiration, meaningful connections and brighter opportunities.</p>
+        <p class="christmas-blessing" lang="si">ඔබ සැමට සාමය, සතුට සහ සෞභාග්‍යය පිරි සුබ නත්තලක් වේවා!</p>
+        <button class="christmas-dismiss" type="button">CELEBRATE WITH MCT</button>
+      </div>
+    </section>
+  </div>
+
+
   <main id="main">
     <section class="hero-section section-space">
       <div class="container hero-grid">
