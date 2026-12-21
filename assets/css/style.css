@@ -1616,3 +1616,40 @@ body.homepage .faq-list .faq-item summary .faq-question > span:not(.faq-number){
 @media(prefers-reduced-motion:reduce){
   #christmas-greeting-modal,#christmas-greeting-modal *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+
+/* Hand-crafted Christmas illustration panel */
+#christmas-greeting-modal .christmas-art{
+  min-height:430px!important;position:relative!important;isolation:isolate!important;
+  background:
+    radial-gradient(ellipse at 50% 48%,rgba(255,255,255,.13),transparent 58%),
+    linear-gradient(155deg,#17366a 0%,#10264d 48%,#091832 100%)!important;
+}
+#christmas-greeting-modal .christmas-art:before,
+#christmas-greeting-modal .christmas-art:after{display:none!important}
+#christmas-greeting-modal .christmas-art:after{
+  content:"";display:block!important;position:absolute;inset:17px!important;
+  width:auto!important;height:auto!important;border:1px solid rgba(239,210,151,.3)!important;
+  border-radius:190px 190px 24px 24px!important;pointer-events:none;
+}
+#christmas-greeting-modal .christmas-art-inner{width:100%;height:100%;justify-content:center;gap:0}
+#christmas-greeting-modal .christmas-art-kicker{
+  position:relative;z-index:2;margin:0 0 -4px;color:#f0d69d;
+  font-size:9px;font-weight:700;letter-spacing:.25em;text-align:center;
+}
+#christmas-greeting-modal .christmas-tree{
+  display:block;width:min(100%,310px)!important;height:auto!important;
+  max-height:335px;object-fit:contain;filter:drop-shadow(0 16px 19px rgba(0,0,0,.25));
+}
+#christmas-greeting-modal .christmas-art-caption{
+  position:relative;z-index:2;margin:0!important;color:#f1dfbd!important;
+  font-family:Georgia,serif;font-size:13px!important;font-weight:400!important;
+  font-style:italic;letter-spacing:.035em!important;text-transform:none!important;
+}
+@media(max-width:620px){
+  #christmas-greeting-modal .christmas-art{min-height:190px!important;padding:14px!important}
+  #christmas-greeting-modal .christmas-art:after{inset:9px!important;border-radius:130px 130px 17px 17px!important}
+  #christmas-greeting-modal .christmas-art-kicker{font-size:7px;margin-bottom:-5px}
+  #christmas-greeting-modal .christmas-tree{width:150px!important;max-height:155px}
+  #christmas-greeting-modal .christmas-art-caption{font-size:10px!important}
+}
