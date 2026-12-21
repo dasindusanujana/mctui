@@ -1564,3 +1564,55 @@ body.homepage .faq-list .faq-item summary .faq-question > span:not(.faq-number){
 @media(max-width:620px){.christmas-overlay{padding:15px}.christmas-modal{width:min(100%,420px);grid-template-columns:1fr;border-radius:21px}.christmas-art{min-height:190px;padding:19px}.christmas-art:before{width:150px;height:150px}.christmas-art:after{width:190px;height:190px}.christmas-star{margin-bottom:4px;font-size:19px}.christmas-tree{width:100px;height:115px}.christmas-art-caption{margin-top:4px;font-size:8px}.christmas-copy{align-items:center;padding:31px 25px 29px;text-align:center}.christmas-close{top:12px;right:12px;width:34px;height:34px}.christmas-eyebrow{margin-bottom:10px;font-size:9px}.christmas-heading{font-size:clamp(37px,10vw,46px)}.christmas-divider{margin:16px auto 13px}.christmas-message{font-size:12px}.christmas-blessing{margin-top:7px;font-size:12px}.christmas-dismiss{margin-top:18px}}
 @media(prefers-reduced-motion:reduce){.christmas-overlay,.christmas-modal,.christmas-close,.christmas-dismiss{transition:none!important}.christmas-modal{transform:none!important}}
 
+
+
+/* Christmas popup — visibility hardening and premium responsive finish */
+#christmas-greeting-modal.christmas-overlay{
+  position:fixed!important;inset:0!important;z-index:2147483000!important;
+  display:grid!important;place-items:center!important;
+  width:100vw!important;height:100dvh!important;min-height:100vh!important;
+  padding:clamp(12px,3vw,28px)!important;box-sizing:border-box!important;
+  background:rgba(5,10,24,.82)!important;
+  -webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important;
+  opacity:0;visibility:hidden;pointer-events:none;
+}
+#christmas-greeting-modal.christmas-overlay.is-visible{
+  opacity:1!important;visibility:visible!important;pointer-events:auto!important;
+}
+#christmas-greeting-modal .christmas-modal{
+  width:min(900px,100%)!important;min-height:430px!important;
+  grid-template-columns:1fr 1.08fr!important;
+  border:1px solid rgba(255,255,255,.55)!important;border-radius:28px!important;
+  box-shadow:0 38px 120px rgba(0,0,0,.52),0 0 0 1px rgba(255,255,255,.08)!important;
+}
+#christmas-greeting-modal .christmas-art{
+  min-height:430px!important;
+  background:radial-gradient(circle at 50% 40%,rgba(74,112,225,.5),transparent 52%),linear-gradient(150deg,#1c376f 0%,#101e42 58%,#09152e 100%)!important;
+}
+#christmas-greeting-modal .christmas-tree{width:205px!important;height:235px!important}
+#christmas-greeting-modal .christmas-copy{padding:62px clamp(28px,5vw,58px) 48px!important}
+#christmas-greeting-modal .christmas-heading{font-size:clamp(42px,5.5vw,64px)!important;line-height:1.02!important}
+#christmas-greeting-modal .christmas-heading span{color:#3159d9!important}
+#christmas-greeting-modal .christmas-message{font-size:14px!important;line-height:1.85!important}
+#christmas-greeting-modal .christmas-blessing{font-size:14px!important;line-height:1.9!important}
+#christmas-greeting-modal .christmas-dismiss{min-height:50px!important;padding:0 30px!important;box-shadow:0 8px 22px rgba(49,89,217,.22)!important}
+@media(max-width:620px){
+  #christmas-greeting-modal.christmas-overlay{padding:14px!important}
+  #christmas-greeting-modal .christmas-modal{
+    width:min(440px,100%)!important;max-height:calc(100dvh - 28px)!important;
+    min-height:0!important;grid-template-columns:1fr!important;
+    overflow:auto!important;border-radius:23px!important;
+  }
+  #christmas-greeting-modal .christmas-art{min-height:165px!important;padding:12px!important}
+  #christmas-greeting-modal .christmas-tree{width:86px!important;height:98px!important}
+  #christmas-greeting-modal .christmas-star{margin-bottom:0!important;font-size:17px!important}
+  #christmas-greeting-modal .christmas-art-caption{margin-top:1px!important;font-size:8px!important}
+  #christmas-greeting-modal .christmas-copy{padding:27px 22px 25px!important}
+  #christmas-greeting-modal .christmas-heading{font-size:clamp(39px,11vw,51px)!important}
+  #christmas-greeting-modal .christmas-eyebrow{font-size:8px!important;letter-spacing:.16em!important}
+  #christmas-greeting-modal .christmas-message,#christmas-greeting-modal .christmas-blessing{font-size:12px!important}
+  #christmas-greeting-modal .christmas-dismiss{margin-top:16px!important;min-height:46px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #christmas-greeting-modal,#christmas-greeting-modal *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
