@@ -107,12 +107,16 @@
 .pu-policy-links a{color:#3159d9;font-size:10px;font-weight:600;text-decoration:none}
 .pu-policy-links a:hover{text-decoration:underline}
 .pu-policy-links a span{margin-left:3px}
-.pu-agreement-check{display:flex;align-items:flex-start;gap:10px;color:#344158;font-size:10px;line-height:1.7;cursor:pointer}
-.pu-agreement-check input{position:absolute;width:1px;height:1px;opacity:0}
-.pu-checkmark{display:grid;place-items:center;flex:none;width:18px;height:18px;margin-top:1px;border:1.5px solid #aebbd1;border-radius:5px;background:#fff;transition:background .18s,border-color .18s}
-.pu-agreement-check input:checked+.pu-checkmark{border-color:#3159d9;background:#3159d9}
-.pu-agreement-check input:checked+.pu-checkmark:after{content:"✓";color:#fff;font-size:12px;font-weight:700}
-.pu-agreement-check input:focus-visible+.pu-checkmark{outline:3px solid #3159d933;outline-offset:2px}
+.pu-agreement-check{display:flex;align-items:flex-start;gap:11px;color:#344158;font-size:10px;line-height:1.75;cursor:pointer;user-select:none}
+.pu-agreement-check input{position:absolute;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
+.pu-checkmark{position:relative;display:grid;place-items:center;flex:none;width:21px;height:21px;margin-top:0;border:1.5px solid #b9c5d8;border-radius:7px;background:linear-gradient(180deg,#fff 0%,#f8faff 100%);box-shadow:0 1px 2px rgba(22,42,82,.06),inset 0 1px 1px rgba(255,255,255,.9);transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+.pu-checkmark:after{content:"";width:9px;height:5px;margin-top:-2px;border:solid #fff;border-width:0 0 2px 2px;opacity:0;transform:rotate(-45deg) scale(.65);transition:opacity .16s ease,transform .16s ease}
+.pu-agreement-check:hover .pu-checkmark{border-color:#6f8be0;box-shadow:0 0 0 3px rgba(49,89,217,.07)}
+.pu-agreement-check input:checked+.pu-checkmark{border-color:#3159d9;background:linear-gradient(145deg,#416cf0,#294fc7);box-shadow:0 3px 8px rgba(49,89,217,.22)}
+.pu-agreement-check input:checked+.pu-checkmark:after{opacity:1;transform:rotate(-45deg) scale(1)}
+.pu-agreement-check input:focus-visible+.pu-checkmark{outline:3px solid rgba(49,89,217,.2);outline-offset:3px}
+.pu-agreement-check:active .pu-checkmark{transform:scale(.94)}
+@media(prefers-reduced-motion:reduce){.pu-checkmark,.pu-checkmark:after{transition:none}}
 .pu-policy-required{margin:9px 0 0;color:#b33d36;font-size:10px}
 
 
