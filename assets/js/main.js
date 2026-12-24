@@ -315,12 +315,25 @@ if (yearElement) yearElement.textContent = String(new Date().getFullYear());
 })();
 
 
-/* MCT Christmas greeting popup — single acknowledgement action */
+/* MCT Christmas greeting popup — shown once per device/browser */
 (() => {
+  const storageKey = "mct-christmas-greeting-2026-seen";
   const boot = () => {
     const modal = document.getElementById("christmas-greeting-modal");
     if (!modal || modal.dataset.initialized === "true") return;
     modal.dataset.initialized = "true";
+
+    // localStorage keeps the acknowledgement across visits and browser restarts on this device.
+    let alreadySeen = false;
+    try { alreadySeen = localStorage.getItem(storageKey) === "1"; } catch (_) {}
+    if (alreadySeen) {
+      modal.classList.remove("is-visible");
+      modal.setAttribute("aria-hidden", "true");
+      modal.style.opacity = "0";
+      modal.style.visibility = "hidden";
+      return;
+    }
+
     const panel = modal.querySelector('[role="dialog"]');
     const acknowledge = modal.querySelector(".christmas-dismiss");
     let previousFocus = null;
@@ -333,6 +346,8 @@ if (yearElement) yearElement.textContent = String(new Date().getFullYear());
       previousFocus?.focus?.();
     };
     const open = () => {
+      // Record the impression as soon as it is shown, so reloads do not show it again.
+      try { localStorage.setItem(storageKey, "1"); } catch (_) {}
       previousFocus = document.activeElement;
       modal.classList.add("is-visible");
       modal.setAttribute("aria-hidden", "false");
