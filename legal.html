@@ -32,51 +32,21 @@
     .legal-meta{display:flex;align-items:center;gap:10px;margin-top:28px;color:#778092;font-size:11px}
     .legal-meta-dot{width:6px;height:6px;border-radius:50%;background:#36a27b}
     .legal-layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:30px;align-items:start;margin-top:38px}
-    .legal-nav{
-      position:sticky;top:105px;padding:22px 15px;
-      border:1px solid #e4e9f4;border-radius:17px;
-      background:linear-gradient(155deg,#fff 0%,#fbfcff 100%);
-      box-shadow:0 12px 34px rgba(24,45,91,.055)
-    }
-    .legal-nav-label{
-      display:flex;align-items:center;gap:9px;
-      margin:0 0 14px 9px;color:#8993a6;
-      font-size:9px;font-weight:700;letter-spacing:.18em
-    }
+    .legal-nav{position:sticky;top:105px;padding:22px 15px;border:1px solid #e4e9f4;border-radius:17px;background:linear-gradient(155deg,#fff 0%,#fbfcff 100%);box-shadow:0 12px 34px rgba(24,45,91,.055)}
+    .legal-nav-label{display:flex;align-items:center;gap:9px;margin:0 0 14px 9px;color:#8993a6;font-size:9px;font-weight:700;letter-spacing:.18em}
     .legal-nav-label:before{content:"";width:17px;height:2px;border-radius:2px;background:var(--legal-blue)}
     .legal-main a{text-decoration:none}
-    .legal-nav a{
-      position:relative;display:flex;align-items:center;gap:12px;
-      min-height:48px;margin:3px 0;padding:7px 10px;
-      border:1px solid transparent;border-radius:11px;
-      color:#596477;font-size:11.5px;font-weight:500;line-height:1.5;
-      text-decoration:none;transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease
-    }
-    .legal-nav a span{
-      display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;
-      border:1px solid #e5eaff;border-radius:9px;
-      background:#f1f4ff;color:var(--legal-blue);
-      font-size:9px;font-weight:700;letter-spacing:.03em;
-      transition:background .2s ease,border-color .2s ease,color .2s ease
-    }
-    .legal-nav a:after{
-      content:"↗";margin-left:auto;flex:0 0 auto;
-      color:#aab3c2;font-size:12px;opacity:0;transform:translate(-3px,3px);
-      transition:opacity .2s ease,transform .2s ease
-    }
-    .legal-nav a:hover,.legal-nav a:focus-visible{
-      border-color:#e5eaff;background:#f5f7ff;color:var(--legal-blue);outline:none;
-      transform:translateX(2px)
-    }
-    .legal-nav a:hover span,.legal-nav a:focus-visible span{
-      border-color:#d8e1ff;background:var(--legal-blue);color:#fff
-    }
+    .legal-nav a{position:relative;display:flex;align-items:center;gap:12px;min-height:48px;margin:3px 0;padding:7px 10px;border:1px solid transparent;border-radius:11px;color:#596477;font-size:11.5px;font-weight:500;line-height:1.5;text-decoration:none;transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease}
+    .legal-nav a span{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border:1px solid #e5eaff;border-radius:9px;background:#f1f4ff;color:var(--legal-blue);font-size:9px;font-weight:700;letter-spacing:.03em;transition:background .2s ease,border-color .2s ease,color .2s ease}
+    .legal-nav a:after{content:"↗";margin-left:auto;flex:0 0 auto;color:#aab3c2;font-size:12px;opacity:0;transform:translate(-3px,3px);transition:opacity .2s ease,transform .2s ease}
+    .legal-nav a:hover,.legal-nav a:focus-visible{border-color:#e5eaff;background:#f5f7ff;color:var(--legal-blue);outline:none;transform:translateX(2px)}
+    .legal-nav a:hover span,.legal-nav a:focus-visible span{border-color:#d8e1ff;background:var(--legal-blue);color:#fff}
     .legal-nav a:hover:after,.legal-nav a:focus-visible:after{opacity:1;transform:translate(0,0)}
     .legal-main a:focus-visible{outline:3px solid rgba(49,89,217,.25);outline-offset:3px}
     .legal-contact a{display:inline-flex;align-items:center;gap:7px;border-bottom:1px solid rgba(255,255,255,.38);padding-bottom:4px;text-decoration:none}
     .legal-contact a:hover{border-bottom-color:#b9c9ff}
     .legal-content{min-width:0;display:grid;gap:17px}
-    .legal-section{scroll-margin-top:105px;padding:34px 38px 36px;border:1px solid var(--legal-line);border-radius:15px;background:#fff;box-shadow:0 8px 28px rgba(20,35,70,.025)}
+    .legal-section{scroll-margin-top:110px;padding:34px 38px 36px;border:1px solid var(--legal-line);border-radius:15px;background:#fff;box-shadow:0 8px 28px rgba(20,35,70,.025)}
     .legal-section-top{display:flex;align-items:center;gap:13px;margin-bottom:18px}
     .legal-section-number{display:grid;place-items:center;width:39px;height:39px;flex:0 0 39px;border-radius:11px;background:var(--legal-soft);color:var(--legal-blue);font-size:11px;font-weight:700}
     .legal-section-kicker{margin:0 0 3px;color:var(--legal-blue);font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
@@ -99,7 +69,6 @@
 <body>
   <a class="nav-skip-link" href="#main-content">Skip to content</a>
   <div data-site-navbar></div>
-
   <main id="main-content" class="legal-main">
     <div class="legal-container">
       <header class="legal-hero">
@@ -108,7 +77,6 @@
         <p class="legal-intro">Learn how MCT Corporation approaches privacy, website use, intellectual property and the technologies that support this website.</p>
         <div class="legal-meta"><span class="legal-meta-dot" aria-hidden="true"></span><span>Last updated: 27 November 2026</span><span aria-hidden="true">·</span><span>4 sections</span></div>
       </header>
-
       <div class="legal-layout">
         <nav class="legal-nav" aria-label="Legal information sections">
           <p class="legal-nav-label">ON THIS PAGE</p>
@@ -117,94 +85,70 @@
           <a href="#copyright"><span>03</span> Copyright &amp; Intellectual Property</a>
           <a href="#cookies"><span>04</span> Cookies &amp; Website Technologies</a>
         </nav>
-
         <div class="legal-content">
           <section class="legal-section" id="privacy" aria-labelledby="privacy-title">
             <div class="legal-section-top"><span class="legal-section-number">01</span><div><p class="legal-section-kicker">YOUR INFORMATION</p><h2 id="privacy-title">Privacy Policy</h2></div></div>
             <p>MCT Corporation respects your privacy. This section explains the types of information that may be provided when you browse this website, contact us, create an account or submit a project request.</p>
             <h3>Information we may receive</h3>
-            <ul>
-              <li>Contact details you provide, such as your name, email address and telephone number.</li>
-              <li>Account and sign-in information needed to provide account-related features. Authentication credentials are handled through the relevant sign-in service.</li>
-              <li>Project information you submit, such as requirements, messages, selected services and project updates.</li>
-              <li>Basic technical information, such as browser, device, security and diagnostic details, where made available by the website or its service providers.</li>
-            </ul>
-            <h3>How information is used</h3>
-            <p>Information may be used to respond to enquiries, manage accounts, review and coordinate project requests, provide requested services, maintain website security, troubleshoot issues and communicate important service updates.</p>
-            <h3>Sharing and protection</h3>
-            <p>Information is not intended to be sold. It may be processed by service providers that support website hosting, authentication, security or the features you choose to use. Access should be limited to what is reasonably needed for those purposes. No website or online transmission can be guaranteed completely secure.</p>
-            <h3>Retention and your choices</h3>
-            <p>Information may be retained for as long as it is needed for the purpose it was collected, to provide services, resolve issues or meet applicable obligations. You may contact MCT to ask about personal information you have provided or request correction or deletion where applicable. Some records may need to be retained for legitimate operational or legal reasons.</p>
+            <ul><li>Contact details you provide, such as your name, email address and telephone number.</li><li>Account and sign-in information needed to provide account-related features. Authentication credentials are handled through the relevant sign-in service.</li><li>Project information you submit, such as requirements, messages, selected services and project updates.</li><li>Basic technical information, such as browser, device, security and diagnostic details, where made available by the website or its service providers.</li></ul>
+            <h3>How information is used</h3><p>Information may be used to respond to enquiries, manage accounts, review and coordinate project requests, provide requested services, maintain website security, troubleshoot issues and communicate important service updates.</p>
+            <h3>Sharing and protection</h3><p>Information is not intended to be sold. It may be processed by service providers that support website hosting, authentication, security or the features you choose to use. Access should be limited to what is reasonably needed for those purposes. No website or online transmission can be guaranteed completely secure.</p>
+            <h3>Retention and your choices</h3><p>Information may be retained for as long as it is needed for the purpose it was collected, to provide services, resolve issues or meet applicable obligations. You may contact MCT to ask about personal information you have provided or request correction or deletion where applicable. Some records may need to be retained for legitimate operational or legal reasons.</p>
             <div class="legal-note">Please do not submit passwords, payment card details or other highly confidential information through general enquiry forms or messages.</div>
           </section>
-
           <section class="legal-section" id="terms" aria-labelledby="terms-title">
             <div class="legal-section-top"><span class="legal-section-number">02</span><div><p class="legal-section-kicker">USING OUR WEBSITE</p><h2 id="terms-title">Terms &amp; Conditions</h2></div></div>
             <p>By accessing or using the MCT Corporation website, you agree to use it responsibly and in accordance with these terms. If you do not agree, please stop using the website.</p>
-            <h3>Acceptable use</h3>
-            <ul>
-              <li>Provide accurate information when submitting enquiries, creating accounts or requesting services.</li>
-              <li>Do not attempt to disrupt, damage, gain unauthorised access to or misuse the website, its accounts or its systems.</li>
-              <li>Do not upload or send unlawful, harmful, misleading or infringing material.</li>
-              <li>Keep your account sign-in details secure and notify us if you believe your account has been accessed without permission.</li>
-            </ul>
-            <h3>Projects and services</h3>
-            <p>Submitting a project request or enquiry does not automatically create a service agreement or guarantee acceptance, availability, pricing or a delivery date. Project scope, fees, timelines, revisions, payment arrangements and other deliverables should be confirmed separately in writing before work begins.</p>
-            <h3>Project scope, quotation and acceptance</h3>
-            <p>A submitted enquiry is a request for discussion, not a confirmed order. MCT will review the requirements and, where appropriate, provide a written quotation describing the agreed scope, deliverables, price, estimated timeline, revision allowance and payment schedule. Work begins only after both parties confirm the written agreement and any required initial payment.</p>
-            <h3>Advance payment and milestones</h3>
-            <p>Unless a written quotation states otherwise, MCT may request an advance payment of up to 50% of the agreed project fee before starting work. The exact advance amount and due date will be stated in the quotation or invoice and must be accepted by the client before payment. The remaining balance may be divided into agreed milestones and/or become due before final delivery, handover or transfer of project assets. No payment is due merely because an enquiry form was submitted.</p>
-            <h3>Changes, delays and client responsibilities</h3>
-            <p>Requests that change the approved scope, add features or require substantial rework may affect the price and delivery date. MCT will explain the impact and obtain approval before proceeding with chargeable changes. The client is responsible for providing accurate content, access, feedback and approvals in a timely manner.</p>
-            <h3>Cancellation, refunds and project pause</h3>
-            <p>Cancellation, refunds and any non-refundable costs will be handled according to the written project agreement and applicable law. Fees for work already completed, third-party purchases or committed expenses may be deducted where lawful and clearly disclosed. If a project is paused because required information, approvals or payments are outstanding, the timeline may be revised.</p>
-            <h3>Ownership and handover</h3>
-            <p>The quotation or project agreement will identify what is included in the handover and when ownership or usage rights transfer. Unless otherwise agreed in writing, transfer of final deliverables may be conditional on payment of all amounts due. MCT retains ownership of its pre-existing tools, reusable components and third-party materials, which remain subject to their respective licences.</p>
-            <h3>Website availability and external services</h3>
-            <p>We may update, suspend or change website features when necessary. Some features may depend on third-party platforms or services and may be subject to their own terms, availability and policies. We cannot guarantee uninterrupted access or the continued availability of external services.</p>
-            <h3>Disclaimer and limitations</h3>
-            <p>The website is provided for general information and is made available on an “as is” and “as available” basis. To the extent permitted by applicable law, MCT Corporation is not responsible for indirect loss arising from temporary unavailability, technical issues or reliance on general website information. Nothing in these terms excludes rights that cannot lawfully be excluded.</p>
+            <h3>Acceptable use</h3><ul><li>Provide accurate information when submitting enquiries, creating accounts or requesting services.</li><li>Do not attempt to disrupt, damage, gain unauthorised access to or misuse the website, its accounts or its systems.</li><li>Do not upload or send unlawful, harmful, misleading or infringing material.</li><li>Keep your account sign-in details secure and notify us if you believe your account has been accessed without permission.</li></ul>
+            <h3>Projects and services</h3><p>Submitting a project request or enquiry does not automatically create a service agreement or guarantee acceptance, availability, pricing or a delivery date. Project scope, fees, timelines, revisions, payment arrangements and other deliverables should be confirmed separately in writing before work begins.</p>
+            <h3>Project scope, quotation and acceptance</h3><p>A submitted enquiry is a request for discussion, not a confirmed order. MCT will review the requirements and, where appropriate, provide a written quotation describing the agreed scope, deliverables, price, estimated timeline, revision allowance and payment schedule. Work begins only after both parties confirm the written agreement and any required initial payment.</p>
+            <h3>Advance payment and milestones</h3><p>Unless a written quotation states otherwise, MCT may request an advance payment of up to 50% of the agreed project fee before starting work. The exact advance amount and due date will be stated in the quotation or invoice and must be accepted by the client before payment. The remaining balance may be divided into agreed milestones and/or become due before final delivery, handover or transfer of project assets. No payment is due merely because an enquiry form was submitted.</p>
+            <h3>Changes, delays and client responsibilities</h3><p>Requests that change the approved scope, add features or require substantial rework may affect the price and delivery date. MCT will explain the impact and obtain approval before proceeding with chargeable changes. The client is responsible for providing accurate content, access, feedback and approvals in a timely manner.</p>
+            <h3>Cancellation, refunds and project pause</h3><p>Cancellation, refunds and any non-refundable costs will be handled according to the written project agreement and applicable law. Fees for work already completed, third-party purchases or committed expenses may be deducted where lawful and clearly disclosed. If a project is paused because required information, approvals or payments are outstanding, the timeline may be revised.</p>
+            <h3>Ownership and handover</h3><p>The quotation or project agreement will identify what is included in the handover and when ownership or usage rights transfer. Unless otherwise agreed in writing, transfer of final deliverables may be conditional on payment of all amounts due. MCT retains ownership of its pre-existing tools, reusable components and third-party materials, which remain subject to their respective licences.</p>
+            <h3>Website availability and external services</h3><p>We may update, suspend or change website features when necessary. Some features may depend on third-party platforms or services and may be subject to their own terms, availability and policies. We cannot guarantee uninterrupted access or the continued availability of external services.</p>
+            <h3>Disclaimer and limitations</h3><p>The website is provided for general information and is made available on an “as is” and “as available” basis. To the extent permitted by applicable law, MCT Corporation is not responsible for indirect loss arising from temporary unavailability, technical issues or reliance on general website information. Nothing in these terms excludes rights that cannot lawfully be excluded.</p>
           </section>
-
           <section class="legal-section" id="copyright" aria-labelledby="copyright-title">
             <div class="legal-section-top"><span class="legal-section-number">03</span><div><p class="legal-section-kicker">OUR WORK &amp; BRAND</p><h2 id="copyright-title">Copyright &amp; Intellectual Property</h2></div></div>
             <p>Unless otherwise stated, the MCT Corporation name, logo, website design, original written content, graphics and original software elements are owned by or used with permission by MCT Corporation.</p>
-            <h3>Permitted use</h3>
-            <p>You may browse the website and refer to its publicly available information for personal or informational purposes. You must not copy, republish, modify, distribute, sell or commercially exploit MCT-owned materials without prior written permission, except where applicable law allows it.</p>
-            <h3>Third-party materials</h3>
-            <p>Some names, logos, tools, libraries, images or other materials displayed on this website may belong to their respective owners and remain subject to their licences or usage terms. Their appearance does not imply ownership by or endorsement from MCT Corporation.</p>
-            <h3>Project ownership</h3>
-            <p>Ownership and permitted use of work created for a client should be defined in the relevant project agreement. Do not assume that submitting a project brief transfers ownership of existing MCT materials, third-party components or reusable tools.</p>
+            <h3>Permitted use</h3><p>You may browse the website and refer to its publicly available information for personal or informational purposes. You must not copy, republish, modify, distribute, sell or commercially exploit MCT-owned materials without prior written permission, except where applicable law allows it.</p>
+            <h3>Third-party materials</h3><p>Some names, logos, tools, libraries, images or other materials displayed on this website may belong to their respective owners and remain subject to their licences or usage terms. Their appearance does not imply ownership by or endorsement from MCT Corporation.</p>
+            <h3>Project ownership</h3><p>Ownership and permitted use of work created for a client should be defined in the relevant project agreement. Do not assume that submitting a project brief transfers ownership of existing MCT materials, third-party components or reusable tools.</p>
             <div class="legal-note">For permission to use MCT Corporation brand assets or website content, contact us before reproducing or adapting them.</div>
           </section>
-
           <section class="legal-section" id="cookies" aria-labelledby="cookies-title">
             <div class="legal-section-top"><span class="legal-section-number">04</span><div><p class="legal-section-kicker">HOW THE WEBSITE WORKS</p><h2 id="cookies-title">Cookies &amp; Website Technologies</h2></div></div>
             <p>MCT uses a limited set of browser technologies to operate the website, support account sign-in and protect forms. These technologies may include cookies, local browser storage and IndexedDB. The exact cookies created during a visit can vary with the pages and security features you use.</p>
-            <h3>Technologies currently used</h3>
-            <ul>
-              <li><strong>Account sign-in:</strong> Firebase Authentication maintains sign-in state using browser persistence (normally IndexedDB or another supported browser storage mechanism). This supports the account features you request and is not an advertising cookie.</li>
-              <li><strong>Form security:</strong> Cloudflare Turnstile runs browser-based security checks on supported forms. Cloudflare may use technical signals and browser storage needed to provide this security service.</li>
-              <li><strong>Privacy preferences:</strong> this website stores your cookie-notice choice in local browser storage under <code>mct-cookie-preferences-v1</code> so the notice does not appear on every visit.</li>
-              <li><strong>External resources:</strong> some pages load resources from service providers such as Google Firebase, Cloudflare and the Lucide icon CDN. Those providers process requests under their own privacy documentation.</li>
-            </ul>
-            <h3>Analytics and advertising</h3>
-            <p>At the time of this update, the inspected website source does not include an active Google Analytics, Google Tag Manager or advertising tag. If optional analytics or advertising technologies are introduced later, this notice and the available preferences will be updated before they are enabled.</p>
-            <h3>Managing your choices</h3>
-            <p>Use the <strong>Cookie Settings</strong> control in the website footer to reopen the privacy notice. You can also clear site data through your browser settings. Clearing the saved preference will cause the notice to appear again. Blocking account or security storage may affect sign-in and protected form submissions.</p>
+            <h3>Technologies currently used</h3><ul><li><strong>Account sign-in:</strong> Firebase Authentication maintains sign-in state using browser persistence (normally IndexedDB or another supported browser storage mechanism). This supports the account features you request and is not an advertising cookie.</li><li><strong>Form security:</strong> Cloudflare Turnstile runs browser-based security checks on supported forms. Cloudflare may use technical signals and browser storage needed to provide this security service.</li><li><strong>Privacy preferences:</strong> this website stores your cookie-notice choice in local browser storage under <code>mct-cookie-preferences-v1</code> so the notice does not appear on every visit.</li><li><strong>External resources:</strong> some pages load resources from service providers such as Google Firebase, Cloudflare and the Lucide icon CDN. Those providers process requests under their own privacy documentation.</li></ul>
+            <h3>Analytics and advertising</h3><p>At the time of this update, the inspected website source does not include an active Google Analytics, Google Tag Manager or advertising tag. If optional analytics or advertising technologies are introduced later, this notice and the available preferences will be updated before they are enabled.</p>
+            <h3>Managing your choices</h3><p>Use the <strong>Cookie Settings</strong> control in the website footer to reopen the privacy notice. You can also clear site data through your browser settings. Clearing the saved preference will cause the notice to appear again. Blocking account or security storage may affect sign-in and protected form submissions.</p>
             <div class="legal-note">This description is based on the website source-code review. The exact runtime cookie names and expiry values can differ by browser, Cloudflare zone configuration and the services loaded during a visit; they should be verified in browser developer tools for a complete cookie inventory.</div>
           </section>
-
-          <div class="legal-contact">
-            <div><strong>Questions about these policies?</strong><p>For privacy, permissions or legal enquiries, contact MCT Corporation.</p></div>
-            <a href="mailto:mctsupportlive@gmail.com">mctsupportlive@gmail.com ↗</a>
-          </div>
+          <div class="legal-contact"><div><strong>Questions about these policies?</strong><p>For privacy, permissions or legal enquiries, contact MCT Corporation.</p></div><a href="mailto:mctsupportlive@gmail.com">mctsupportlive@gmail.com ↗</a></div>
         </div>
       </div>
     </div>
   </main>
-
   <div data-site-footer></div>
+  <script>
+    (() => {
+      const alignLegalHash = () => {
+        const id = decodeURIComponent(window.location.hash.slice(1));
+        if (!id) return;
+        const target = document.getElementById(id);
+        if (!target || !target.classList.contains('legal-section')) return;
+        const nav = document.querySelector('[data-site-navbar]');
+        const navHeight = nav ? nav.getBoundingClientRect().height : 0;
+        const top = target.getBoundingClientRect().top + window.scrollY - navHeight - 18;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
+      };
+      window.addEventListener('load', () => {
+        requestAnimationFrame(() => requestAnimationFrame(alignLegalHash));
+      });
+      window.addEventListener('hashchange', () => requestAnimationFrame(alignLegalHash));
+    })();
+  </script>
   <script src="/assets/js/mct-dialogs.js" defer></script>
   <script src="/assets/js/navbar.js" defer></script>
   <script src="/assets/js/footer.js" defer></script>
