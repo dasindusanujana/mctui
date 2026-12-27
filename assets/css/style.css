@@ -1653,3 +1653,30 @@ body.homepage .faq-list .faq-item summary .faq-question > span:not(.faq-number){
   #christmas-greeting-modal .christmas-tree{width:150px!important;max-height:155px}
   #christmas-greeting-modal .christmas-art-caption{font-size:10px!important}
 }
+
+
+/* Homepage hero title: centered two-line brand heading */
+body.homepage .hero-section .hero-copy h1{
+  width:100%;
+  max-width:none;
+  text-align:center;
+  text-wrap:balance;
+  font-size:clamp(24px,4.4vw,64px);
+  line-height:1.12;
+}
+body.homepage .hero-section .hero-copy h1 span{
+  display:block;
+  margin-top:.08em;
+}
+@media(max-width:760px){
+  body.homepage .hero-section .hero-copy h1{
+    font-size:clamp(22px,7.2vw,48px);
+    line-height:1.14;
+  }
+}
+@media(max-width:360px){
+  body.homepage .hero-section .hero-copy h1{
+    font-size:clamp(20px,6.9vw,25px);
+    letter-spacing:-.045em;
+  }
+}
