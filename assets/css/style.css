@@ -1680,3 +1680,81 @@ body.homepage .hero-section .hero-copy h1 span{
     letter-spacing:-.045em;
   }
 }
+
+
+/* Homepage hero — center the complete content group across the viewport */
+body.homepage .hero-section .hero-grid{
+  width:min(100% - 48px,var(--container));
+  max-width:var(--container);
+  grid-template-columns:minmax(0,1fr);
+  justify-items:center;
+}
+body.homepage .hero-section .hero-copy{
+  width:100%;
+  max-width:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+}
+body.homepage .hero-section .eyebrow{
+  width:100%;
+  justify-content:center;
+  text-align:center;
+}
+body.homepage .hero-section .eyebrow-line{
+  width:26px;
+  flex:0 0 26px;
+}
+body.homepage .hero-section .hero-copy h1{
+  width:100%;
+  max-width:100%;
+  text-align:center;
+}
+body.homepage .hero-section .hero-lede{
+  width:min(100%,680px);
+  max-width:680px;
+  margin:25px auto 28px;
+  text-align:center;
+}
+body.homepage .hero-section .hero-actions{
+  width:100%;
+  justify-content:center;
+}
+body.homepage .hero-section .hero-note{
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  max-width:560px;
+  margin:38px auto 0;
+}
+@media(max-width:760px){
+  body.homepage .hero-section .hero-grid{
+    width:calc(100% - 36px);
+    padding-top:24px;
+    padding-bottom:24px;
+  }
+  body.homepage .hero-section .hero-lede{
+    max-width:560px;
+    margin:20px auto 24px;
+    font-size:15px;
+  }
+  body.homepage .hero-section .hero-actions{
+    gap:14px;
+  }
+  body.homepage .hero-section .hero-note{
+    margin-top:30px;
+  }
+}
+@media(max-width:420px){
+  body.homepage .hero-section .hero-actions{
+    flex-direction:column;
+    align-items:center;
+  }
+  body.homepage .hero-section .hero-actions .button,
+  body.homepage .hero-section .hero-actions .text-link{
+    width:100%;
+    max-width:300px;
+    justify-content:center;
+  }
+}
