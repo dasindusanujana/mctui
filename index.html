@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="assets/css/responsive.css">
   <link rel="stylesheet" href="assets/css/navbar.css">
   <link rel="stylesheet" href="assets/css/hero-snow.css">
+  <link rel="stylesheet" href="assets/css/hero-carousel.css">
   <link rel="stylesheet" href="assets/css/homepage-motion.css">
 <script type="application/ld+json">
   {
@@ -83,19 +84,81 @@
 
 
   <main id="main">
-    <section class="hero-section section-space">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-line"></span> MICRO CENTRAL TECHNOLOGY</p>
-          <h1>Micro Central Technology<br><span>Best Of IT.</span></h1>
-          <p class="hero-lede">MCT Corporation creates thoughtful websites and digital technology solutions that help businesses present themselves clearly, serve people better and move forward with confidence.</p>
-          <div class="hero-actions">
-            <a class="button button-dark" href="project-unit/">Submit a Project Request <span aria-hidden="true">↗</span></a>
-            <a class="text-link" href="services.html">Explore our services <span aria-hidden="true">→</span></a>
+    <section class="hero-section section-space hero-carousel-section" aria-label="MCT Corporation highlights">
+      <div class="hero-carousel" data-hero-carousel aria-roledescription="carousel" aria-label="MCT services">
+        <article class="hero-slide is-active" data-hero-slide aria-hidden="false">
+          <img class="hero-slide-image" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=2200&q=88" alt="" fetchpriority="high" decoding="async">
+          <div class="hero-slide-shade"></div>
+          <div class="hero-slide-content">
+            <p class="hero-slide-kicker">MICRO CENTRAL TECHNOLOGY · MCT CORPORATION</p>
+            <h1>Welcome to MCT Corporation</h1>
+            <p class="hero-slide-description">We help businesses and individuals bring their ideas online with websites and digital solutions that work.</p>
+            <a class="hero-slide-cta" href="about.html">Explore MCT <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="hero-note"><span class="status-dot"></span> Want a website? Submit the Project Unit form to get started.</div>
+        </article>
+        <article class="hero-slide" data-hero-slide aria-hidden="true">
+          <img class="hero-slide-image" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=2200&q=88" alt="" loading="lazy" decoding="async">
+          <div class="hero-slide-shade"></div>
+          <div class="hero-slide-content">
+            <p class="hero-slide-kicker">WEBSITE DEVELOPMENT</p>
+            <h2>Need a Website for Your Business?</h2>
+            <p class="hero-slide-description">Tell us what you have in mind. We'll help you build a website that looks good and works well on every device.</p>
+            <a class="hero-slide-cta" href="project-unit/">Start Your Project <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="hero-slide" data-hero-slide aria-hidden="true">
+          <img class="hero-slide-image" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=2200&q=88" alt="" loading="lazy" decoding="async">
+          <div class="hero-slide-shade"></div>
+          <div class="hero-slide-content">
+            <p class="hero-slide-kicker">WEB APPLICATIONS</p>
+            <h2>Have a Process That Needs a Better Way?</h2>
+            <p class="hero-slide-description">We build web applications to help you manage information, handle everyday tasks and keep things organised.</p>
+            <a class="hero-slide-cta" href="solutions.html">View Our Work <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="hero-slide" data-hero-slide aria-hidden="true">
+          <img class="hero-slide-image" src="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=2200&q=88" alt="" loading="lazy" decoding="async">
+          <div class="hero-slide-shade"></div>
+          <div class="hero-slide-content">
+            <p class="hero-slide-kicker">UI / UX DESIGN</p>
+            <h2>A Better Experience Starts with Good Design.</h2>
+            <p class="hero-slide-description">We create clean, easy-to-use interfaces that make websites and applications more comfortable to use.</p>
+            <a class="hero-slide-cta" href="services.html">Explore Our Services <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="hero-slide" data-hero-slide aria-hidden="true">
+          <img class="hero-slide-image" src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=2200&q=88" alt="" loading="lazy" decoding="async">
+          <div class="hero-slide-shade"></div>
+          <div class="hero-slide-content">
+            <p class="hero-slide-kicker">DIGITAL SOLUTIONS</p>
+            <h2>The Right Technology Makes Work Easier.</h2>
+            <p class="hero-slide-description">From a simple website to a custom digital solution, we're here to help you find what works for your needs.</p>
+            <a class="hero-slide-cta" href="solutions.html">See What We Do <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="hero-slide" data-hero-slide aria-hidden="true">
+          <img class="hero-slide-image" src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=2200&q=88" alt="" loading="lazy" decoding="async">
+          <div class="hero-slide-shade"></div>
+          <div class="hero-slide-content">
+            <p class="hero-slide-kicker">LET'S WORK TOGETHER</p>
+            <h2>Have Something in Mind? Let's Talk.</h2>
+            <p class="hero-slide-description">Share your idea with us. We'll take a look and help you figure out the next step.</p>
+            <a class="hero-slide-cta" href="project-unit/">Submit a Project Request <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <div class="hero-carousel-controls">
+          <button class="hero-carousel-arrow" type="button" data-hero-prev aria-label="Previous slide">‹</button>
+          <div class="hero-carousel-dots" role="group" aria-label="Choose a slide">
+            <button class="hero-carousel-dot is-active" type="button" data-hero-dot="0" aria-label="Show slide 1" aria-current="true"></button>
+            <button class="hero-carousel-dot" type="button" data-hero-dot="1" aria-label="Show slide 2"></button>
+            <button class="hero-carousel-dot" type="button" data-hero-dot="2" aria-label="Show slide 3"></button>
+            <button class="hero-carousel-dot" type="button" data-hero-dot="3" aria-label="Show slide 4"></button>
+            <button class="hero-carousel-dot" type="button" data-hero-dot="4" aria-label="Show slide 5"></button>
+            <button class="hero-carousel-dot" type="button" data-hero-dot="5" aria-label="Show slide 6"></button>
+          </div>
+          <button class="hero-carousel-arrow" type="button" data-hero-next aria-label="Next slide">›</button>
+          <span class="hero-carousel-count" aria-live="polite"><span data-hero-current>01</span> / 06</span>
         </div>
-
       </div>
     </section>
 
@@ -485,5 +548,6 @@
   <script src="assets/js/footer.js" defer></script>
   <script src="assets/js/main.js?v=christmas2026fix" defer></script>
   <script src="assets/js/hero-snow.js" defer></script>
+  <script src="assets/js/hero-carousel.js" defer></script>
 </body>
 </html>
