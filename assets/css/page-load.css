@@ -1,12 +1,12 @@
-/* Keep every part of the page visually blank until all page assets are ready. */
-html:not(.mct-page-ready) {
-  background: #f7f8fa;
+/* Explicit pre-paint gate: the browser shows a blank page until readiness is confirmed. */
+html.mct-page-pending {
+  background: #f7f8fa !important;
 }
-html:not(.mct-page-ready) body {
+html.mct-page-pending body {
+  visibility: hidden !important;
   opacity: 0 !important;
-  pointer-events: none !important;
 }
-html.mct-page-ready body {
+html:not(.mct-page-pending) body {
   animation: mct-page-reveal 220ms ease-out both;
 }
 @keyframes mct-page-reveal {
@@ -14,5 +14,5 @@ html.mct-page-ready body {
   to { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  html.mct-page-ready body { animation: none; }
+  html:not(.mct-page-pending) body { animation: none; }
 }
