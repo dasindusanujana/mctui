@@ -6,8 +6,10 @@
   const waitForImage = (img) => {
     // Force lazy images to load before revealing the page, including every hero slide.
     img.loading = "eager";
-    if (img.complete && img.naturalWidth > 0) {
-      return img.decode ? img.decode().catch(() => {}) : Promise.resolve();
+    if (img.complete) {
+      return img.naturalWidth > 0 && img.decode
+        ? img.decode().catch(() => {})
+        : Promise.resolve();
     }
     return new Promise((resolve) => {
       const finish = () => {
