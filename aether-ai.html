@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080b12">
+  <meta name="description" content="Meet MCT Aether, a thoughtful AI assistant by MCT Corporation. Ask, explore, and create in one calm workspace.">
+  <title>MCT Aether — AI assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#080b12;--panel:#0e121c;--panel2:#121824;--line:rgba(172,188,220,.11);--line2:rgba(172,188,220,.18);--text:#f2f5fb;--muted:#8d98ad;--faint:#606b80;--blue:#91a8ff;--cyan:#84e7e4;--purple:#b6a0ff;--radius:18px;--sans:"DM Sans",system-ui,sans-serif;--display:"Space Grotesk",var(--sans);--mono:"DM Mono",monospace}
+    *{box-sizing:border-box}html,body{height:100%;margin:0}body{background:var(--bg);color:var(--text);font:14px/1.55 var(--sans);overflow:hidden}button,input,textarea{font:inherit}button{color:inherit}a{color:inherit;text-decoration:none}.app{height:100%;display:grid;grid-template-columns:270px minmax(0,1fr);background:radial-gradient(ellipse at 55% -20%,rgba(82,99,181,.1),transparent 48%),var(--bg)}
+    .sidebar{position:relative;z-index:3;display:flex;flex-direction:column;min-width:0;background:rgba(12,16,25,.91);border-right:1px solid var(--line);padding:22px 14px 15px}.brand{display:flex;align-items:center;gap:11px;padding:1px 8px 27px}.brand-mark{width:34px;height:34px;border:1px solid rgba(148,169,255,.4);border-radius:12px;background:linear-gradient(145deg,rgba(126,152,255,.21),rgba(99,231,222,.08));display:grid;place-items:center;box-shadow:0 0 24px rgba(115,139,255,.12)}.brand-mark svg{width:20px;height:20px}.brand-name{font:700 16px var(--display);letter-spacing:-.5px}.brand-name span{color:#9cacf9}.brand-caption{font:9px var(--mono);letter-spacing:1px;color:var(--faint);margin-top:1px}
+    .new-chat{display:flex;align-items:center;justify-content:center;gap:9px;padding:11px 12px;border:1px solid rgba(146,163,255,.32);border-radius:12px;background:linear-gradient(115deg,rgba(119,143,255,.17),rgba(93,211,219,.08));cursor:pointer;transition:.2s;font-weight:600}.new-chat:hover{border-color:rgba(146,163,255,.65);background-color:rgba(119,143,255,.18);transform:translateY(-1px)}.new-chat svg{width:16px;height:16px;color:#c1ccff}
+    .side-label{margin:26px 9px 10px;color:var(--faint);font:10px var(--mono);letter-spacing:1.15px;text-transform:uppercase}.history{flex:1;overflow:auto;scrollbar-width:thin;scrollbar-color:#293044 transparent}.history-empty{margin:5px 9px;color:#69748a;font-size:12px;line-height:1.65}.history-item{position:relative;display:flex;align-items:center;gap:9px;width:100%;padding:9px 10px;margin:3px 0;border:1px solid transparent;border-radius:9px;background:transparent;color:#aab3c4;text-align:left;cursor:pointer;font-size:12px}.history-item:hover,.history-item.active{background:rgba(161,177,214,.07);border-color:var(--line)}.history-item .hist-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.history-item svg{width:14px;height:14px;flex:none;color:#71809c}.history-delete{opacity:0;border:0;background:none;padding:2px;color:#7d879b;cursor:pointer}.history-item:hover .history-delete,.history-item:focus-within .history-delete{opacity:1}.side-bottom{border-top:1px solid var(--line);padding-top:14px}.model-card{display:flex;align-items:center;gap:10px;padding:11px 10px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.018)}.model-orb{position:relative;flex:none;width:28px;height:28px;border-radius:10px;background:linear-gradient(145deg,#354579,#1d666a);display:grid;place-items:center}.model-orb:after{content:"";width:8px;height:8px;border:1.5px solid #d4e3ff;border-radius:50%;box-shadow:0 0 8px #a8cbff}.model-info{min-width:0}.model-info strong{display:block;font-size:11px;font-weight:600}.model-info small{display:block;font:9px var(--mono);color:#77849b;margin-top:2px}.free-tag{margin-left:auto;border:1px solid rgba(132,231,228,.2);border-radius:6px;padding:3px 5px;color:#84e7e4;font:8px var(--mono);letter-spacing:.3px}.side-foot{margin:12px 5px 0;display:flex;align-items:center;justify-content:space-between;color:#69748a;font-size:10px}.side-foot a:hover{color:#c5ceff}
+    .main{min-width:0;position:relative;display:flex;flex-direction:column}.topbar{height:65px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 27px;border-bottom:1px solid var(--line);background:rgba(8,11,18,.58);backdrop-filter:blur(14px)}.top-left,.top-right{display:flex;align-items:center;gap:12px}.eyebrow{font:10px var(--mono);color:#8895aa;letter-spacing:.8px}.status-dot{width:6px;height:6px;display:inline-block;border-radius:50%;background:#6ce4c0;box-shadow:0 0 9px rgba(108,228,192,.7);margin:0 7px 1px 0}.top-pill{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:8px;padding:6px 9px;color:#a9b4c9;font:10px var(--mono)}.top-pill svg{width:13px;height:13px;color:#92a5ff}.icon-btn{display:grid;place-items:center;width:34px;height:34px;border:1px solid transparent;border-radius:10px;background:transparent;color:#a1abc0;cursor:pointer}.icon-btn:hover{border-color:var(--line);background:rgba(255,255,255,.04);color:white}.icon-btn svg{width:16px;height:16px}.mobile-menu{display:none}
+    .chat-scroll{flex:1;overflow:auto;scrollbar-width:thin;scrollbar-color:#293044 transparent}.conversation{width:min(840px,100%);min-height:100%;margin:0 auto;padding:43px 32px 30px;display:flex;flex-direction:column}.welcome{margin:auto 0;max-width:700px;width:100%;padding:0 0 38px}.hero-overline{display:flex;align-items:center;gap:9px;color:#98a6c0;font:10px var(--mono);letter-spacing:1.25px;text-transform:uppercase}.hero-overline:before{content:"";width:23px;height:1px;background:linear-gradient(90deg,#9daaff,#82e3de)}.hero-title{font:600 clamp(34px,5vw,52px)/1.06 var(--display);letter-spacing:-2.5px;margin:21px 0 13px}.hero-title .shine{background:linear-gradient(100deg,#a9b9ff 6%,#b6a5ff 54%,#8de9e0);-webkit-background-clip:text;background-clip:text;color:transparent}.hero-copy{max-width:490px;margin:0;color:#929eb2;font-size:14px;line-height:1.8}.suggestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:29px;max-width:680px}.suggestion{position:relative;text-align:left;display:flex;align-items:flex-start;gap:12px;min-height:84px;padding:15px 15px 13px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.014));cursor:pointer;transition:.2s}.suggestion:hover{border-color:rgba(147,166,255,.35);background:rgba(115,137,232,.07);transform:translateY(-2px)}.suggestion-icon{width:28px;height:28px;flex:none;display:grid;place-items:center;border-radius:9px;background:rgba(138,159,255,.12);color:#aebcff}.suggestion:nth-child(2) .suggestion-icon{background:rgba(106,226,213,.1);color:#8ee5dd}.suggestion:nth-child(3) .suggestion-icon{background:rgba(190,150,255,.1);color:#c5a8ff}.suggestion:nth-child(4) .suggestion-icon{background:rgba(255,193,129,.09);color:#f0bb84}.suggestion-icon svg{width:15px;height:15px}.suggestion strong{display:block;font-size:12px;font-weight:600;margin:1px 0 4px}.suggestion small{display:block;color:#8995aa;font-size:11px;line-height:1.5}.suggestion-arrow{position:absolute;right:12px;top:12px;color:#5e6a80;font-size:14px}
+    .messages{display:flex;flex-direction:column;gap:25px;padding-bottom:26px}.message{display:flex;gap:12px;max-width:100%;animation:rise .25s ease-out}.message.user{justify-content:flex-end}.message-avatar{flex:none;width:28px;height:28px;border-radius:10px;display:grid;place-items:center;margin-top:2px}.message.assistant .message-avatar{background:linear-gradient(145deg,rgba(128,151,255,.2),rgba(95,220,212,.1));border:1px solid rgba(160,179,255,.16)}.message-avatar svg{width:16px;height:16px;color:#afc1ff}.message-body{min-width:0;max-width:min(680px,calc(100% - 42px))}.message.user .message-body{max-width:min(620px,90%)}.message-meta{display:flex;align-items:center;gap:9px;margin-bottom:6px;color:#9faabd;font-size:11px}.message-meta time{font:9px var(--mono);color:#68748a}.message-text{color:#d7dce7;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.78;font-size:13px}.message.user .message-text{display:inline-block;border:1px solid rgba(147,163,255,.17);border-radius:15px 15px 4px 15px;padding:11px 14px;background:linear-gradient(130deg,rgba(112,133,226,.16),rgba(91,175,187,.08));color:#eef1fa}.message.assistant .message-text{padding:0 1px}.message-actions{display:flex;gap:5px;margin-top:9px}.small-action{display:flex;align-items:center;gap:5px;border:1px solid transparent;background:transparent;border-radius:7px;padding:4px 6px;color:#78849a;font-size:10px;cursor:pointer}.small-action:hover{border-color:var(--line);color:#c6d0e4}.small-action svg{width:12px;height:12px}.typing{display:flex;align-items:center;gap:5px;padding:7px 2px}.typing i{width:5px;height:5px;background:#9aa9d3;border-radius:50%;animation:pulse 1s infinite ease-in-out}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+    .composer-wrap{flex:none;padding:0 26px 16px}.composer-shell{width:min(790px,100%);margin:0 auto;border:1px solid rgba(166,181,220,.18);border-radius:17px;background:linear-gradient(150deg,rgba(20,26,39,.97),rgba(14,19,29,.97));box-shadow:0 12px 48px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.025);transition:border-color .2s,box-shadow .2s}.composer-shell:focus-within{border-color:rgba(146,164,255,.46);box-shadow:0 0 0 3px rgba(130,151,255,.06),0 12px 48px rgba(0,0,0,.2)}.composer{display:flex;align-items:flex-end;gap:10px;padding:12px 12px 10px 16px}.composer textarea{display:block;flex:1;min-width:0;max-height:180px;resize:none;border:0;outline:0;background:transparent;color:var(--text);line-height:1.6;padding:4px 0;font-size:13px}.composer textarea::placeholder{color:#737f95}.send-button{width:36px;height:36px;flex:none;display:grid;place-items:center;border:1px solid rgba(166,183,255,.24);border-radius:11px;background:linear-gradient(145deg,#8b9cff,#77cdd0);color:#0c1221;cursor:pointer;transition:.2s}.send-button:hover{filter:brightness(1.12);transform:translateY(-1px)}.send-button:disabled{cursor:not-allowed;opacity:.42;filter:grayscale(.4);transform:none}.send-button svg{width:17px;height:17px}.composer-meta{display:flex;align-items:center;justify-content:space-between;padding:0 14px 9px 16px;color:#69758a;font:9px var(--mono)}.composer-hint{display:flex;align-items:center;gap:6px}.kbd{padding:1px 4px;border:1px solid var(--line2);border-radius:4px;color:#8290a7}.privacy-note{text-align:center;color:#657087;font-size:9px;margin-top:8px}.privacy-note strong{color:#9ca7bc;font-weight:500}
+    .toast{position:fixed;z-index:10;left:50%;bottom:94px;transform:translate(-50%,10px);padding:9px 13px;border:1px solid var(--line2);border-radius:9px;background:#171e2b;color:#e5eaf4;font-size:11px;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}.mobile-overlay{display:none}
+    @keyframes rise{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}@keyframes pulse{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-4px);opacity:1}}
+    @media(max-width:760px){.app{grid-template-columns:1fr}.sidebar{position:fixed;inset:0 auto 0 0;width:min(290px,84vw);transform:translateX(-101%);transition:transform .24s ease;box-shadow:20px 0 70px rgba(0,0,0,.35)}.sidebar.open{transform:translateX(0)}.mobile-overlay{position:fixed;inset:0;z-index:2;background:rgba(0,0,0,.48);backdrop-filter:blur(2px)}.mobile-overlay.show{display:block}.mobile-menu{display:grid}.topbar{height:58px;padding:0 14px}.top-left{gap:9px}.eyebrow{font-size:9px}.top-pill{font-size:9px;padding:5px 7px}.conversation{padding:31px 19px 25px}.welcome{padding-bottom:24px}.hero-title{font-size:40px}.suggestions{gap:8px;margin-top:23px}.suggestion{padding:12px;min-height:91px;gap:8px}.suggestion small{font-size:10px}.composer-wrap{padding:0 13px 12px}.composer{padding:10px 10px 8px 13px}.composer-meta{padding-left:13px}.message{gap:9px}.messages{gap:20px}}
+    @media(max-width:440px){.top-pill .model-short{display:none}.topbar{padding:0 10px}.top-right{gap:4px}.conversation{padding-left:15px;padding-right:15px}.hero-title{font-size:35px;letter-spacing:-1.8px}.hero-copy{font-size:13px}.suggestions{grid-template-columns:1fr}.suggestion{min-height:68px}.suggestion small{font-size:11px}.suggestion-icon{width:26px;height:26px}.composer-hint{display:none}.composer-meta{justify-content:flex-end}.message-body{max-width:calc(100% - 38px)}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="Chat sidebar">
+    <a class="brand" href="/" aria-label="MCT Corporation home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4.5 17.8 10.8 5.5l3.1 6.2 2-3.6 3.6 9.7" stroke="url(#logoG)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18.4" cy="17.8" r="1.2" fill="#8de5df"/><defs><linearGradient id="logoG" x1="4" y1="5" x2="20" y2="18" gradientUnits="userSpaceOnUse"><stop stop-color="#c1caff"/><stop offset="1" stop-color="#77ddd9"/></linearGradient></defs></svg></span>
+      <span><span class="brand-name">MCT <span>Aether</span></span><span class="brand-caption">INTELLIGENCE STUDIO</span></span>
+    </a>
+    <button class="new-chat" id="newChat" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>New conversation</button>
+    <div class="side-label">Your conversations</div>
+    <div class="history" id="history"></div>
+    <div class="side-bottom">
+      <div class="model-card"><span class="model-orb" aria-hidden="true"></span><span class="model-info"><strong>Aether Free</strong><small>OPENROUTER ROUTER</small></span><span class="free-tag">FREE</span></div>
+      <div class="side-foot"><span>Made for curious minds</span><a href="/" aria-label="MCT home">MCT ↗</a></div>
+    </div>
+  </aside>
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <main class="main">
+    <header class="topbar">
+      <div class="top-left">
+        <button class="icon-btn mobile-menu" id="menuButton" aria-label="Open sidebar" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        <span class="eyebrow"><span class="status-dot"></span>AI ASSISTANT <span style="color:#505d73">/</span> <span id="topTitle">NEW CHAT</span></span>
+      </div>
+      <div class="top-right">
+        <span class="top-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 4.7 7v10L12 21l7.3-4V7L12 3Z"/><path d="m8.5 12 2.3 2.3 4.8-5"/></svg><span class="model-short">OpenRouter</span> Free</span>
+        <button class="icon-btn" id="clearButton" type="button" aria-label="Clear current conversation" title="Clear conversation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M5.5 7l1 13h11l1-13M9 7V4h6v3"/></svg></button>
+      </div>
+    </header>
+    <section class="chat-scroll" id="chatScroll" aria-live="polite">
+      <div class="conversation">
+        <div class="welcome" id="welcome">
+          <div class="hero-overline">A thoughtful space to think</div>
+          <h1 class="hero-title">Hello, I’m <span class="shine">Aether.</span></h1>
+          <p class="hero-copy">Your curious, capable AI companion. Bring a question, a half-formed idea, or a tricky problem. We’ll figure out the next step together.</p>
+          <div class="suggestions">
+            <button class="suggestion" type="button" data-prompt="Help me turn a rough idea into a clear plan with practical next steps."><span class="suggestion-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4m12.8 12.8 1.4 1.4M3 12h2m14 0h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/><circle cx="12" cy="12" r="5"/></svg></span><span><strong>Shape an idea</strong><small>Turn a spark into a practical plan</small></span><span class="suggestion-arrow">↗</span></button>
+            <button class="suggestion" type="button" data-prompt="Explain a complicated technical topic in simple language, then give me a small example."><span class="suggestion-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8M8 10h6"/></svg></span><span><strong>Learn something</strong><small>Make a complex topic feel simple</small></span><span class="suggestion-arrow">↗</span></button>
+            <button class="suggestion" type="button" data-prompt="Help me debug this issue. Ask me for the code, error message, and what I expected if you need them."><span class="suggestion-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9 5 12l3 3M16 9l3 3-3 3M14 5l-4 14"/></svg></span><span><strong>Debug with me</strong><small>Untangle a bug one clue at a time</small></span><span class="suggestion-arrow">↗</span></button>
+            <button class="suggestion" type="button" data-prompt="Give me three creative approaches to a project I’m working on. Ask what the project is first."><span class="suggestion-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a7 7 0 0 0-4 12.7c.8.6 1 1.2 1 2.3h6c0-1.1.2-1.7 1-2.3A7 7 0 0 0 12 3Z"/><path d="M9.5 21h5M9 18h6"/></svg></span><span><strong>Explore a fresh angle</strong><small>Find new ways into a project</small></span><span class="suggestion-arrow">↗</span></button>
+          </div>
+        </div>
+        <div class="messages" id="messages"></div>
+      </div>
+    </section>
+    <div class="composer-wrap">
+      <div class="composer-shell">
+        <form class="composer" id="chatForm">
+          <textarea id="promptInput" rows="1" maxlength="4000" aria-label="Message Aether" placeholder="Ask Aether anything…"></textarea>
+          <button class="send-button" id="sendButton" type="submit" aria-label="Send message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+        </form>
+        <div class="composer-meta"><span class="composer-hint">Press <span class="kbd">Enter</span> to send · <span class="kbd">Shift + Enter</span> for a new line</span><span id="charCount">0 / 4000</span></div>
+      </div>
+      <div class="privacy-note">Aether can make mistakes. <strong>Check important details.</strong> Your chats stay in this browser.</div>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(() => {
+  "use strict";
+  const STORAGE_KEY = "mct-aether-chats-v1";
+  const form = document.getElementById("chatForm");
+  const input = document.getElementById("promptInput");
+  const sendButton = document.getElementById("sendButton");
+  const messagesEl = document.getElementById("messages");
+  const welcome = document.getElementById("welcome");
+  const historyEl = document.getElementById("history");
+  const chatScroll = document.getElementById("chatScroll");
+  const topTitle = document.getElementById("topTitle");
+  const charCount = document.getElementById("charCount");
+  const toastEl = document.getElementById("toast");
+  const sidebar = document.getElementById("sidebar");
+  const overlay = document.getElementById("mobileOverlay");
+  let chats = readChats();
+  let activeId = null;
+  let busy = false;
+  let controller = null;
+  let toastTimer;
+
+  function readChats(){ try { const data=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]"); return Array.isArray(data)?data.filter(c=>c&&Array.isArray(c.messages)):[]; } catch { return []; } }
+  function saveChats(){ try { localStorage.setItem(STORAGE_KEY,JSON.stringify(chats.slice(0,40))); } catch { showToast("Browser storage is full. Older chats may not be saved."); } }
+  function makeId(){ return (crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random().toString(16).slice(2)); }
+  function titleFor(text){ const clean=text.replace(/\s+/g," ").trim(); return clean.length>42?clean.slice(0,41)+"…":clean||"New conversation"; }
+  function currentChat(){ return chats.find(c=>c.id===activeId)||null; }
+  function showToast(message){ toastEl.textContent=message;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toastEl.classList.remove("show"),2300); }
+  function closeMobile(){ sidebar.classList.remove("open");overlay.classList.remove("show"); }
+  function renderHistory(){
+    historyEl.replaceChildren();
+    if(!chats.length){const p=document.createElement("p");p.className="history-empty";p.textContent="Your conversations will show up here.";historyEl.append(p);return;}
+    chats.slice().reverse().forEach(chat=>{
+      const row=document.createElement("div");row.className="history-item"+(chat.id===activeId?" active":"");row.tabIndex=0;row.setAttribute("role","button");row.setAttribute("aria-label","Open "+(chat.title||"conversation"));
+      const icon=document.createElementNS("http://www.w3.org/2000/svg","svg");icon.setAttribute("viewBox","0 0 24 24");icon.setAttribute("fill","none");icon.setAttribute("stroke","currentColor");icon.setAttribute("stroke-width","1.6");icon.innerHTML='<path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6a7.5 7.5 0 1 1 17-3.5Z"/>';
+      const title=document.createElement("span");title.className="hist-title";title.textContent=chat.title||"New conversation";
+      const del=document.createElement("button");del.type="button";del.className="history-delete";del.setAttribute("aria-label","Delete conversation");del.innerHTML="×";
+      del.addEventListener("click",e=>{e.stopPropagation();chats=chats.filter(c=>c.id!==chat.id);if(activeId===chat.id){activeId=null;renderMessages();}saveChats();renderHistory();});
+      row.append(icon,title,del);row.addEventListener("click",()=>openChat(chat.id));row.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openChat(chat.id);}});historyEl.append(row);
+    });
+  }
+  function openChat(id){activeId=id;renderMessages();renderHistory();closeMobile();input.focus();}
+  function startNew(){activeId=null;renderMessages();renderHistory();closeMobile();input.focus();}
+  function renderMessages(){
+    const chat=currentChat();messagesEl.replaceChildren();welcome.hidden=!!(chat&&chat.messages.length);topTitle.textContent=chat?titleFor(chat.title).toUpperCase():"NEW CHAT";
+    if(!chat)return;
+    chat.messages.forEach((m,index)=>messagesEl.append(makeMessage(m,index)));
+    requestAnimationFrame(()=>chatScroll.scrollTop=chatScroll.scrollHeight);
+  }
+  function makeMessage(message,index){
+    const item=document.createElement("article");item.className="message "+(message.role==="user"?"user":"assistant");
+    if(message.role!=="user"){
+      const avatar=document.createElement("span");avatar.className="message-avatar";avatar.setAttribute("aria-hidden","true");avatar.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3ZM18 16l.8 2.2L21 19l-2.2.8L18 22l-.8-2.2L15 19l2.2-.8L18 16Z"/></svg>';item.append(avatar);
+    }
+    const body=document.createElement("div");body.className="message-body";
+    if(message.role!=="user"){const meta=document.createElement("div");meta.className="message-meta";const name=document.createElement("strong");name.textContent="MCT Aether";const time=document.createElement("time");time.textContent=message.time||"Just now";meta.append(name,time);body.append(meta);}
+    const text=document.createElement("div");text.className="message-text";text.textContent=message.content;body.append(text);
+    if(message.role!=="user"){
+      const actions=document.createElement("div");actions.className="message-actions";
+      const copy=document.createElement("button");copy.type="button";copy.className="small-action";copy.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy';
+      copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(message.content);showToast("Copied to clipboard");}catch{showToast("Clipboard access is unavailable");}});
+      actions.append(copy);
+      if(index===currentChat()?.messages.length-1){const retry=document.createElement("button");retry.type="button";retry.className="small-action";retry.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.6-2L20 12M4 12l2.8 5a7 7 0 0 0 11.6-2"/></svg>Retry';retry.addEventListener("click",()=>retryLast());actions.append(retry);}
+      body.append(actions);
+    }
+    item.append(body);return item;
+  }
+  function updateComposer(){sendButton.disabled=busy||!input.value.trim();charCount.textContent=input.value.length+" / 4000";input.style.height="auto";input.style.height=Math.min(input.scrollHeight,180)+"px";}
+  function addMessage(role,content){const chat=currentChat();if(!chat)return;chat.messages.push({role,content,time:new Intl.DateTimeFormat(undefined,{hour:"numeric",minute:"2-digit"}).format(new Date())});chat.updated=Date.now();if(role==="user"&&chat.messages.filter(x=>x.role==="user").length===1){chat.title=titleFor(content);}saveChats();renderMessages();renderHistory();}
+  function showTyping(){const item=document.createElement("article");item.className="message assistant";item.id="typingIndicator";const av=document.createElement("span");av.className="message-avatar";av.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/></svg>';const dots=document.createElement("span");dots.className="typing";dots.innerHTML="<i></i><i></i><i></i>";item.append(av,dots);messagesEl.append(item);chatScroll.scrollTop=chatScroll.scrollHeight;}
+  async function send(text){
+    const content=(text||input.value).trim();if(!content||busy)return;
+    if(!currentChat()){const chat={id:makeId(),title:titleFor(content),messages:[],updated:Date.now()};chats.push(chat);activeId=chat.id;}
+    addMessage("user",content);input.value="";updateComposer();busy=true;updateComposer();showTyping();controller=new AbortController();
+    try{
+      const history=currentChat().messages.slice(-16).map(m=>({role:m.role,content:m.content}));
+      const response=await fetch("/api/aether-chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:history}),signal:controller.signal});
+      const data=await response.json().catch(()=>({}));
+      if(!response.ok)throw new Error(data.error||"Aether couldn’t answer just now. Please try again.");
+      if(typeof data.reply!=="string"||!data.reply.trim())throw new Error("Aether returned an empty response. Please try again.");
+      addMessage("assistant",data.reply.trim());
+    }catch(error){
+      if(error.name!=="AbortError"){showToast(error.message||"Connection issue. Please try again.");}
+      const indicator=document.getElementById("typingIndicator");if(indicator)indicator.remove();
+    }finally{busy=false;controller=null;updateComposer();input.focus();}
+  }
+  function retryLast(){const chat=currentChat();if(!chat||busy)return;const last=chat.messages.at(-1);if(last?.role==="assistant")chat.messages.pop();saveChats();renderMessages();sendFromHistory();}
+  function sendFromHistory(){const chat=currentChat();if(!chat)return;const msgs=chat.messages.slice(-16).map(m=>({role:m.role,content:m.content}));if(msgs.at(-1)?.role==="assistant")msgs.pop();askHistory(msgs);}
+  async function askHistory(history){
+    busy=true;updateComposer();showTyping();controller=new AbortController();
+    try{const r=await fetch("/api/aether-chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:history}),signal:controller.signal});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||"Could not retry that reply.");addMessage("assistant",d.reply);}
+    catch(e){if(e.name!=="AbortError")showToast(e.message||"Could not retry that reply.");const t=document.getElementById("typingIndicator");if(t)t.remove();}
+    finally{busy=false;controller=null;updateComposer();}
+  }
+  form.addEventListener("submit",e=>{e.preventDefault();send();});
+  input.addEventListener("input",updateComposer);
+  input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();if(!busy)send();}});
+  document.getElementById("newChat").addEventListener("click",startNew);
+  document.getElementById("clearButton").addEventListener("click",()=>{if(busy&&controller)controller.abort();if(activeId){chats=chats.filter(c=>c.id!==activeId);saveChats();}activeId=null;renderMessages();renderHistory();showToast("Conversation cleared");});
+  document.querySelectorAll("[data-prompt]").forEach(button=>button.addEventListener("click",()=>{input.value=button.dataset.prompt;updateComposer();send();}));
+  document.getElementById("menuButton").addEventListener("click",()=>{sidebar.classList.add("open");overlay.classList.add("show");});
+  overlay.addEventListener("click",closeMobile);
+  chats.sort((a,b)=>(b.updated||0)-(a.updated||0));renderHistory();renderMessages();updateComposer();
+})();
+</script>
+</body>
+</html>
