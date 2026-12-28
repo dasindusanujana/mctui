@@ -1,9 +1,10 @@
-/* Keep the complete page blank until the browser finishes loading all resources. */
+/* Keep every part of the page visually blank until all page assets are ready. */
 html:not(.mct-page-ready) {
   background: #f7f8fa;
 }
 html:not(.mct-page-ready) body {
-  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
 html.mct-page-ready body {
   animation: mct-page-reveal 220ms ease-out both;
