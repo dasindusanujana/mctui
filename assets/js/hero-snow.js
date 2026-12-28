@@ -1,6 +1,6 @@
 (() => {
   const hero = document.querySelector("body.homepage .hero-section");
-  if (!hero || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!hero) return;
 
   const canvas = document.createElement("canvas");
   canvas.className = "hero-snow-canvas";
@@ -11,13 +11,14 @@
 
   let width = 0, height = 0, frame = 0, flakes = [], last = 0, wind = 0, windTarget = 0;
   const mobile = () => window.innerWidth < 700;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const makeFlake = (initial = false) => {
     const depth = Math.random();
     return {
       x: Math.random() * width,
       y: initial ? Math.random() * height : -8,
       radius: .7 + depth * (mobile() ? 1.8 : 2.7),
-      speed: .35 + depth * 1.05,
+      speed: (reducedMotion ? .18 : .35) + depth * (reducedMotion ? .35 : 1.05),
       drift: (Math.random() - .5) * .55,
       phase: Math.random() * Math.PI * 2,
       alpha: .28 + depth * .58,
@@ -31,7 +32,7 @@
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const count = Math.min(mobile() ? 34 : 78, Math.max(18, Math.round(width / (mobile() ? 11 : 17))));
+    const count = Math.min(reducedMotion ? (mobile() ? 12 : 22) : (mobile() ? 34 : 78), Math.max(reducedMotion ? 10 : 18, Math.round(width / (mobile() ? 11 : 17))));
     flakes = Array.from({ length: count }, () => makeFlake(true));
   };
   const draw = (time) => {
