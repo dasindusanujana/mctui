@@ -1,17 +1,81 @@
-/* Keep the initial document visually blank until its full load event. */
+/* MCT full-page loading screen: show a branded loader instead of a blank page. */
 html:not(.mct-page-ready) {
-  background: #f7f8fa;
+  background: #f7fbff;
 }
-html:not(.mct-page-ready) body {
+html:not(.mct-page-ready) body > :not(.mct-page-loader) {
   visibility: hidden !important;
 }
-html.mct-page-ready body {
-  animation: mct-page-reveal 180ms ease-out both;
+.mct-page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: #f7fbff;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .45s ease, visibility .45s ease;
 }
-@keyframes mct-page-reveal {
-  from { opacity: 0; }
-  to { opacity: 1; }
+html.mct-page-ready .mct-page-loader {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.mct-loader-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(320px, 100%);
+  text-align: center;
+}
+.mct-loader-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 34px;
+  color: #1d3548;
+}
+.mct-loader-mark {
+  font-size: 29px;
+  line-height: 1;
+  font-weight: 850;
+  letter-spacing: -2.5px;
+}
+.mct-loader-brand-name {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+.mct-loader-indicator {
+  position: relative;
+  width: 190px;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #dcecf7;
+}
+.mct-loader-indicator span {
+  position: absolute;
+  inset: 0 auto 0 -42%;
+  width: 42%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #75c6f0, #1675ad);
+  animation: mct-loader-progress 1.35s cubic-bezier(.4,0,.2,1) infinite;
+}
+.mct-loader-message {
+  margin: 16px 0 0;
+  color: #668196;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .025em;
+}
+@keyframes mct-loader-progress {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(340%); }
 }
 @media (prefers-reduced-motion: reduce) {
-  html.mct-page-ready body { animation: none; }
+  .mct-page-loader { transition: none; }
+  .mct-loader-indicator span { animation-duration: 3s; }
 }
