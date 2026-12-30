@@ -7,7 +7,7 @@
   if (slides.length < 2) return;
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const interval = 6500;
+  const interval = 3000;
   let active = Math.max(0, slides.findIndex(slide => slide.classList.contains("is-active")));
   let timer = 0;
   let preloading = false;
