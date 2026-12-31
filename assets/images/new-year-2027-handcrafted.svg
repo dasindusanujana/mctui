@@ -1,77 +1,80 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-labelledby="title desc">
-<title id="title">MCT Happy New Year 2027</title>
-<desc id="desc">An animated midnight-blue New Year celebration with glowing gold 2027 lettering, fireworks, sparkling stars and sweeping light trails.</desc>
+<title id="title">MCT Corporation — 2026 transforms into 2027</title>
+<desc id="desc">A cinematic New Year animation where glowing gold 2026 dissolves into sparkling particles and reforms as brilliant 2027, surrounded by elegant fireworks and light trails.</desc>
 <defs>
- <radialGradient id="halo"><stop stop-color="#f8dca0" stop-opacity=".34"/><stop offset="1" stop-color="#f8dca0" stop-opacity="0"/></radialGradient>
- <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff5cf"/><stop offset=".42" stop-color="#f1cf83"/><stop offset="1" stop-color="#b4772c"/></linearGradient>
- <linearGradient id="ice" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f1f8ff"/><stop offset="1" stop-color="#8fc4ff"/></linearGradient>
- <filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
- <filter id="soft"><feGaussianBlur stdDeviation="17"/></filter>
+ <radialGradient id="aura"><stop stop-color="#f7d99b" stop-opacity=".42"/><stop offset=".55" stop-color="#9fcfff" stop-opacity=".09"/><stop offset="1" stop-color="#081a35" stop-opacity="0"/></radialGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffbe6"/><stop offset=".3" stop-color="#ffe5a2"/><stop offset=".65" stop-color="#d9a64f"/><stop offset="1" stop-color="#fff0c6"/></linearGradient>
+ <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e6f5ff"/><stop offset="1" stop-color="#8ac4ff"/></linearGradient>
+ <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="8" result="blur"/><feColorMatrix in="blur" type="matrix" values="1 0 0 0 .3 0 1 0 0 .2 0 0 1 0 .05 0 0 0 1 0" result="tint"/><feMerge><feMergeNode in="tint"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="22"/></filter>
+ <path id="ray" d="M0 -8 L0 -56"/>
 </defs>
-<circle cx="300" cy="285" r="240" fill="url(#halo)"/>
-<circle cx="300" cy="285" r="190" fill="none" stroke="#e9c477" stroke-opacity=".14">
- <animate attributeName="r" values="170;205;170" dur="6s" repeatCount="indefinite"/>
- <animate attributeName="stroke-opacity" values=".08;.3;.08" dur="6s" repeatCount="indefinite"/>
+<circle cx="300" cy="285" r="260" fill="url(#aura)"/>
+<circle cx="300" cy="285" r="202" fill="none" stroke="#e9c477" stroke-opacity=".22" stroke-width="1.4" stroke-dasharray="2 12">
+ <animateTransform attributeName="transform" type="rotate" from="0 300 285" to="360 300 285" dur="32s" repeatCount="indefinite"/>
 </circle>
+<circle cx="300" cy="285" r="174" fill="none" stroke="#9dccff" stroke-opacity=".2" stroke-width="1">
+ <animate attributeName="r" values="160;190;160" dur="5s" repeatCount="indefinite"/>
+ <animate attributeName="stroke-opacity" values=".08;.38;.08" dur="5s" repeatCount="indefinite"/>
+</circle>
+<!-- fireworks -->
 <g fill="none" stroke-linecap="round" filter="url(#glow)">
- <g stroke="#f3d18a" stroke-width="2.5">
-  <g transform="translate(105 135)">
-   <path d="M0-52V-25M0 25V52M-52 0H-25M25 0H52M-37-37L-18-18M18 18L37 37M37-37L18-18M-18 18L-37 37">
-    <animateTransform attributeName="transform" type="rotate" values="0;45;90" dur="7s" repeatCount="indefinite"/>
-   </path>
-   <circle r="5" fill="#ffe9b6" stroke="none"/>
-  </g>
-  <g transform="translate(480 160)">
-   <path d="M0-45V-19M0 19V45M-45 0H-19M19 0H45M-32-32L-14-14M14 14L32 32M32-32L14-14M-14 14L-32 32">
-    <animateTransform attributeName="transform" type="rotate" values="0;-45;-90" dur="6s" repeatCount="indefinite"/>
-   </path>
-   <circle r="4" fill="#ffe9b6" stroke="none"/>
-  </g>
+ <g transform="translate(112 142)" stroke="#f7d99b" stroke-width="2.5">
+  <g><use href="#ray"/><use href="#ray" transform="rotate(45)"/><use href="#ray" transform="rotate(90)"/><use href="#ray" transform="rotate(135)"/><use href="#ray" transform="rotate(180)"/><use href="#ray" transform="rotate(225)"/><use href="#ray" transform="rotate(270)"/><use href="#ray" transform="rotate(315)"/>
+   <animateTransform attributeName="transform" type="rotate" values="0;45;0" dur="8s" repeatCount="indefinite"/>
+  </g><circle r="4" fill="#fff0c6" stroke="none"/>
  </g>
- <g stroke="#9dccff" stroke-width="2">
-  <g transform="translate(160 330)">
-   <path d="M0-34V-15M0 15V34M-34 0H-15M15 0H34M-24-24L-10-10M10 10L24 24M24-24L10-10M-10 10L-24 24">
-    <animateTransform attributeName="transform" type="rotate" values="0;90;180" dur="8s" repeatCount="indefinite"/>
-   </path>
-  </g>
-  <g transform="translate(450 360)">
-   <path d="M0-29V-12M0 12V29M-29 0H-12M12 0H29M-20-20L-9-9M9 9L20 20M20-20L9-9M-9 9L-20 20">
-    <animateTransform attributeName="transform" type="rotate" values="0;-90;-180" dur="9s" repeatCount="indefinite"/>
-   </path>
-  </g>
+ <g transform="translate(488 170)" stroke="#9dccff" stroke-width="2">
+  <g><use href="#ray" transform="scale(.72)"/><use href="#ray" transform="rotate(45) scale(.72)"/><use href="#ray" transform="rotate(90) scale(.72)"/><use href="#ray" transform="rotate(135) scale(.72)"/><use href="#ray" transform="rotate(180) scale(.72)"/><use href="#ray" transform="rotate(225) scale(.72)"/><use href="#ray" transform="rotate(270) scale(.72)"/><use href="#ray" transform="rotate(315) scale(.72)"/>
+   <animateTransform attributeName="transform" type="rotate" values="0;-45;0" dur="7s" repeatCount="indefinite"/>
+  </g><circle r="3" fill="#fff" stroke="none"/>
  </g>
 </g>
-<g fill="#f9e4b1">
- <circle cx="105" cy="135" r="5"/><circle cx="480" cy="160" r="4"/><circle cx="160" cy="330" r="3"/><circle cx="450" cy="360" r="3"/>
- <circle cx="245" cy="92" r="3"><animate attributeName="opacity" values=".25;1;.25" dur="2s" repeatCount="indefinite"/></circle>
- <circle cx="375" cy="110" r="2.5"><animate attributeName="opacity" values="1;.2;1" dur="2.7s" repeatCount="indefinite"/></circle>
- <circle cx="90" cy="245" r="2.5"><animate attributeName="opacity" values=".2;1;.2" dur="1.8s" repeatCount="indefinite"/></circle>
- <circle cx="520" cy="270" r="3"><animate attributeName="opacity" values="1;.2;1" dur="2.4s" repeatCount="indefinite"/></circle>
+<!-- celebratory orbiting particles -->
+<g fill="#ffe7ae">
+ <circle cx="300" cy="70" r="3"><animate attributeName="opacity" values=".15;1;.15" dur="1.8s" repeatCount="indefinite"/></circle>
+ <circle cx="80" cy="285" r="2.5"><animate attributeName="opacity" values="1;.2;1" dur="2.2s" repeatCount="indefinite"/></circle>
+ <circle cx="520" cy="300" r="3"><animate attributeName="opacity" values=".2;1;.2" dur="2.5s" repeatCount="indefinite"/></circle>
+ <circle cx="220" cy="430" r="2"><animate attributeName="opacity" values=".2;1;.2" dur="1.5s" repeatCount="indefinite"/></circle>
+ <circle cx="390" cy="440" r="2.5"><animate attributeName="opacity" values="1;.2;1" dur="2s" repeatCount="indefinite"/></circle>
 </g>
-<g fill="none" stroke="#f1cf83" stroke-width="2" stroke-linecap="round">
- <path d="M70 455C170 510 410 510 530 445" opacity=".55">
-  <animate attributeName="stroke-dasharray" values="0 600;600 0" dur="4s" repeatCount="indefinite"/>
- </path>
- <path d="M110 480C220 535 390 530 490 475" opacity=".28" stroke="#9dccff"/>
+<ellipse cx="300" cy="285" rx="220" ry="90" fill="#e9c477" opacity=".14" filter="url(#soft)"/>
+<!-- year transformation: 2026 dissolves, a burst sweeps through, 2027 appears -->
+<g text-anchor="middle" font-family="Georgia,serif" font-size="132" font-weight="700" letter-spacing="-9" filter="url(#glow)">
+ <text x="300" y="307" fill="url(#gold)" stroke="#fff5d6" stroke-opacity=".65" stroke-width="1.5" paint-order="stroke">2026
+  <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.36;0.58;1" dur="7s" repeatCount="indefinite"/>
+  <animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 -16;0 -16" keyTimes="0;0.36;0.58;1" dur="7s" repeatCount="indefinite"/>
+ </text>
+ <text x="300" y="307" fill="url(#gold)" stroke="#fff5d6" stroke-opacity=".8" stroke-width="1.8" paint-order="stroke" opacity="0">2027
+  <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.42;0.68;1" dur="7s" repeatCount="indefinite"/>
+  <animateTransform attributeName="transform" type="translate" values="0 22;0 22;0 0;0 0" keyTimes="0;0.42;0.68;1" dur="7s" repeatCount="indefinite"/>
+ </text>
 </g>
-<ellipse cx="300" cy="290" rx="210" ry="85" fill="#e9c477" opacity=".13" filter="url(#soft)"/>
-<g filter="url(#glow)">
- <text x="300" y="305" text-anchor="middle" font-family="Georgia,serif" font-size="137" font-weight="700" letter-spacing="-10" fill="url(#gold)" stroke="#fff0c6" stroke-opacity=".55" stroke-width="1.5" paint-order="stroke">2027</text>
- <text x="300" y="350" text-anchor="middle" font-family="Georgia,serif" font-size="20" font-style="italic" letter-spacing="5" fill="url(#ice)">A NEW BEGINNING</text>
+<!-- transition flash and particle ring -->
+<circle cx="300" cy="285" r="12" fill="#fff6d7" opacity="0" filter="url(#glow)">
+ <animate attributeName="r" values="12;12;155;12" keyTimes="0;0.38;0.57;1" dur="7s" repeatCount="indefinite"/>
+ <animate attributeName="opacity" values="0;0;.75;0" keyTimes="0;.38;.48;.62" dur="7s" repeatCount="indefinite"/>
+</circle>
+<g fill="none" stroke="#f7d99b" stroke-width="2" stroke-linecap="round">
+ <path d="M75 455 C180 525 420 525 525 455" opacity=".7" stroke-dasharray="500" stroke-dashoffset="500">
+  <animate attributeName="stroke-dashoffset" values="500;0;0;500" keyTimes="0;.25;.8;1" dur="7s" repeatCount="indefinite"/>
+ </path>
+ <path d="M110 480 C220 545 390 540 490 480" stroke="#9dccff" opacity=".45" stroke-dasharray="420" stroke-dashoffset="420">
+  <animate attributeName="stroke-dashoffset" values="420;0;0;420" keyTimes="0;.3;.8;1" dur="7s" repeatCount="indefinite"/>
+ </path>
 </g>
-<path d="M145 375H455" stroke="url(#gold)" stroke-width="2" stroke-linecap="round">
- <animate attributeName="stroke-dasharray" values="0 310;310 0;0 310" dur="5s" repeatCount="indefinite"/>
-</path>
-<g fill="#fff0c6">
- <path d="M300 35l6 17 17 6-17 6-6 17-6-17-17-6 17-6z">
-  <animateTransform attributeName="transform" type="rotate" values="0 300 58;360 300 58" dur="12s" repeatCount="indefinite"/>
+<g fill="#fff0c6" filter="url(#glow)">
+ <path d="M300 30l7 20 20 7-20 7-7 20-7-20-20-7 20-7z">
+  <animateTransform attributeName="transform" type="rotate" values="0 300 57;360 300 57" dur="15s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values=".55;1;.55" dur="2.8s" repeatCount="indefinite"/>
  </path>
- <path d="M530 405l4 11 11 4-11 4-4 11-4-11-11-4 11-4z">
-  <animate attributeName="opacity" values=".2;1;.2" dur="2s" repeatCount="indefinite"/>
- </path>
- <path d="M65 390l3 9 9 3-9 3-3 9-3-9-9-3 9-3z">
-  <animate attributeName="opacity" values="1;.2;1" dur="2.6s" repeatCount="indefinite"/>
- </path>
+ <path d="M535 390l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"><animate attributeName="opacity" values=".25;1;.25" dur="2s" repeatCount="indefinite"/></path>
+ <path d="M65 380l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"><animate attributeName="opacity" values="1;.25;1" dur="2.4s" repeatCount="indefinite"/></path>
+</g>
+<g text-anchor="middle">
+ <text x="300" y="365" fill="url(#blue)" font-family="Georgia,serif" font-size="19" font-style="italic" letter-spacing="5">A NEW BEGINNING</text>
+ <path d="M185 386H415" stroke="url(#gold)" stroke-width="1.6" stroke-linecap="round"/>
+ <text x="300" y="425" fill="#f6dfad" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="5">MCT CORPORATION</text>
 </g>
 </svg>
