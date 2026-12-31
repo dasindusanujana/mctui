@@ -1758,3 +1758,42 @@ body.homepage .hero-section .hero-note{
     justify-content:center;
   }
 }
+
+
+/* MCT New Year 2027 — bespoke midnight-blue and champagne celebration */
+#newyear-greeting-modal .newyear-art{
+  background:
+    radial-gradient(ellipse at 50% 42%,rgba(87,153,255,.28),transparent 54%),
+    radial-gradient(ellipse at 50% 100%,rgba(225,183,104,.16),transparent 48%),
+    linear-gradient(155deg,#102c57 0%,#081a38 58%,#061126 100%)!important;
+}
+#newyear-greeting-modal .newyear-art:after{
+  border-color:rgba(235,204,145,.38)!important;
+  border-radius:190px 190px 24px 24px!important;
+}
+#newyear-greeting-modal .newyear-artwork{
+  width:min(100%,340px)!important;
+  max-height:345px!important;
+  filter:drop-shadow(0 16px 24px rgba(0,0,0,.32));
+}
+#newyear-greeting-modal .christmas-art-kicker{color:#f4d99e}
+#newyear-greeting-modal .christmas-art-caption{color:#f5dfb2!important}
+#newyear-greeting-modal .newyear-eyebrow,
+#newyear-greeting-modal .christmas-eyebrow{color:#a87929!important}
+#newyear-greeting-modal .newyear-heading{color:#142b50!important}
+#newyear-greeting-modal .newyear-heading span{color:#b78332!important}
+#newyear-greeting-modal .christmas-divider{background:linear-gradient(90deg,#b78332,#e8d09a)!important}
+#newyear-greeting-modal .newyear-blessing{color:#294c7b!important}
+#newyear-greeting-modal .newyear-dismiss{
+  border-color:#173b70!important;
+  background:linear-gradient(135deg,#244e85,#102e5b)!important;
+  box-shadow:0 9px 24px rgba(23,59,112,.2)!important;
+}
+#newyear-greeting-modal .newyear-dismiss:hover{
+  border-color:#0b244a!important;
+  background:linear-gradient(135deg,#173b70,#0b244a)!important;
+}
+@media(max-width:620px){
+  #newyear-greeting-modal .newyear-art{min-height:190px!important}
+  #newyear-greeting-modal .newyear-artwork{width:150px!important;max-height:155px!important}
+}
