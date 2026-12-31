@@ -34,12 +34,6 @@
   <animateTransform attributeName="transform" type="translate" values="0 -55;0 -55;0 0;0 0;0 0" keyTimes="0;.42;.59;.7;1" dur="7.5s" repeatCount="indefinite"/>
  </g>
 </g>
-<!-- transition sparkle burst -->
-<g transform="translate(300 215)" opacity="0" filter="url(#glow)">
- <circle r="10" fill="#fff4b8"><animate attributeName="r" values="5;165;5" dur="7.5s" repeatCount="indefinite"/></circle>
- <circle r="35" fill="none" stroke="#fff" stroke-width="3"><animate attributeName="r" values="20;220;20" dur="7.5s" repeatCount="indefinite"/></circle>
- <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.43;.51;.68;1" dur="7.5s" repeatCount="indefinite"/>
-</g>
 <!-- celebratory fireworks -->
 <g filter="url(#glow)">
  <g transform="translate(105 185)" stroke="#fbbc05"><use xlink:href="#burst"><animateTransform attributeName="transform" type="scale" values=".25;1.2;.7" dur="2.8s" repeatCount="indefinite"/></use><circle r="5" fill="#fff0a0" stroke="none"/></g>
