@@ -23,7 +23,7 @@
   <meta name="twitter:description" content="MCT Corporation (Micro Central Technology) builds modern websites, web applications and practical digital solutions for businesses and organisations in Sri Lanka.">
   <meta name="twitter:image" content="https://mctofficial.pages.dev/assets/images/hero.png">
   <link rel="preload" href="assets/fonts/honor-sans/HONORSans-Regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=3">
+  <link rel="stylesheet" href="assets/css/style.css?v=4">
   <link rel="stylesheet" href="assets/css/responsive.css">
   <link rel="stylesheet" href="assets/css/navbar.css">
   <link rel="stylesheet" href="assets/css/hero-snow.css">
@@ -68,7 +68,7 @@
         <span class="newyear-orbit orbit-one"></span><span class="newyear-orbit orbit-two"></span>
         <div class="newyear-art-inner">
           <p class="newyear-art-kicker">A FRESH CHAPTER BEGINS</p>
-          <img class="newyear-artwork" src="assets/images/new-year-2027-handcrafted.svg?v=5" alt="" width="480" height="500" fetchpriority="high">
+          <img class="newyear-artwork" src="assets/images/new-year-2027-handcrafted.svg?v=6" alt="" width="480" height="500" fetchpriority="high">
           <p class="newyear-art-caption">A brighter year, built together.</p>
         </div>
       </div>
@@ -82,6 +82,39 @@
       </div>
     </section>
   </div>
+  <!-- Independent popup boot: does not depend on main.js or storage. -->
+  <script>
+  (() => {
+    const show = () => {
+      const modal = document.getElementById("newyear-greeting-modal");
+      if (!modal || modal.dataset.popupBooted === "yes") return;
+      modal.dataset.popupBooted = "yes";
+      const open = () => {
+        modal.classList.add("is-visible");
+        modal.setAttribute("aria-hidden", "false");
+        modal.style.setProperty("display", "grid", "important");
+        modal.style.setProperty("visibility", "visible", "important");
+        modal.style.setProperty("opacity", "1", "important");
+        modal.style.setProperty("pointer-events", "auto", "important");
+        document.body.classList.add("newyear-popup-open");
+      };
+      const close = () => {
+        modal.classList.remove("is-visible");
+        modal.setAttribute("aria-hidden", "true");
+        modal.style.setProperty("opacity", "0", "important");
+        modal.style.setProperty("visibility", "hidden", "important");
+        modal.style.setProperty("pointer-events", "none", "important");
+        document.body.classList.remove("newyear-popup-open");
+      };
+      const button = modal.querySelector(".newyear-dismiss");
+      if (button) button.addEventListener("click", close);
+      document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+      window.setTimeout(open, 650);
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", show, {once:true});
+    else show();
+  })();
+  </script>
 
 
   <main id="main">
@@ -534,7 +567,7 @@
 <div data-site-footer></div>
   <script src="/assets/js/mct-dialogs.js" defer></script>
   <script src="assets/js/footer.js" defer></script>
-  <script src="assets/js/main.js?v=3" defer></script>
+  <script src="assets/js/main.js?v=4" defer></script>
   <script src="assets/js/hero-snow.js" defer></script>
   <script src="assets/js/hero-carousel.js?v=20261230-3s" defer></script>
 </body>
