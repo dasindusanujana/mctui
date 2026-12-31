@@ -1,112 +1,117 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 500" role="img" aria-labelledby="title desc">
-<title id="title">MCT welcomes 2027</title>
-<desc id="desc">A colourful New Year celebration. Balloons, fireworks and confetti frame the year as 2026 transforms once into 2027 and stays there.</desc>
+<title id="title">2026 becomes 2027</title>
+<desc id="desc">A colourful New Year celebration. The year 2026 transforms once into 2027, then remains still.</desc>
 <defs>
-  <linearGradient id="blue" x2=".8" y2="1"><stop stop-color="#8bd8ff"/><stop offset="1" stop-color="#2479df"/></linearGradient>
-  <linearGradient id="red" x2=".8" y2="1"><stop stop-color="#ff9b9b"/><stop offset="1" stop-color="#e83e58"/></linearGradient>
-  <linearGradient id="yellow" x2=".8" y2="1"><stop stop-color="#fff0a5"/><stop offset="1" stop-color="#f2b632"/></linearGradient>
-  <linearGradient id="green" x2=".8" y2="1"><stop stop-color="#a7efc0"/><stop offset="1" stop-color="#28a879"/></linearGradient>
-  <radialGradient id="halo"><stop stop-color="#d9efff" stop-opacity=".95"/><stop offset="1" stop-color="#d9efff" stop-opacity="0"/></radialGradient>
-  <radialGradient id="flare"><stop stop-color="#fff7cf" stop-opacity=".95"/><stop offset=".25" stop-color="#f4cf79" stop-opacity=".55"/><stop offset="1" stop-color="#f4cf79" stop-opacity="0"/></radialGradient>
-  <filter id="shadow" x="-40%" y="-40%" width="180%" height="190%"><feGaussianBlur in="SourceAlpha" stdDeviation="7"/><feOffset dy="8"/><feComponentTransfer><feFuncA type="linear" slope=".18"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-  <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-  <g id="burst" fill="none" stroke-linecap="round" stroke-width="5"><path d="M0-8V-48M0 8V48M-8 0H-48M8 0H48M-6-6L-34-34M6 6L34 34M6-6L34-34M-6 6L-34 34"/></g>
+ <linearGradient id="gBlue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#75d5ff"/><stop offset="1" stop-color="#2878ed"/></linearGradient>
+ <linearGradient id="gRed" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9a9e"/><stop offset="1" stop-color="#e83d62"/></linearGradient>
+ <linearGradient id="gYellow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe58a"/><stop offset="1" stop-color="#f0a91e"/></linearGradient>
+ <linearGradient id="gGreen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9ce9b9"/><stop offset="1" stop-color="#219b72"/></linearGradient>
+ <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#5db8ff"/><stop offset=".5" stop-color="#a58bff"/><stop offset="1" stop-color="#ff8b9b"/></linearGradient>
+ <filter id="softShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="5"/><feOffset dy="7"/><feComponentTransfer><feFuncA type="linear" slope=".18"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="sparkleGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <g id="star" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M0-13V13M-13 0H13M-9-9L9 9M9-9L-9 9"/></g>
 </defs>
 
-<!-- soft atmosphere -->
-<ellipse cx="300" cy="250" rx="255" ry="190" fill="url(#halo)" opacity=".7"/>
-<ellipse cx="300" cy="255" rx="190" ry="145" fill="url(#flare)" opacity=".22"/>
+<!-- Soft celebratory ribbon curves: no template rings or orbit circles -->
+<path d="M32 330C115 405 180 392 235 350S365 280 430 340 520 405 570 330" fill="none" stroke="url(#ribbon)" stroke-width="5" stroke-linecap="round" opacity=".52"/>
+<path d="M45 345C130 420 190 410 245 368S365 300 420 355 510 420 555 345" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/>
 
-<!-- floating party balloons -->
-<g filter="url(#shadow)">
-  <g transform="translate(93 110)">
-    <path d="M0 48q-8 42 6 72" fill="none" stroke="#8c9fb4" stroke-width="1.5"/>
-    <ellipse rx="28" ry="36" fill="url(#red)"/>
-    <path d="M-5 34q-11-28 4-49" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/>
-    <path d="M-4 35l4 7 5-7" fill="#c83250"/>
-    <animateTransform attributeName="transform" type="translate" values="93 110;93 94;93 110" dur="4.5s" repeatCount="1" fill="freeze"/>
-  </g>
-  <g transform="translate(500 108)">
-    <path d="M0 48q8 42-6 72" fill="none" stroke="#8c9fb4" stroke-width="1.5"/>
-    <ellipse rx="29" ry="37" fill="url(#green)"/>
-    <path d="M-7 32q-9-25 5-44" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/>
-    <path d="M-4 36l4 7 5-7" fill="#238c69"/>
-    <animateTransform attributeName="transform" type="translate" values="500 108;500 91;500 108" dur="5.2s" repeatCount="1" fill="freeze"/>
-  </g>
-  <g transform="translate(155 360)">
-    <path d="M0 40q-5 25 9 49" fill="none" stroke="#8c9fb4" stroke-width="1.4"/>
-    <ellipse rx="22" ry="29" fill="url(#blue)"/>
-    <path d="M-5 24q-7-19 5-34" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="4" stroke-linecap="round"/>
-    <animateTransform attributeName="transform" type="translate" values="155 360;155 346;155 360" dur="4s" repeatCount="1" fill="freeze"/>
-  </g>
-  <g transform="translate(450 355)">
-    <path d="M0 40q7 25-8 48" fill="none" stroke="#8c9fb4" stroke-width="1.4"/>
-    <ellipse rx="23" ry="30" fill="url(#yellow)"/>
-    <path d="M-5 25q-8-20 5-36" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="4" stroke-linecap="round"/>
-    <animateTransform attributeName="transform" type="translate" values="450 355;450 341;450 355" dur="4.8s" repeatCount="1" fill="freeze"/>
-  </g>
+<!-- Floating balloons -->
+<g filter="url(#softShadow)">
+ <g transform="translate(92 132)">
+  <path d="M0 35C-7 70 13 85 4 112" fill="none" stroke="#8a9db2" stroke-width="1.6"/>
+  <path d="M0-34C-23-34-30-12-26 9-22 28-7 39 0 42 7 39 22 28 26 9 30-12 23-34 0-34Z" fill="url(#gRed)"/>
+  <path d="M-9-20C-17-12-16 0-12 8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".65"/>
+  <path d="M-5 40L0 48 5 40" fill="#d83d5d"/>
+  <animateTransform attributeName="transform" type="translate" values="92 132;92 115;92 132" dur="3.8s" repeatCount="1" fill="freeze"/>
+ </g>
+ <g transform="translate(508 132)">
+  <path d="M0 35C7 70-13 85-4 112" fill="none" stroke="#8a9db2" stroke-width="1.6"/>
+  <path d="M0-35C-24-35-31-12-26 10-22 29-7 40 0 43 7 40 22 29 26 10 31-12 24-35 0-35Z" fill="url(#gGreen)"/>
+  <path d="M-9-20C-17-12-16 0-12 8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".65"/>
+  <path d="M-5 41L0 49 5 41" fill="#218e69"/>
+  <animateTransform attributeName="transform" type="translate" values="508 132;508 113;508 132" dur="4.2s" repeatCount="1" fill="freeze"/>
+ </g>
+ <g transform="translate(142 350)">
+  <path d="M0 26C-4 52 8 65 5 82" fill="none" stroke="#8a9db2" stroke-width="1.4"/>
+  <path d="M0-27C-19-27-24-9-21 7-18 23-5 32 0 34 5 32 18 23 21 7 24-9 19-27 0-27Z" fill="url(#gBlue)"/>
+  <path d="M-7-16C-13-9-12 0-9 6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".65"/>
+  <animateTransform attributeName="transform" type="translate" values="142 350;142 337;142 350" dur="3.5s" repeatCount="1" fill="freeze"/>
+ </g>
+ <g transform="translate(462 350)">
+  <path d="M0 26C4 52-8 65-5 82" fill="none" stroke="#8a9db2" stroke-width="1.4"/>
+  <path d="M0-27C-19-27-24-9-21 7-18 23-5 32 0 34 5 32 18 23 21 7 24-9 19-27 0-27Z" fill="url(#gYellow)"/>
+  <path d="M-7-16C-13-9-12 0-9 6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".65"/>
+  <animateTransform attributeName="transform" type="translate" values="462 350;462 336;462 350" dur="4s" repeatCount="1" fill="freeze"/>
+ </g>
 </g>
 
-<!-- year transformation -->
-<g text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="132" font-weight="800" letter-spacing="-8" filter="url(#shadow)">
-  <g>
-    <text x="150" y="270" fill="#4285f4">2</text>
-    <text x="245" y="270" fill="#ea4335">0</text>
-    <text x="340" y="270" fill="#fbbc05">2</text>
-    <text x="435" y="270" fill="#34a853">6</text>
-    <animate attributeName="opacity" values="1;1;1;0;0" keyTimes="0;.34;.43;.57;1" dur="7.5s" repeatCount="1" fill="freeze"/>
-    <animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 8;0 95;0 95" keyTimes="0;.34;.43;.57;1" dur="7.5s" repeatCount="1" fill="freeze"/>
-  </g>
-  <g opacity="0">
-    <text x="150" y="270" fill="#4285f4">2</text>
-    <text x="245" y="270" fill="#ea4335">0</text>
-    <text x="340" y="270" fill="#fbbc05">2</text>
-    <text x="435" y="270" fill="#34a853">7</text>
-    <animate attributeName="opacity" values="0;0;1;1;1" keyTimes="0;.42;.59;.7;1" dur="7.5s" repeatCount="1" fill="freeze"/>
-    <animateTransform attributeName="transform" type="translate" values="0 -55;0 -55;0 0;0 0;0 0" keyTimes="0;.42;.59;.7;1" dur="7.5s" repeatCount="1" fill="freeze"/>
-  </g>
+<!-- Main year: the first three digits stay steady -->
+<g filter="url(#softShadow)" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="132" font-weight="800" letter-spacing="-8">
+ <text x="150" y="278" fill="url(#gBlue)">2</text>
+ <text x="245" y="278" fill="url(#gRed)">0</text>
+ <text x="340" y="278" fill="url(#gYellow)">2</text>
+ <!-- 6 exits once -->
+ <g>
+  <text x="435" y="278" fill="url(#gGreen)">6</text>
+  <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.42;.61;1" dur="4.8s" repeatCount="1" fill="freeze"/>
+  <animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 65;0 65" keyTimes="0;.42;.61;1" dur="4.8s" repeatCount="1" fill="freeze"/>
+ </g>
+ <!-- 7 arrives once and stays -->
+ <g opacity="0">
+  <text x="435" y="278" fill="url(#gGreen)">7</text>
+  <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;.43;.64;1" dur="4.8s" repeatCount="1" fill="freeze"/>
+  <animateTransform attributeName="transform" type="translate" values="0 -55;0 -55;0 0;0 0" keyTimes="0;.43;.64;1" dur="4.8s" repeatCount="1" fill="freeze"/>
+ </g>
 </g>
 
-<!-- original-style transition flare -->
-<g transform="translate(300 215)" opacity="0" filter="url(#glow)">
-  <circle r="10" fill="url(#flare)">
-    <animate attributeName="r" values="5;165;5" dur="7.5s" repeatCount="1" fill="freeze"/>
-  </circle>
-  <circle r="35" fill="none" stroke="#fff" stroke-width="3">
-    <animate attributeName="r" values="20;220;20" dur="7.5s" repeatCount="1" fill="freeze"/>
-  </circle>
-  <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.43;.51;.68;1" dur="7.5s" repeatCount="1" fill="freeze"/>
+<!-- Firework bursts, each plays once -->
+<g filter="url(#sparkleGlow)" fill="none" stroke-linecap="round">
+ <g transform="translate(105 220)" stroke="#f4b72e" stroke-width="4">
+  <path d="M0-8V-38M0 8V38M-8 0H-38M8 0H38M-6-6L-27-27M6 6L27 27M6-6L27-27M-6 6L-27 27">
+   <animate attributeName="stroke-dasharray" values="0 260;260 0;260 0" dur="1.4s" repeatCount="1" fill="freeze"/>
+   <animate attributeName="opacity" values="0;1;0" dur="2.8s" repeatCount="1" fill="freeze"/>
+  </path>
+ </g>
+ <g transform="translate(495 225)" stroke="#3988ee" stroke-width="4">
+  <path d="M0-7V-34M0 7V34M-7 0H-34M7 0H34M-5-5L-24-24M5 5L24 24M5-5L24-24M-5 5L-24 24">
+   <animate attributeName="stroke-dasharray" values="0 230;230 0;230 0" dur="1.5s" begin=".25s" repeatCount="1" fill="freeze"/>
+   <animate attributeName="opacity" values="0;1;0" dur="2.7s" begin=".25s" repeatCount="1" fill="freeze"/>
+  </path>
+ </g>
+ <g transform="translate(300 92)" stroke="#e85a70" stroke-width="3.5">
+  <path d="M0-6V-29M0 6V29M-6 0H-29M6 0H29M-4-4L-21-21M4 4L21 21M4-4L21-21M-4 4L-21 21">
+   <animate attributeName="stroke-dasharray" values="0 200;200 0;200 0" dur="1.2s" begin=".5s" repeatCount="1" fill="freeze"/>
+   <animate attributeName="opacity" values="0;1;0" dur="2.4s" begin=".5s" repeatCount="1" fill="freeze"/>
+  </path>
+ </g>
 </g>
 
-<!-- celebratory fireworks -->
-<g filter="url(#glow)">
-  <g transform="translate(105 185)" stroke="#fbbc05"><use xlink:href="#burst"><animateTransform attributeName="transform" type="scale" values=".25;1.2;.7" dur="2.8s" repeatCount="1" fill="freeze"/></use><circle r="5" fill="#fff0a0" stroke="none"/></g>
-  <g transform="translate(495 205)" stroke="#4285f4"><use xlink:href="#burst"><animateTransform attributeName="transform" type="scale" values=".4;1;.35" dur="3.4s" repeatCount="1" fill="freeze"/></use><circle r="4" fill="#fff" stroke="none"/></g>
-  <g transform="translate(300 75)" stroke="#ea4335"><use xlink:href="#burst"><animateTransform attributeName="transform" type="scale" values=".2;.85;.2" dur="3.1s" repeatCount="1" fill="freeze"/></use><circle r="4" fill="#fff" stroke="none"/></g>
-  <g transform="translate(190 330)" stroke="#34a853"><use xlink:href="#burst"><animateTransform attributeName="transform" type="scale" values=".2;.65;.2" dur="2.6s" repeatCount="1" fill="freeze"/></use></g>
-  <g transform="translate(420 330)" stroke="#fbbc05"><use xlink:href="#burst"><animateTransform attributeName="transform" type="scale" values=".2;.75;.2" dur="3s" repeatCount="1" fill="freeze"/></use></g>
-</g>
-
-<!-- confetti -->
+<!-- Confetti pieces fall once and settle -->
 <g stroke-linecap="round" stroke-width="5">
-  <path d="M65 55l10 18M190 40l-4 19M410 40l8 18M535 65l-10 16M55 300l13-3M545 290l-13 4M245 400l-3 17M350 405l8 15" stroke="#4285f4"/>
-  <path d="M135 45l-5 17M465 48l-8 17M75 400l8 15M525 390l-9 15M255 55l5 17M360 50l-4 18" stroke="#ea4335"/>
-  <path d="M35 230l16 2M565 230l-16 2M205 420l8 13M395 420l-7 14M300 25v18" stroke="#fbbc05"/>
-  <path d="M110 275l-4 17M490 275l4 17M170 80l9 12M430 80l-9 12" stroke="#34a853"/>
+ <path d="M55 55l10 18M180 35l-4 18M420 38l8 18M545 62l-10 16M62 300l14-3M538 300l-14 3M220 410l-3 15M380 410l5 15" stroke="#4285f4">
+  <animateTransform attributeName="transform" type="translate" values="0 0;0 14;0 14" dur="3.2s" repeatCount="1" fill="freeze"/>
+ </path>
+ <path d="M130 48l-5 17M470 50l-8 17M78 390l8 15M520 390l-9 15M260 48l5 17M350 45l-4 18" stroke="#ea4335">
+  <animateTransform attributeName="transform" type="translate" values="0 0;0 18;0 18" dur="3.4s" repeatCount="1" fill="freeze"/>
+ </path>
+ <path d="M32 235l16 2M568 235l-16 2M200 425l8 13M400 425l-7 14M300 22v18" stroke="#fbbc05">
+  <animateTransform attributeName="transform" type="translate" values="0 0;0 12;0 12" dur="3s" repeatCount="1" fill="freeze"/>
+ </path>
+ <path d="M112 275l-4 17M488 275l4 17M170 90l9 12M430 90l-9 12" stroke="#34a853">
+  <animateTransform attributeName="transform" type="translate" values="0 0;0 16;0 16" dur="3.3s" repeatCount="1" fill="freeze"/>
+ </path>
 </g>
 
-<!-- finishing sparkles -->
-<g fill="#fff" filter="url(#glow)">
-  <circle cx="70" cy="140" r="3"><animate attributeName="opacity" values=".2;1;.2" dur="1.8s" repeatCount="1" fill="freeze"/></circle>
-  <circle cx="530" cy="145" r="3"><animate attributeName="opacity" values="1;.2;1" dur="2.2s" repeatCount="1" fill="freeze"/></circle>
-  <circle cx="300" cy="315" r="4"><animate attributeName="r" values="2;5;2" dur="1.4s" repeatCount="1" fill="freeze"/></circle>
-  <circle cx="225" cy="100" r="2.5"><animate attributeName="opacity" values="1;.1;1" dur="2s" repeatCount="1" fill="freeze"/></circle>
-  <circle cx="385" cy="110" r="2.5"><animate attributeName="opacity" values=".1;1;.1" dur="1.7s" repeatCount="1" fill="freeze"/></circle>
+<!-- small finishing glints -->
+<g fill="#fff" filter="url(#sparkleGlow)">
+ <path d="M70 145v12m-6-6h12" stroke="#fff" stroke-width="3" stroke-linecap="round"><animate attributeName="opacity" values="0;1;0;0" dur="2.2s" repeatCount="1" fill="freeze"/></path>
+ <path d="M530 150v12m-6-6h12" stroke="#fff" stroke-width="3" stroke-linecap="round"><animate attributeName="opacity" values="0;1;0;0" begin=".3s" dur="2.3s" repeatCount="1" fill="freeze"/></path>
 </g>
 
 <g text-anchor="middle" font-family="Arial, Helvetica, sans-serif">
-  <text x="300" y="438" font-size="19" font-weight="700" letter-spacing="5" fill="#365a85">A NEW CHAPTER BEGINS</text>
-  <text x="300" y="466" font-size="11" font-weight="700" letter-spacing="4" fill="#7791ad">MCT CORPORATION</text>
+ <text x="300" y="448" font-size="18" font-weight="700" letter-spacing="4.5" fill="#365a85">A NEW CHAPTER BEGINS</text>
+ <text x="300" y="474" font-size="10" font-weight="700" letter-spacing="4" fill="#7791ad">MCT CORPORATION</text>
 </g>
 </svg>
