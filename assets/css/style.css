@@ -1606,3 +1606,8 @@ body.newyear-popup-open{overflow:hidden}
   .newyear-overlay,.newyear-modal,.newyear-art:before,.newyear-art:after,.newyear-orbit,.newyear-dismiss{transition:none!important;animation:none!important}
   .newyear-modal{transform:none!important}
 }
+
+/* New Year artwork: keep the left panel clean and show only the SVG year mark. */
+.newyear-art{background:#0b2040!important}
+.newyear-art:before,.newyear-art:after,.newyear-orbit{display:none!important;content:none!important}
+.newyear-artwork{filter:none!important}
