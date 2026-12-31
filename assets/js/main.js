@@ -632,32 +632,15 @@ if (yearElement) yearElement.textContent = String(new Date().getFullYear());
 })();
 
 
-/* MCT New Year 2027 — first visit per device/browser */
+/* MCT New Year 2027 — show on every visit, with no local storage limit */
 (function () {
-  const storageKey = "mct-new-year-2027-first-visit-v3";
   function initNewYearGreeting() {
     const modal = document.getElementById("newyear-greeting-modal");
     if (!modal || modal.dataset.initialized === "true") return;
     modal.dataset.initialized = "true";
 
-    // Remove retired seasonal flags so the old Christmas popup cannot suppress this greeting.
-    try {
-      for (let i = localStorage.length - 1; i >= 0; i -= 1) {
-        const key = localStorage.key(i);
-        if (key && (/mct-christmas-greeting/i.test(key) || /mct-new-year-greeting-2027-seen/i.test(key))) {
-          localStorage.removeItem(key);
-        }
-      }
-    } catch (_) {}
-
-    let alreadyShown = false;
-    try { alreadyShown = localStorage.getItem(storageKey) === "1"; } catch (_) {}
-    if (alreadyShown) return;
-
     const acknowledge = modal.querySelector(".newyear-dismiss");
     const open = () => {
-      // Mark on first display, not on button click: a refresh cannot replay the greeting.
-      try { localStorage.setItem(storageKey, "1"); } catch (_) {}
       modal.classList.add("is-visible");
       modal.setAttribute("aria-hidden", "false");
       document.body.classList.add("newyear-popup-open");
@@ -668,8 +651,13 @@ if (yearElement) yearElement.textContent = String(new Date().getFullYear());
       modal.setAttribute("aria-hidden", "true");
       document.body.classList.remove("newyear-popup-open");
     };
+
     acknowledge?.addEventListener("click", close);
     document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && modal.classList.contains("is-visible")) {
+        close();
+        return;
+      }
       if (event.key !== "Tab" || !modal.classList.contains("is-visible")) return;
       const focusable = modal.querySelectorAll('button:not([disabled]),a[href],[tabindex]:not([tabindex="-1"])');
       if (!focusable.length) return;
@@ -677,8 +665,13 @@ if (yearElement) yearElement.textContent = String(new Date().getFullYear());
       if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     });
+
     window.setTimeout(open, 450);
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initNewYearGreeting, { once: true });
-  else initNewYearGreeting();
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initNewYearGreeting, { once: true });
+  } else {
+    initNewYearGreeting();
+  }
 })();
